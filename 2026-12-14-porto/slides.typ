@@ -162,7 +162,7 @@
 
 #quote(attribution: [Goedecke (2026)])[Bugs depend on what people expect.]
 
-== Relevance for scientific doe
+== Relevance for scientific code
 / Code correctness: Code correctly implements the specification of the author.
 / Specification: Specification correctly captures the intent of the author.
 / Documentation: Author correctly describes specification in paper.
@@ -393,7 +393,7 @@
   columns: 3,
   [
     == Reasoning
-    One-sentence reasoning for why the verdict is pass, fai, or uncertain.
+    One-sentence reasoning for why the verdict is pass, fail, or uncertain.
   ],
   [
     == Evidence
