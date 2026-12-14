@@ -155,6 +155,23 @@
 #notes[Source: Verity package_sample.csv (42 Stata, 26 MATLAB, 13 mixed, 8 R, 5 Python, 3 Fortran, 2 Julia, 1 Dynare).]
 
 // =============================================================================
+// 08 · Judgment
+// =============================================================================
+#eyebrow[Judgment]
+= Bugs are a social construct
+
+#quote(attribution: [Goedecke (2026)])[Bugs depend on what people expect.]
+
+== Relevance for scientific doe
+/ Code correctness: Code correctly implements the specification of the author.
+/ Specification: Specification correctly captures the intent of the author.
+/ Documentation: Author correctly describes specification in paper.
+/ Context: Readers can interpret the paper claims correctly.
+
+#takeaway[Goedecke (2026) seangoedecke.com/software-bugs-are-socially-constructed/]
+#notes[Source: Sean Goedecke, seangoedecke.com/software-bugs-are-socially-constructed/.]
+
+// =============================================================================
 // 07 · Related work · Evidence across fields
 // =============================================================================
 #eyebrow[Related work · Evidence across fields]
@@ -186,20 +203,6 @@
 
 #takeaway[Dodo Review: computation ↔ empirical claim.]
 #notes[Complementary examples across mathematics, law, software, and agents; not comparable performance benchmarks.]
-
-// =============================================================================
-// 08 · Judgment
-// =============================================================================
-#eyebrow[Judgment]
-= Bugs are a social construct
-
-#quote(attribution: [Goedecke (2026)])[Bugs depend on what people expect.]
-
-/ Authors: State what the analysis does
-/ Review: Checks the code against those choices
-
-#takeaway[Goedecke (2026)]
-#notes[Source: Sean Goedecke, seangoedecke.com/software-bugs-are-socially-constructed/.]
 
 // =============================================================================
 // 09 · Review · Roadmap
@@ -244,31 +247,6 @@
 
 #takeaway[Verity: human-written code, unchanged claims, human-checked verdicts.]
 #notes[Kohler et al. (2026) study agentic reproduction from paper and raw data; Willner & Yanagizawa-Drott (2026) benchmark error detection in reproducing agent-generated papers.]
-
-// =============================================================================
-// 11 · Dodo Review
-// =============================================================================
-#eyebrow[Dodo Review]
-= Dodo Review reads the paper and code
-
-#cards(
-  columns: 3,
-  [
-    == Evidence
-    File and line citations for each claim.
-  ],
-  [
-    == Uncertainty
-    An explicit question when evidence is missing.
-  ],
-  [
-    == Restricted data
-    Start with the paper and code.
-  ],
-)
-
-#takeaway[For authors, data editors, and restricted-data centers.]
-#notes[Positioning line directly relevant to BPLIM / Banco de Portugal.]
 
 // =============================================================================
 // 12 · Verity benchmark (overview)
@@ -377,57 +355,58 @@
 #notes[Verbatim evidence from Verity triplet vt-34e3ce94c9 (Stata, sample claim).]
 
 // =============================================================================
-// 17 · Verity example 03 · Restraint
+// 16 · Verity example 02 · Subtle drift
 // =============================================================================
-#eyebrow[Verity example 03 · Restraint]
-= Pass, fail, or ask for more evidence
+#eyebrow[Verity example 03 · Uncertain]
+= The pipeline is not complete
 
-#compare(
+#quote["Foreign firms are dropped when computing the transition probabilities targeted in the calibration."]
+
+#evidence-code(
+  meta: [vt-29b6a26345 · fundamentals.do → mhCRRA.f90],
+  verdict: "UNCERTAIN",
+  highlight: 4,
+  ```stata
+  putexcel set compustat_moments.xls, replace
+  putexcel A1 = matrix(moments), names
+  ```
+)
+
+#evidence-code(
+  meta: [vt-29b6a26345 · mhCRRA.f90],
+  verdict: "UNCERTAIN",
+  highlight: 4,
+  ```fortran
+  open(unit=5,file='prob_est.csv')
+  ```
+)
+
+#takeaway[The two files may or may not be the same.]
+
+// =============================================================================
+// 11 · Dodo Review
+// =============================================================================
+#eyebrow[Dodo Review]
+= Dodo Review is a _harness_ that reads the paper and code
+
+#cards(
+  columns: 3,
   [
-    == PASS · Region clustering
-    Main tables: cluster(region) \
-    Appendix: cluster(firm)
+    == Reasoning
+    One-sentence reasoning for why the verdict is pass, fai, or uncertain.
   ],
   [
-    == UNCERTAIN · Constant euros
-    No deflator in the script. \
-    Were the input files already deflated?
+    == Evidence
+    File and line citations for each claim.
+  ],
+  [
+    == Uncertainty
+    An explicit qualifying statement when evidence is missing.
   ],
 )
 
-#takeaway[Scope matters. Missing evidence is a separate verdict.]
-#notes[Verbatim from Verity v0.2.7 (vt-6024620a9a gold pass; vt-9d0d0c046e gold uncertain).]
-
-// =============================================================================
-// 18 · Results · Overall ranking (common-96)
-// =============================================================================
-#eyebrow[Results · Overall ranking (common-96)]
-= Dodo Review has low, balanced error
-
-#ranking-table(highlight: (1, 2, 3, 4))[
-  #table(
-    columns: (12%, 44%, 22%, 22%),
-    table.header(
-      align(right)[Rank],
-      [System / Model],
-      align(right)[Mean error (4 rates)],
-      align(right)[Max error (4 rates)],
-    ),
-    num(bold: true)[1], [*Dodo Review A*], num(bold: true)[9.6%], num(bold: true)[13.3%],
-    num(bold: true)[2], [*Dodo Review B*], num(bold: true)[10.1%], num[16.2%],
-    num(bold: true)[3], [*Dodo Review C*], num(bold: true)[10.1%], num[16.4%],
-    num(bold: true)[4], [*Dodo Review D*], num(bold: true)[10.6%], num(bold: true)[13.3%],
-    num[5], [Gemini 4 Argon #sub[(best single)]], num[11.0%], num[16.0%],
-    num[6], [Model A], num[11.7%], num[17.3%],
-    num[14], [Claude Fable 5.2], num[13.0%], num[15.6%],
-    num[17], [Claude Opus 5.5], num[13.5%], num[17.2%],
-    num[19], [Gemini 4 Neon], num[13.6%], num[22.9%],
-    num[23], [GPT-6 Astra], num[18.7%], num[27.1%],
-  )
-]
-
-#takeaway[Common-96 · mean and max of four rates: upward/downward × unweighted/design-weighted]
-#notes[All 23 common-96 systems ranked by arithmetic mean of four error rates (unweighted/design-weighted × upward/downward).]
+#takeaway[Useful during research (also with AI) and before/after paper submission.]
+#notes[Positioning line directly relevant to BPLIM / Banco de Portugal.]
 
 // =============================================================================
 // 19 · Results · Error Pareto
@@ -476,6 +455,40 @@
 
 #takeaway[Common-96 · design-weighted · lower on both axes is better]
 #notes[Common-96 design-weighted (23 runs). Dodo Review A (13.3%, 5.2%) and Dodo Review B (16.2%, 4.2%) shift the frontier inward.]
+
+
+
+
+// =============================================================================
+// 18 · Results · Overall ranking (common-96)
+// =============================================================================
+#eyebrow[Results · Overall ranking (common-96)]
+= Dodo Review has low, balanced error
+
+#ranking-table(highlight: (1, 2, 3, 4))[
+  #table(
+    columns: (12%, 44%, 22%, 22%),
+    table.header(
+      align(right)[Rank],
+      [System / Model],
+      align(right)[Mean error (4 rates)],
+      align(right)[Max error (4 rates)],
+    ),
+    num(bold: true)[1], [*Dodo Review A*], num(bold: true)[9.6%], num(bold: true)[13.3%],
+    num(bold: true)[2], [*Dodo Review B*], num(bold: true)[10.1%], num[16.2%],
+    num(bold: true)[3], [*Dodo Review C*], num(bold: true)[10.1%], num[16.4%],
+    num(bold: true)[4], [*Dodo Review D*], num(bold: true)[10.6%], num(bold: true)[13.3%],
+    num[5], [Gemini 4 Argon #sub[(best single)]], num[11.0%], num[16.0%],
+    num[6], [Model A], num[11.7%], num[17.3%],
+    num[14], [Claude Fable 5.2], num[13.0%], num[15.6%],
+    num[17], [Claude Opus 5.5], num[13.5%], num[17.2%],
+    num[19], [Gemini 4 Neon], num[13.6%], num[22.9%],
+    num[23], [GPT-6 Astra], num[18.7%], num[27.1%],
+  )
+]
+
+#takeaway[Common-96 · mean and max of four rates: upward/downward × unweighted/design-weighted]
+#notes[All 23 common-96 systems ranked by arithmetic mean of four error rates (unweighted/design-weighted × upward/downward).]
 
 // =============================================================================
 // 20 · Results · Limits
