@@ -1,5 +1,5 @@
 #import "theme.typ": *
-#import "charts.typ": bar-chart, pareto-chart
+#import "charts.typ": bar-chart
 
 #show: deck.with(
   title: "Dodo Review: Does the code back the claim? | Little Differences",
@@ -261,10 +261,10 @@
   (value: "96", label: "Common evaluation cases"),
 )
 
-#verdict-strip(pass: 53, fail: 30, uncertain: 13)
+#verdict-strip(pass: 53, fail: 31, uncertain: 12)
 
 #takeaway[Representative sample by claim type, programming language.]
-#notes[450+ ReStud packages; 100 sampled; 1,659 extracted claims across 99 papers; common-96: 53 pass, 30 fail, 13 uncertain.]
+#notes[450+ ReStud packages; 100 sampled; 1,659 extracted claims across 99 papers; common-96: 53 pass, 31 fail, 12 uncertain.]
 
 // =============================================================================
 // 13 · Verity benchmark (mutations)
@@ -305,7 +305,7 @@
 )
 
 #takeaway[Agent-generated papers: Willner and Yanagizawa-Drott (2026). Verity results: common-96.]
-#notes[On v0.2.7 common-96, 15 single models range 62.5% (GPT-6 Astra) to 78.1% (Gemini 4 Argon).]
+#notes[On v0.2.8 common-96, 15 single models range 62.5% (GPT-6 Astra) to 78.1% (Gemini 4 Argon).]
 
 // =============================================================================
 // 15 · Verity example 01 · Clear error
@@ -409,110 +409,6 @@
 #notes[Positioning line directly relevant to BPLIM / Banco de Portugal.]
 
 // =============================================================================
-// 19 · Results · Error Pareto
-// =============================================================================
-#eyebrow[Results · Error Pareto]
-= Missed errors and false alarms
-
-#pareto-chart(
-  frontier: (
-    (x: 6.76, y: 18.28, label: "Gemini 4 Neon", sub: "(6.8%, 18.3%)", align: "right", dy: -12pt),
-    (x: 9.50, y: 16.38),
-    (x: 9.75, y: 15.45),
-    (x: 11.51, y: 11.74),
-    (x: 11.98, y: 10.89, label: "Dodo Review E", sub: "(12.0%, 10.9%)", align: "left", dy: 3pt),
-    (x: 13.34, y: 5.17, label: "Dodo Review A", sub: "(13.3%, 5.2%)", align: "left", dy: 1pt),
-    (x: 16.22, y: 4.25, label: "Dodo Review B", sub: "(16.2%, 4.2%)", align: "left", dx: 4pt, dy: 12pt),
-  ),
-  dominated: (
-    (x: 16.38, y: 4.38),
-    (x: 13.34, y: 7.09, label: "Dodo Review D", align: "right"),
-    (x: 16.00, y: 6.26, label: "Gemini 4 Argon", align: "left"),
-    (x: 17.30, y: 5.59),
-    (x: 15.79, y: 7.17),
-    (x: 16.39, y: 7.46),
-    (x: 12.86, y: 11.15),
-    (x: 13.51, y: 11.10),
-    (x: 16.73, y: 9.42),
-    (x: 14.92, y: 11.19, label: "Claude Fable 5.2", align: "right"),
-    (x: 11.98, y: 13.47),
-    (x: 17.24, y: 8.58, label: "Claude Opus 5.5", align: "right"),
-    (x: 17.45, y: 11.44),
-    (x: 10.44, y: 16.63, label: "Dodo Review H", align: "right"),
-    (x: 11.21, y: 19.01, label: "GPT-6.1 Sol", align: "right"),
-    (x: 11.21, y: 25.94, label: "GPT-6 Astra", align: "right"),
-  ),
-  iso-lines: (70, 75, 80),
-  x-range: (5, 19),
-  y-range: (0, 28),
-  x-ticks: (6, 8, 10, 12, 14, 16, 18),
-  y-ticks: (0, 5, 10, 15, 20, 25),
-  x-label: "Design-weighted upward error rate (fail → pass/uncertain, uncertain → pass) · lower is better",
-  y-label: "Design-weighted downward error rate",
-  legend-frontier: "Pareto frontier (7 runs)",
-  legend-dominated: "Dominated (16 runs)",
-)
-
-#takeaway[Common-96 · design-weighted · lower on both axes is better]
-#notes[Common-96 design-weighted (23 runs). Dodo Review A (13.3%, 5.2%) and Dodo Review B (16.2%, 4.2%) shift the frontier inward.]
-
-
-
-
-// =============================================================================
-// 18 · Results · Overall ranking (common-96)
-// =============================================================================
-#eyebrow[Results · Overall ranking (common-96)]
-= Dodo Review has low, balanced error
-
-#ranking-table(highlight: (1, 2, 3, 4))[
-  #table(
-    columns: (12%, 44%, 22%, 22%),
-    table.header(
-      align(right)[Rank],
-      [System / Model],
-      align(right)[Mean error (4 rates)],
-      align(right)[Max error (4 rates)],
-    ),
-    num(bold: true)[1], [*Dodo Review A*], num(bold: true)[9.6%], num(bold: true)[13.3%],
-    num(bold: true)[2], [*Dodo Review B*], num(bold: true)[10.1%], num[16.2%],
-    num(bold: true)[3], [*Dodo Review C*], num(bold: true)[10.1%], num[16.4%],
-    num(bold: true)[4], [*Dodo Review D*], num(bold: true)[10.6%], num(bold: true)[13.3%],
-    num[5], [Gemini 4 Argon #sub[(best single)]], num[11.0%], num[16.0%],
-    num[6], [Model A], num[11.7%], num[17.3%],
-    num[14], [Claude Fable 5.2], num[13.0%], num[15.6%],
-    num[17], [Claude Opus 5.5], num[13.5%], num[17.2%],
-    num[19], [Gemini 4 Neon], num[13.6%], num[22.9%],
-    num[23], [GPT-6 Astra], num[18.7%], num[27.1%],
-  )
-]
-
-#takeaway[Common-96 · mean and max of four rates: upward/downward × unweighted/design-weighted]
-#notes[All 23 common-96 systems ranked by arithmetic mean of four error rates (unweighted/design-weighted × upward/downward).]
-
-// =============================================================================
-// 20 · Results · Limits
-// =============================================================================
-#eyebrow[Results · Limits]
-= Some claims need evidence outside the package
-
-#compare(
-  [
-    == False alarms
-    Appendix specifications. \
-    Unused scripts. Stale comments.
-  ],
-  [
-    == Missing evidence
-    Upstream data. Codebooks. \
-    Calibration inputs.
-  ],
-)
-
-#takeaway[13 of 96 cases cannot be settled from the package alone.]
-#notes[13 of 96 common-96 cases (13.5%) have gold verdict uncertain.]
-
-// =============================================================================
 // 21 · Demo
 // =============================================================================
 #eyebrow[Demo]
@@ -550,6 +446,72 @@
 
 #takeaway[Live demo · dodo.review]
 #notes[Live preview URL: https://dodo-review-l3dsyrnhl-codedthinking.vercel.app (feat/verity-pipeline, commit 56307bc).]
+
+// =============================================================================
+// 19 · Results · Error Pareto
+// =============================================================================
+#eyebrow[Results · Error Pareto]
+= Missed errors and false alarms
+
+#image("figures/error-pareto-unweighted.svg", width: 100%)
+
+#takeaway[Common-96 · unweighted · lower on both axes is better]
+#notes[Common-96 unweighted (23 runs).]
+
+
+
+
+// =============================================================================
+// 18 · Results · Overall ranking (common-96)
+// =============================================================================
+#eyebrow[Results · Overall ranking (common-96)]
+= Dodo Review has low, balanced error
+
+#ranking-table(highlight: (1, 2, 3, 4))[
+  #table(
+    columns: (12%, 44%, 22%, 22%),
+    table.header(
+      align(right)[Rank],
+      [System / Model],
+      align(right)[Mean error (4 rates)],
+      align(right)[Max error (4 rates)],
+    ),
+    num(bold: true)[1], [*Dodo Review A*], num(bold: true)[9.6%], num(bold: true)[13.3%],
+    num(bold: true)[2], [*Dodo Review B*], num(bold: true)[10.1%], num[16.2%],
+    num(bold: true)[3], [*Dodo Review C*], num(bold: true)[10.1%], num[16.4%],
+    num(bold: true)[4], [*Dodo Review D*], num(bold: true)[10.6%], num(bold: true)[13.3%],
+    num[5], [Gemini 4 Argon #sub[(best single)]], num[11.0%], num[16.0%],
+    num[10], [Claude Fable 5.2], num[12.5%], num[14.9%],
+    num[14], [Gemini 4 Neon], num[13.0%], num[21.9%],
+    num[18], [Claude Opus 5.5], num[13.5%], num[17.2%],
+    num[23], [GPT-6 Astra], num[18.7%], num[27.1%],
+  )
+]
+
+#takeaway[Common-96 · mean and max of four rates: upward/downward × unweighted/design-weighted]
+#notes[All 23 common-96 systems ranked by arithmetic mean of four error rates (unweighted/design-weighted × upward/downward).]
+
+// =============================================================================
+// 20 · Results · Limits
+// =============================================================================
+#eyebrow[Results · Limits]
+= Some claims need evidence outside the package
+
+#compare(
+  [
+    == False alarms
+    Appendix specifications. \
+    Unused scripts. Stale comments.
+  ],
+  [
+    == Missing evidence
+    Upstream data. Codebooks. \
+    Calibration inputs.
+  ],
+)
+
+#takeaway[12 of 96 cases cannot be settled from the package alone.]
+#notes[12 of 96 common-96 cases (12.5%) have gold verdict uncertain.]
 
 // =============================================================================
 // 22 · Takeaways
