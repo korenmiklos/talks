@@ -1,0 +1,4 @@
+omp-agent/*
+!omp-agent/models.yml
+!omp-agent/sandbox-ext.mjs
+!omp-agent/system-prompt.md

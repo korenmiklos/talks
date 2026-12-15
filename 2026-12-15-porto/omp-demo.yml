@@ -1,0 +1,39 @@
+# Isolated OMP config for the local PII proxy demo.
+# Launched via `make omp` from demo/ with PI_CODING_AGENT_DIR set to ../omp-agent.
+# Disables local skills, extensions, rules, memory, advisor, MCP, SSH, and context files.
+skills:
+  enabled: false
+advisor:
+  enabled: false
+memory:
+  backend: off
+autolearn:
+  enabled: false
+bash:
+  enabled: false
+eval:
+  py: false
+  js: false
+web_search:
+  enabled: false
+disabledProviders:
+  - native
+  - omp-plugins
+  - claude
+  - claude-plugins
+  - agent-plugins
+  - codex
+  - agents
+  - gemini
+  - opencode
+  - cursor
+  - windsurf
+  - cline
+  - github
+  - vscode
+  - agents-md
+  - claude-md
+  - custom-context
+  - mcp-json
+  - ssh-json
+  - builtin-defaults

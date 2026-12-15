@@ -1,0 +1,27 @@
+(version 1)
+(allow default)
+
+;; Deny all file writes outside proxy/, omp-agent/, temp dirs, and /dev
+(deny file-write*)
+(allow file-write*
+  (subpath (param "PROXY_DIR"))
+  (subpath (param "AGENT_DIR"))
+  (subpath (param "OMP_CACHE_DIR"))
+  (subpath (param "OMP_RUN_DIR"))
+  (subpath "/private/tmp")
+  (subpath "/tmp")
+  (subpath "/private/var/folders")
+  (subpath "/dev"))
+
+;; Deny reading user files in HOME outside proxy/, omp-agent/, and omp's own runtime
+(deny file-read-data (subpath (param "HOME_DIR")))
+(allow file-read-data
+  (literal (param "HOME_DIR"))
+  (subpath (param "PROXY_DIR"))
+  (subpath (param "AGENT_DIR"))
+  (subpath (param "OMP_CACHE_DIR"))
+  (subpath (param "OMP_RUN_DIR"))
+  (subpath (param "OMP_NATIVES_DIR"))
+  (subpath (param "OMP_DIR"))
+  (subpath (param "OMP_BIN_DIR"))
+  (literal (param "CONFIG_FILE")))
