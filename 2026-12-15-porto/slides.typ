@@ -43,9 +43,9 @@
         num,
       )
       #v(6pt)
-      #text(size: 15.5pt, weight: 700, fill: c.ink, title)
+      #text(size: tokens.size.card-h2, weight: 700, fill: c.ink, title)
       #v(6pt)
-      #set text(size: 13pt, fill: c.muted)
+      #set text(size: tokens.size.card-body, fill: c.muted)
       #set par(leading: 0.42em)
       #body
     ],
@@ -144,7 +144,7 @@
           upper(it.label),
         )
         #v(3pt)
-        #text(size: 13.5pt, fill: c.ink, it.body)
+        #text(size: tokens.size.card-body, fill: c.ink, it.body)
       ],
     )),
     block(
@@ -152,7 +152,7 @@
       fill: c.pale,
       stroke: (left: tokens.stroke.accent-left + c.blue),
       inset: (x: 13pt, y: 10pt),
-      text(size: 13.5pt, weight: 500, fill: c.ink, conclusion),
+      text(size: tokens.size.card-body, weight: 500, fill: c.ink, conclusion),
     ),
   )
 }
@@ -457,22 +457,24 @@
 = Six models evaluated
 
 #v(8pt)
-#set text(size: 11.5pt)
-#table(
-  columns: (1.2fr, 1.15fr, 0.95fr, 0.9fr, 0.6fr, 1.1fr, 1.35fr),
-  inset: (x: 7pt, y: 7pt),
-  stroke: (x: none, y: tokens.stroke.rule + c.border),
-  fill: (_, row) => if row == 0 { c.ink } else { none },
-  table.header(
-    [*Model*], [*Developer*], [*Parameters*], [*File size*], [*Langs*], [*Runtime*], [*Output*],
-  ),
-  [Rampart], [National Design Studio], [18.5M], [14.7 MB], [7], [Browser, Node], [Typed, consistent tokens],
-  [Desert Ant Redact], [Desert Ant Labs], [23M], [11.6–24.5 MB], [27], [Browser, Node, native], [Typed labels],
-  [GLiNER2-PII], [Fastino], [205M], [not stated], [7], [Python, CPU], [Spans or redaction],
-  [LFM2.5 PII], [Liquid AI], [350M], [model-dep.], [16], [Transformers, CPU], [Labeled spans],
-  [PII-Tracer], [Perplexity], [\~600M], [variant-dep.], [13], [GGUF, MLX, vLLM], [Labeled placeholders],
-  [Privacy Filter (Nemotron v2)], [OpenMed], [1.4B / 50M active], [variant-dep.], [20], [Transformers, MLX], [55 label types],
-)
+#[
+  #set text(size: tokens.size.table-compact)
+  #table(
+    columns: (1.2fr, 1.15fr, 0.95fr, 0.9fr, 0.6fr, 1.1fr, 1.35fr),
+    inset: (x: 7pt, y: 7pt),
+    stroke: (x: none, y: tokens.stroke.rule + c.border),
+    fill: (_, row) => if row == 0 { c.ink } else { none },
+    table.header(
+      [*Model*], [*Developer*], [*Parameters*], [*File size*], [*Langs*], [*Runtime*], [*Output*],
+    ),
+    [Rampart], [National Design Studio], [18.5M], [14.7 MB], [7], [Browser, Node], [Typed, consistent tokens],
+    [Desert Ant Redact], [Desert Ant Labs], [23M], [11.6–24.5 MB], [27], [Browser, Node, native], [Typed labels],
+    [GLiNER2-PII], [Fastino], [205M], [not stated], [7], [Python, CPU], [Spans or redaction],
+    [LFM2.5 PII], [Liquid AI], [350M], [model-dep.], [16], [Transformers, CPU], [Labeled spans],
+    [PII-Tracer], [Perplexity], [\~600M], [variant-dep.], [13], [GGUF, MLX, vLLM], [Labeled placeholders],
+    [Privacy Filter (Nemotron v2)], [OpenMed], [1.4B / 50M active], [variant-dep.], [20], [Transformers, MLX], [55 label types],
+  )
+]
 
 #takeaway[The developer matters, not just the technical specs.]
 #notes[Compiled from public model cards for Rampart, Desert Ant, GLiNER2, LFM2.5, PII-Tracer, and Nemotron v2. Parameter counts reflect total or active values as reported.]
@@ -695,9 +697,71 @@
 #notes[Key takeaway: evaluate PII redaction together with the full agent—covering model knowledge, harness behavior, tool permissions, and every supported language.]
 
 // =============================================================================
-// 23 · 16 Discussion
+// 23 · 16 Architectural tradeoffs
 // =============================================================================
-#eyebrow[16 · Discussion]
+#eyebrow[16 · Architectural tradeoffs]
+= Sometimes a local LLM server is the right answer
+
+#v(10pt)
+#compare(
+  dark-right: true,
+  [
+    == High peak load (teaching)
+    100 students querying at the same time creates a sharp peak.
+
+    #v(8pt)
+    Local hardware sits idle most of the week and chokes in class — cloud or hybrid wins.
+  ],
+  [
+    == Steady load (SRE)
+    Best value for money: new Apple Silicon machines (even a MacBook or Mac mini) on-prem.
+
+    #v(8pt)
+    With a small, steady group of researchers, a local LLM server keeps all data inside the SRE.
+  ],
+)
+
+#takeaway[Workload variability decides: hybrid proxy for spiky peaks, local LLM server for steady SRE load.]
+#notes[Be honest about tradeoffs: a PII proxy is not always needed. For many SREs, running open-weight models on a few Apple Silicon machines (Mac mini / MacBook) is the best value for money and keeps everything on-prem. The key variable is workload variability: in teaching, 100 students hitting the server at once is a huge peak that local hardware cannot absorb; in an SRE with steady researcher traffic, a local server may work very well.]
+
+// =============================================================================
+// 24 · 17 Next steps
+// =============================================================================
+#eyebrow[17 · Next steps]
+= Two evals on the roadmap
+
+#v(10pt)
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 18pt,
+  rows: (265pt,),
+  num-card("01 · IN PROGRESS", [PII redaction: HUN-EVAL], [
+    Open Hungarian PII and disclosure-triage benchmark.
+
+    #v(8pt)
+    Submitted to Amazon Research Awards (decision Feb 2027).
+
+    #v(8pt)
+    #text(weight: 600, fill: c.ink)[Less directly relevant here, but tests real non-English leakage.]
+  ]),
+  num-card("02 · PLANNED FOR SRES", [Output disclosure check], [
+    Known rules: e.g., no figure or cell based on fewer than 5 observations.
+
+    #v(8pt)
+    Today: humans read code and explanations against a disclosure form.
+
+    #v(8pt)
+    #text(weight: 600, fill: c.ink)[Automate the check; keep human approval as the last step — build the eval first.]
+  ]),
+)
+
+#takeaway(emphasis: true)[Across both talks: we are in the business of building evals for scientific AI.]
+#notes[Two plans: (1) HUN-EVAL, a PII redaction benchmark for Hungarian (less directly relevant to this audience, but interesting as a template); (2) an automated disclosure-check eval and tool for SREs (directly relevant, not started yet). Today humans check code and researcher explanations against disclosure rules like the >=5 observations rule; much of that can be automated with human sign-off at the end — but you need an eval first. Theme across both Porto talks: building evals for scientific AI.]
+
+// =============================================================================
+// 25 · 18 Discussion
+// =============================================================================
+#eyebrow[18 · Discussion]
 = What should an SRE measure first?
 
 #v(18pt)
