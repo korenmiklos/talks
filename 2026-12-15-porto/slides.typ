@@ -454,7 +454,7 @@
 // 12 · 05 Comparison
 // =============================================================================
 #eyebrow[05 · Comparison]
-= Six models evaluated
+= Six local PII models
 
 #v(8pt)
 #[
