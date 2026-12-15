@@ -1,0 +1,16 @@
+id,name,birth_date,email,city,income_eur
+1,Ana Ferreira,1984-03-14,ana.ferreira@example.org,Porto,48200
+2,Diogo Santos,1979-11-02,diogo.santos@example.org,Lisbon,61500
+3,Sofia Almeida,1992-07-21,sofia.almeida@example.org,Porto,39800
+4,Tiago Oliveira,1988-01-09,tiago.oliveira@example.org,Braga,44100
+5,Beatriz Costa,1995-09-30,beatriz.costa@example.org,Porto,36400
+6,Miguel Pereira,1973-05-18,miguel.pereira@example.org,Lisbon,74900
+7,Ines Rodrigues,1990-12-05,ines.rodrigues@example.org,Coimbra,42700
+8,Joao Martins,1982-06-27,joao.martins@example.org,Porto,53600
+9,Catarina Silva,1986-04-11,catarina.silva@example.org,Lisbon,58300
+10,Pedro Sousa,1997-08-19,pedro.sousa@example.org,Braga,33900
+11,Anna Kovacs,1985-02-23,anna.kovacs@example.org,Porto,51200
+12,Lukas Novak,1976-10-08,lukas.novak@example.org,Lisbon,67400
+13,Elena Rossi,1991-05-03,elena.rossi@example.org,Coimbra,45800
+14,Marc Weber,1980-09-15,marc.weber@example.org,Braga,59100
+15,Clara Mendes,1993-01-28,clara.mendes@example.org,Porto,41500

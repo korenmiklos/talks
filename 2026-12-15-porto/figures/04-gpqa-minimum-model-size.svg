@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864 360" fill="none">
+  <!-- Subtitle -->
+  <text x="58" y="22" font-family="DM Sans, sans-serif" font-size="14" fill="#576382">Smallest available model with GPQA Diamond &gt; 77.7%</text>
+
+  <!-- Horizontal gridlines & Y-axis labels (y: 0 at 280, 25 at 55 => 9px per B) -->
+  <!-- 25 -->
+  <line x1="68" y1="55" x2="834" y2="55" stroke="#e4e8f5" stroke-width="1"/>
+  <text x="58" y="59" text-anchor="end" font-family="DM Mono, monospace" font-size="11" fill="#576382">25</text>
+  <!-- 20 -->
+  <line x1="68" y1="100" x2="834" y2="100" stroke="#e4e8f5" stroke-width="1"/>
+  <text x="58" y="104" text-anchor="end" font-family="DM Mono, monospace" font-size="11" fill="#576382">20</text>
+  <!-- 15 -->
+  <line x1="68" y1="145" x2="834" y2="145" stroke="#e4e8f5" stroke-width="1"/>
+  <text x="58" y="149" text-anchor="end" font-family="DM Mono, monospace" font-size="11" fill="#576382">15</text>
+  <!-- 10 -->
+  <line x1="68" y1="190" x2="834" y2="190" stroke="#e4e8f5" stroke-width="1"/>
+  <text x="58" y="194" text-anchor="end" font-family="DM Mono, monospace" font-size="11" fill="#576382">10</text>
+  <!-- 5 -->
+  <line x1="68" y1="235" x2="834" y2="235" stroke="#e4e8f5" stroke-width="1"/>
+  <text x="58" y="239" text-anchor="end" font-family="DM Mono, monospace" font-size="11" fill="#576382">5</text>
+  <!-- 0 -->
+  <line x1="68" y1="280" x2="834" y2="280" stroke="#ccd4f0" stroke-width="1.2"/>
+  <text x="58" y="284" text-anchor="end" font-family="DM Mono, monospace" font-size="11" fill="#576382">0</text>
+
+  <!-- Y-axis title -->
+  <text x="18" y="168" text-anchor="middle" transform="rotate(-90 18 168)" font-family="DM Sans, sans-serif" font-size="12" fill="#576382">Active parameters (billions)</text>
+
+  <!-- X-axis labels (Jul 2025 = 68, Oct = 216, Jan 2026 = 365, Apr = 514, Jul = 663, Oct = 812) -->
+  <text x="68" y="300" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" fill="#576382">Jul 2025</text>
+  <text x="216" y="300" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" fill="#576382">Oct</text>
+  <text x="365" y="300" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" fill="#576382">Jan 2026</text>
+  <text x="514" y="300" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" fill="#576382">Apr</text>
+  <text x="663" y="300" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" fill="#576382">Jul</text>
+  <text x="812" y="300" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" fill="#576382">Oct</text>
+
+  <!-- Step line:
+       22B -> y = 280 - 22*9 = 82 (from x=106 to x=352)
+       10B -> y = 280 - 10*9 = 190 (from x=352 to x=455)
+        3B -> y = 280 - 3*9 = 253 (from x=455 to x=834) -->
+  <polyline
+    points="106,82 352,82 352,190 455,190 455,253 834,253"
+    fill="none"
+    stroke="#1e3bd1"
+    stroke-width="3.2"
+    stroke-linejoin="round"
+    stroke-linecap="round"/>
+
+  <!-- Markers -->
+  <circle cx="106" cy="82" r="4.5" fill="#1e3bd1" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="352" cy="190" r="4.5" fill="#1e3bd1" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="455" cy="253" r="4.5" fill="#1e3bd1" stroke="#ffffff" stroke-width="1.6"/>
+
+  <!-- Annotations -->
+  <text x="114" y="57" font-family="DM Sans, sans-serif" font-size="12.5" font-weight="500" fill="#1a244a">Qwen3-235B-A22B</text>
+  <text x="114" y="73" font-family="DM Mono, monospace" font-size="12.5" font-weight="700" fill="#1e3bd1">22B</text>
+
+  <text x="361" y="165" font-family="DM Sans, sans-serif" font-size="12.5" font-weight="500" fill="#1a244a">MiniMax M2.1</text>
+  <text x="361" y="181" font-family="DM Mono, monospace" font-size="12.5" font-weight="700" fill="#1e3bd1">10B</text>
+
+  <text x="464" y="228" font-family="DM Sans, sans-serif" font-size="12.5" font-weight="500" fill="#1a244a">Qwen3.5-35B-A3B</text>
+  <text x="464" y="244" font-family="DM Mono, monospace" font-size="12.5" font-weight="700" fill="#1e3bd1">3B</text>
+
+  <text x="832" y="274" text-anchor="end" font-family="DM Mono, monospace" font-size="16" font-weight="700" fill="#1e3bd1">3B</text>
+
+  <!-- Footnote -->
+  <text x="58" y="332" font-family="DM Sans, sans-serif" font-size="10.5" fill="#576382">Minimum among models with known size; strictly above 77.7%.</text>
+  <text x="58" y="348" font-family="DM Sans, sans-serif" font-size="10.5" fill="#576382">Source: OpenRouter GPQA Diamond (October 15, 2026), by release date.</text>
+</svg>

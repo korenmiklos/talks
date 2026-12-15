@@ -235,37 +235,13 @@
 = Smaller models reach the same threshold
 
 #exhibit(
-  "figures/04-gpqa-minimum-model-size.png",
-  [OpenRouter, GPQA Diamond (October 16, 2026)],
+  "figures/04-gpqa-minimum-model-size.svg",
+  [OpenRouter, GPQA Diamond (October 15, 2026)],
 )
 #notes[Among models with known sizes, beating 77.7% on GPQA Diamond required 22B, later 10B, and then 3B active parameters. For local deployment, total model size and memory footprint still matter.]
 
 // =============================================================================
-// 05 · AI trends / Pareto frontier / Cost
-// =============================================================================
-#eyebrow[AI trends / Pareto frontier / Cost]
-= How much does a task cost?
-
-#exhibit(
-  "figures/05-cost-per-task.png",
-  [Artificial Analysis (October 21, 2026)],
-)
-#notes[Vertical axis: Intelligence Index. Horizontal axis: weighted average cost per benchmark task in USD on a log scale. The dashed line is the Pareto frontier.]
-
-// =============================================================================
-// 06 · AI trends / Pareto frontier / Time
-// =============================================================================
-#eyebrow[AI trends / Pareto frontier / Time]
-= How long does a task take?
-
-#exhibit(
-  "figures/06-time-per-task.png",
-  [Artificial Analysis (October 21, 2026) · Measure quality, cost, and time on your own tasks.],
-)
-#notes[Shows generation time per task (excluding time to first token and overhead). Different models sit on the cost vs. latency frontiers. In a controlled environment, measure quality on your own domain tasks—including what a redactor misses and what remains inferable.]
-
-// =============================================================================
-// 07 · AI trends / Verity benchmark
+// 05 · AI trends / Verity benchmark
 // =============================================================================
 #eyebrow[AI trends / Verity benchmark]
 = The largest models are not always the best
