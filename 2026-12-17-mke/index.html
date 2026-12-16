@@ -1,0 +1,1450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Better Executives Work at Better Firms — MKE 2026</title>
+  <link rel="icon" type="image/svg+xml" href="assets/bead-favicon.svg">
+  <link rel="stylesheet" href="vendor/reveal/dist/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/koren-mk.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ===================================================================== -->
+<!-- 01 / 18 — COVER                                                       -->
+<!-- ===================================================================== -->
+<section id="title">
+  <div class="cover-slide">
+    <div class="ct-confetti" aria-hidden="true">
+      <i class="px lav"  style="width:48px;height:48px;top:155px;right:56px"></i>
+      <i class="px grey" style="width:24px;height:24px;top:210px;right:116px"></i>
+      <i class="px red"  style="width:16px;height:16px;top:242px;right:76px"></i>
+      <i class="px red"  style="width:12px;height:12px;top:174px;right:150px"></i>
+      <i class="px grey" style="width:30px;height:30px;top:278px;right:44px"></i>
+      <i class="px lav"  style="width:38px;height:38px;bottom:116px;right:56px"></i>
+      <i class="px red"  style="width:18px;height:18px;bottom:92px;right:104px"></i>
+      <i class="px grey" style="width:14px;height:14px;bottom:138px;right:132px"></i>
+    </div>
+
+    <div class="cover-top">
+      <img class="cover-logo" src="assets/logo-koren-mk.svg" alt="koren.mk">
+      <span class="eyebrow">MKE Annual Conference · December 17, 2026</span>
+    </div>
+
+    <div class="cover-main">
+      <span class="cover-kicker">Executive Mobility &amp; Talent Allocation</span>
+      <h1 class="cover-title">Better executives work<br>at better firms</h1>
+      <p class="cover-subtitle">Identifying talent sorting from mobility networks</p>
+
+      <div class="cover-authors">
+        <div class="author-block">
+          <span class="author-name">Miklós Koren</span>
+          <span class="author-affil">CEU · HUN-REN KRTK · CEPR · CESifo</span>
+        </div>
+        <div class="author-block">
+          <span class="author-name">Ulrich Wohak</span>
+          <span class="author-affil">Central European University</span>
+        </div>
+        <div class="author-block">
+          <span class="author-name">Krisztina Orbán</span>
+          <span class="author-affil">Monash University</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-bottom">
+      <span>miklos@koren.work · koren.mk</span>
+      <span>ERC MACROMGR (101097789) · NKFIH Élvonal (144193)</span>
+    </div>
+  </div>
+  <aside class="notes">20-minute talk at MKE. Main deck is 18 slides; methods and robustness details live in Appendix A1–A9.</aside>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 02 / 18 — ECONOMIC QUESTION                                           -->
+<!-- ===================================================================== -->
+<section id="question">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow">Motivation</span>
+      </div>
+      <h2>Does executive sorting raise aggregate output?</h2>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="stack">
+          <p class="lead">Firm $i$ has productivity $A_i$; executive $m$ has talent $Z_m$. Their match produces $A_i Z_m$.</p>
+          <div class="eq-box red-bar">
+            $$Y = \sum_{(i,m) \in \mathcal{M}} A_i Z_m$$
+          </div>
+          <p>Holding the distributions of $A_i$ and $Z_m$ fixed, aggregate output rises with $\operatorname{Cov}(a_i, z_m)$.</p>
+          <p class="caption">Lucas (1978); Gabaix and Landier (2008); Terviö (2008); Hsieh and Klenow (2009).</p>
+        </div>
+
+        <div class="fig-frame">
+          <svg viewBox="0 0 430 330" width="430" height="330" role="img" aria-label="Positive assortative matching between ranked firms and ranked executives">
+            <text x="68" y="24" text-anchor="middle" font-family="DM Mono, monospace" font-size="12" fill="#5D5A88" letter-spacing="0.08em">FIRMS, RANKED</text>
+            <text x="352" y="24" text-anchor="middle" font-family="DM Mono, monospace" font-size="12" fill="#5D5A88" letter-spacing="0.08em">EXECUTIVES, RANKED</text>
+
+            <!-- dashed mismatch links -->
+            <line x1="90" y1="62"  x2="330" y2="162" stroke="#D4D2E3" stroke-width="1.6" stroke-dasharray="6 5"/>
+            <line x1="90" y1="162" x2="330" y2="62"  stroke="#D4D2E3" stroke-width="1.6" stroke-dasharray="6 5"/>
+            <line x1="90" y1="212" x2="330" y2="262" stroke="#D4D2E3" stroke-width="1.6" stroke-dasharray="6 5"/>
+
+            <!-- solid positive assortative links -->
+            <line x1="90" y1="62"  x2="330" y2="62"  stroke="#E61E25" stroke-width="2.6"/>
+            <line x1="90" y1="112" x2="330" y2="112" stroke="#E61E25" stroke-width="2.6"/>
+            <line x1="90" y1="162" x2="330" y2="162" stroke="#E61E25" stroke-width="2.6"/>
+            <line x1="90" y1="212" x2="330" y2="212" stroke="#E61E25" stroke-width="2.6"/>
+            <line x1="90" y1="262" x2="330" y2="262" stroke="#E61E25" stroke-width="2.6"/>
+
+            <!-- firm squares -->
+            <g font-family="Brockmann, sans-serif" font-size="15" font-weight="700" fill="#1D1D40" text-anchor="middle">
+              <rect x="48" y="42"  width="40" height="40" rx="4" fill="#F2F1FA" stroke="#1D1D40" stroke-width="2"/>
+              <text x="68" y="67">A₁</text>
+              <rect x="48" y="92"  width="40" height="40" rx="4" fill="#F2F1FA" stroke="#1D1D40" stroke-width="2"/>
+              <text x="68" y="117">A₂</text>
+              <rect x="48" y="142" width="40" height="40" rx="4" fill="#F2F1FA" stroke="#1D1D40" stroke-width="2"/>
+              <text x="68" y="167">A₃</text>
+              <rect x="48" y="192" width="40" height="40" rx="4" fill="#F2F1FA" stroke="#1D1D40" stroke-width="2"/>
+              <text x="68" y="217">A₄</text>
+              <rect x="48" y="242" width="40" height="40" rx="4" fill="#F2F1FA" stroke="#1D1D40" stroke-width="2"/>
+              <text x="68" y="267">A₅</text>
+            </g>
+
+            <!-- executive circles -->
+            <g font-family="Brockmann, sans-serif" font-size="15" font-weight="700" fill="#1D1D40" text-anchor="middle">
+              <circle cx="352" cy="62"  r="20" fill="#FFFFFF" stroke="#1D1D40" stroke-width="2"/>
+              <text x="352" y="67">Z₁</text>
+              <circle cx="352" cy="112" r="20" fill="#FFFFFF" stroke="#1D1D40" stroke-width="2"/>
+              <text x="352" y="117">Z₂</text>
+              <circle cx="352" cy="162" r="20" fill="#FFFFFF" stroke="#1D1D40" stroke-width="2"/>
+              <text x="352" y="167">Z₃</text>
+              <circle cx="352" cy="212" r="20" fill="#FFFFFF" stroke="#1D1D40" stroke-width="2"/>
+              <text x="352" y="217">Z₄</text>
+              <circle cx="352" cy="262" r="20" fill="#FFFFFF" stroke="#1D1D40" stroke-width="2"/>
+              <text x="352" y="267">Z₅</text>
+            </g>
+
+            <!-- legend -->
+            <line x1="60"  y1="312" x2="88"  y2="312" stroke="#E61E25" stroke-width="2.6"/>
+            <text x="96"  y="316" font-family="Brockmann, sans-serif" font-size="13.5" fill="#5D5A88">positive sorting</text>
+            <line x1="230" y1="312" x2="258" y2="312" stroke="#9795B5" stroke-width="1.6" stroke-dasharray="6 4"/>
+            <text x="266" y="316" font-family="Brockmann, sans-serif" font-size="13.5" fill="#5D5A88">frictions / mismatch</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 03 / 18 — PREVIEW OF FINDINGS                                         -->
+<!-- ===================================================================== -->
+<section id="preview">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow">Preview</span>
+      </div>
+      <h2>Preview of findings</h2>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="stat-tile red-top">
+          <span class="label-caps">Sorting correlation</span>
+          <div class="stat-value">0.660</div>
+          <div class="stat-label">Persistent firm–executive correlation</div>
+          <div class="stat-sub">Implied by AR(1) MLE sorting parameter $\hat{\rho} = 0.643$ across 1.85M links.</div>
+        </div>
+
+        <div class="stat-tile">
+          <span class="label-caps">2022 counterfactual</span>
+          <div class="stat-value">&minus;8.4%</div>
+          <div class="stat-label">Expected revenue under random assignment</div>
+          <div class="stat-sub">Model-based accounting on 441,093 active matches; perfect sorting adds +5.0%.</div>
+        </div>
+
+        <div class="stat-tile">
+          <span class="label-caps">Network coverage</span>
+          <div class="stat-value">514k</div>
+          <div class="stat-label">Connected components retained</div>
+          <div class="stat-sub">All 1.04M firms and 1.30M executives in the likelihood, not just the giant component.</div>
+        </div>
+      </div>
+
+      <p class="small slate">Hungarian corporate registry linked to annual accounts, 1990–2022. Five covariance parameters replace 2.34 million fixed effects.</p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 04 / 18 — DATA                                                        -->
+<!-- ===================================================================== -->
+<section id="data">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow">Data</span>
+      </div>
+      <h2>Hungarian executive mobility network, 1990–2022</h2>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2-wide-left">
+        <table class="ct-table">
+          <thead>
+            <tr>
+              <th>Full unpruned graph</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Firms</td><td>1,036,205</td></tr>
+            <tr><td>Executives</td><td>1,304,571</td></tr>
+            <tr><td>Unique firm–executive links</td><td>1,937,494</td></tr>
+            <tr><td>Connected components</td><td>514,095</td></tr>
+            <tr><td>Singleton components (1 firm, 1 exec)</td><td>280,891</td></tr>
+            <tr class="section-sep"><td>Giant component: firms / executives</td><td>33.0% / 29.6%</td></tr>
+            <tr><td>Bridge share of all edges</td><td class="num-red">81.8%</td></tr>
+            <tr><td>Mean shortest path (giant, exec pairs)</td><td>19.5 edges</td></tr>
+          </tbody>
+        </table>
+
+        <div class="stack">
+          <div class="panel navy-left">
+            <h3>Administrative universe</h3>
+            <p>Corporate registry appointments (<em>Cégjegyzék LTS</em>) linked to double-entry annual accounts (<em>Mérleg LTS</em>), excluding mining and finance.</p>
+          </div>
+          <div class="panel">
+            <h3>12.2 million spell-years</h3>
+            <p>Follows private and public firms over 33 years. Consecutive years with an unchanged executive team form one match cluster.</p>
+          </div>
+          <p class="caption">Links without positive sales remain in the graph and connect observed firms.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 05 / 18 — BIPARTITE GRAPH SCHEMATIC (FIGURE 1)                        -->
+<!-- ===================================================================== -->
+<section id="graph-schematic">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow">Data · Figure 1</span>
+      </div>
+      <h2>The bipartite executive–firm mobility graph</h2>
+    </div>
+
+    <div class="slide-body">
+      <div class="fig-frame">
+        <svg viewBox="0 0 1120 455" width="1120" height="455" role="img" aria-label="Bipartite graph of executives and firms showing a length-4 path, a 4-cycle, and small components">
+          <!-- Column titles -->
+          <text x="360" y="24" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" fill="#1D1D40" letter-spacing="0.08em">ONE FRAGMENT OF THE GIANT COMPONENT</text>
+          <text x="948" y="24" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" fill="#1D1D40" letter-spacing="0.08em">SMALL COMPONENTS</text>
+
+          <!-- Vertical dashed separator -->
+          <line x1="780" y1="34" x2="780" y2="415" stroke="#D4D2E3" stroke-width="1.6" stroke-dasharray="6 5"/>
+
+          <!-- Annotations -->
+          <text x="54" y="54" font-family="Brockmann, sans-serif" font-size="15.5" font-weight="600" fill="#E61E25">highlighted: length-4 path  1 – A – 6 – E – 9</text>
+          <text x="54" y="438" font-family="Brockmann, sans-serif" font-size="15.5" font-weight="600" fill="#148FFF">dashed: 4-cycle  3 – B – 7 – C – 3</text>
+
+          <!-- Legend center bottom -->
+          <circle cx="472" cy="433" r="8" fill="#FFFFFF" stroke="#1D1D40" stroke-width="1.8"/>
+          <text x="488" y="438" font-family="Brockmann, sans-serif" font-size="14.5" fill="#5D5A88">Executive</text>
+          <rect x="578" y="425" width="16" height="16" rx="2" fill="#F2F1FA" stroke="#1D1D40" stroke-width="1.8"/>
+          <text x="602" y="438" font-family="Brockmann, sans-serif" font-size="14.5" fill="#5D5A88">Firm</text>
+
+          <!-- Normal edges (giant fragment) -->
+          <!-- Coord map: x_svg = 58 + x*70, y_svg = 400 - y*66 -->
+          <g stroke="#B8B6CD" stroke-width="1.6">
+            <line x1="58"  y1="169" x2="226" y2="205.3"/> <!-- 2 - B -->
+            <line x1="58"  y1="314.2" x2="226" y2="277.9"/> <!-- 4 - C -->
+            <line x1="58"  y1="386.8" x2="226" y2="350.5"/> <!-- 5 - D -->
+            <line x1="58"  y1="314.2" x2="226" y2="350.5"/> <!-- 4 - D -->
+            <line x1="226" y1="350.5" x2="394" y2="314.2"/> <!-- D - 8 -->
+            <line x1="394" y1="314.2" x2="562" y2="277.9"/> <!-- 8 - F -->
+            <line x1="562" y1="205.3" x2="730" y2="277.9"/> <!-- E - 10 -->
+            <line x1="562" y1="277.9" x2="730" y2="277.9"/> <!-- F - 10 -->
+            <!-- Small components -->
+            <line x1="870" y1="74"  x2="1010" y2="122"/> <!-- 11 - G -->
+            <line x1="870" y1="122" x2="1010" y2="122"/> <!-- 12 - G -->
+            <line x1="870" y1="170" x2="1010" y2="122"/> <!-- 13 - G -->
+            <line x1="870" y1="242" x2="1010" y2="242"/> <!-- 14 - H -->
+            <line x1="870" y1="318" x2="1010" y2="318"/> <!-- 15 - I -->
+          </g>
+
+          <!-- Dashed 4-cycle: 3 - B - 7 - C - 3 -->
+          <g stroke="#148FFF" stroke-width="2.4" stroke-dasharray="7 5">
+            <line x1="58"  y1="241.6" x2="226" y2="205.3"/> <!-- 3 - B -->
+            <line x1="226" y1="205.3" x2="394" y2="241.6"/> <!-- B - 7 -->
+            <line x1="394" y1="241.6" x2="226" y2="277.9"/> <!-- 7 - C -->
+            <line x1="226" y1="277.9" x2="58"  y2="241.6"/> <!-- C - 3 -->
+          </g>
+
+          <!-- Highlighted length-4 path: 1 - A - 6 - E - 9 -->
+          <g stroke="#E61E25" stroke-width="3.4">
+            <line x1="58"  y1="96.4"  x2="226" y2="132.7"/> <!-- 1 - A -->
+            <line x1="226" y1="132.7" x2="394" y2="169.0"/> <!-- A - 6 -->
+            <line x1="394" y1="169.0" x2="562" y2="205.3"/> <!-- 6 - E -->
+            <line x1="562" y1="205.3" x2="730" y2="205.3"/> <!-- E - 9 -->
+          </g>
+
+          <!-- Executive nodes (circles) -->
+          <g font-family="Brockmann, sans-serif" font-size="14" font-weight="600" fill="#1D1D40" text-anchor="middle">
+            <!-- On highlighted path -->
+            <circle cx="58"  cy="96.4"  r="16" fill="#FFFFFF" stroke="#E61E25" stroke-width="2.6"/><text x="58"  y="101.4">1</text>
+            <circle cx="394" cy="169.0" r="16" fill="#FFFFFF" stroke="#E61E25" stroke-width="2.6"/><text x="394" y="174.0">6</text>
+            <circle cx="730" cy="205.3" r="16" fill="#FFFFFF" stroke="#E61E25" stroke-width="2.6"/><text x="730" y="210.3">9</text>
+            <!-- Other giant executives -->
+            <circle cx="58"  cy="169.0" r="16" fill="#FFFFFF" stroke="#1D1D40" stroke-width="1.8"/><text x="58"  y="174.0">2</text>
+            <circle cx="58"  cy="241.6" r="16" fill="#FFFFFF" stroke="#148FFF" stroke-width="2.2"/><text x="58"  y="246.6">3</text>
+            <circle cx="58"  cy="314.2" r="16" fill="#FFFFFF" stroke="#1D1D40" stroke-width="1.8"/><text x="58"  y="319.2">4</text>
+            <circle cx="58"  cy="386.8" r="16" fill="#FFFFFF" stroke="#1D1D40" stroke-width="1.8"/><text x="58"  y="391.8">5</text>
+            <circle cx="394" cy="241.6" r="16" fill="#FFFFFF" stroke="#148FFF" stroke-width="2.2"/><text x="394" y="246.6">7</text>
+            <circle cx="394" cy="314.2" r="16" fill="#FFFFFF" stroke="#1D1D40" stroke-width="1.8"/><text x="394" y="319.2">8</text>
+            <circle cx="730" cy="277.9" r="16" fill="#FFFFFF" stroke="#1D1D40" stroke-width="1.8"/><text x="730" y="282.9">10</text>
+            <!-- Small component executives -->
+            <circle cx="870" cy="74"  r="16" fill="#FFFFFF" stroke="#1D1D40" stroke-width="1.8"/><text x="870" y="79">11</text>
+            <circle cx="870" cy="122" r="16" fill="#FFFFFF" stroke="#1D1D40" stroke-width="1.8"/><text x="870" y="127">12</text>
+            <circle cx="870" cy="170" r="16" fill="#FFFFFF" stroke="#1D1D40" stroke-width="1.8"/><text x="870" y="175">13</text>
+            <circle cx="870" cy="242" r="16" fill="#FFFFFF" stroke="#1D1D40" stroke-width="1.8"/><text x="870" y="247">14</text>
+            <circle cx="870" cy="318" r="16" fill="#FFFFFF" stroke="#1D1D40" stroke-width="1.8"/><text x="870" y="323">15</text>
+          </g>
+
+          <!-- Firm nodes (squares) -->
+          <g font-family="Brockmann, sans-serif" font-size="14" font-weight="700" fill="#1D1D40" text-anchor="middle">
+            <!-- On highlighted path -->
+            <rect x="210" y="116.7" width="32" height="32" rx="3" fill="#FDECEC" stroke="#E61E25" stroke-width="2.6"/><text x="226" y="137.7">A</text>
+            <rect x="546" y="189.3" width="32" height="32" rx="3" fill="#FDECEC" stroke="#E61E25" stroke-width="2.6"/><text x="562" y="210.3">E</text>
+            <!-- Cycle firms -->
+            <rect x="210" y="189.3" width="32" height="32" rx="3" fill="#F2F1FA" stroke="#148FFF" stroke-width="2.2"/><text x="226" y="210.3">B</text>
+            <rect x="210" y="261.9" width="32" height="32" rx="3" fill="#F2F1FA" stroke="#148FFF" stroke-width="2.2"/><text x="226" y="282.9">C</text>
+            <!-- Other firms -->
+            <rect x="210" y="334.5" width="32" height="32" rx="3" fill="#F2F1FA" stroke="#1D1D40" stroke-width="1.8"/><text x="226" y="355.5">D</text>
+            <rect x="546" y="261.9" width="32" height="32" rx="3" fill="#F2F1FA" stroke="#1D1D40" stroke-width="1.8"/><text x="562" y="282.9">F</text>
+            <!-- Small component firms -->
+            <rect x="994" y="106" width="32" height="32" rx="3" fill="#F2F1FA" stroke="#1D1D40" stroke-width="1.8"/><text x="1010" y="127">G</text>
+            <rect x="994" y="226" width="32" height="32" rx="3" fill="#F2F1FA" stroke="#1D1D40" stroke-width="1.8"/><text x="1010" y="247">H</text>
+            <rect x="994" y="302" width="32" height="32" rx="3" fill="#F2F1FA" stroke="#1D1D40" stroke-width="1.8"/><text x="1010" y="323">I</text>
+          </g>
+
+          <!-- Small components note -->
+          <text x="945" y="384" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="14.5" fill="#5D5A88">≈ 514,000 further components,</text>
+          <text x="945" y="405" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="14.5" fill="#5D5A88">280,891 a single firm–executive pair</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 06 / 18 — DEGREE & COMPONENT DISTRIBUTIONS (FIGURE 2)                 -->
+<!-- ===================================================================== -->
+<section id="graph-descriptives">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow">Data · Figure 2</span>
+      </div>
+      <h2>Most links sit in sparse chains and small components</h2>
+    </div>
+
+    <div class="slide-body">
+      <div class="fig-frame">
+        <img src="figures/graph_descriptives.svg" alt="Degree and component-size distributions in the full linked executive-firm graph" style="max-height:470px;">
+      </div>
+      <p class="caption">Full linked executive–firm graph before spectral pruning (1,036,205 firms, 1,304,571 executives, 1,937,494 edges). Logarithmic axes.</p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 07 / 18 — WHY FIXED EFFECTS & LEAVE-OUT LOSE THE ECONOMY              -->
+<!-- ===================================================================== -->
+<section id="fe-problem">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow">Empirical Challenge</span>
+      </div>
+      <h2>Fixed effects and leave-out discard most of the economy</h2>
+    </div>
+
+    <div class="slide-body">
+      <p class="lead">Outcome model: $y_{im} = a_i + z_m + \varepsilon_{im}$. Limited mobility makes fixed effects noisy; leave-out corrections require cycles (leverage $h_k &lt; 1$).</p>
+
+      <div class="grid-2 top">
+        <div class="stack-sm">
+          <span class="label-caps">Leave-out admissibility funnel (KSS)</span>
+          <table class="ct-table compact">
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>Pairs</th>
+                <th>Share</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Unique matched pairs</td><td>1,732,154</td><td>100.0%</td></tr>
+              <tr><td>Drop bridges ($h_k = 1$)</td><td>265,995</td><td>15.4%</td></tr>
+              <tr class="row-highlight"><td>Largest 2-edge-connected block</td><td>175,661</td><td class="num-red">10.1%</td></tr>
+            </tbody>
+          </table>
+          <p class="caption">Kline, Saggio and Sølvsten (2020); Wohak and Koren (2025). Bridges make up 81.8% of all edges.</p>
+        </div>
+
+        <div class="stack-sm">
+          <span class="label-caps">Giant component vs. outside</span>
+          <table class="ct-table compact">
+            <thead>
+              <tr>
+                <th>Firm characteristic</th>
+                <th>Giant</th>
+                <th>Other</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Mean employment</td><td>9.1</td><td>3.5</td></tr>
+              <tr><td>Median employment</td><td>1.4</td><td>1.2</td></tr>
+              <tr><td>Founder-managed</td><td>46.8%</td><td class="num-red">72.1%</td></tr>
+              <tr><td>Manufacturing</td><td>8.5%</td><td>9.5%</td></tr>
+            </tbody>
+          </table>
+          <p class="caption">Giant component holds 33.0% of firms and 55.9% of firm-average employment.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 08 / 18 — IDENTIFICATION FROM MOBILITY CHAINS                         -->
+<!-- ===================================================================== -->
+<section id="identification">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow">Identification</span>
+      </div>
+      <h2>Identification from executive mobility chains</h2>
+    </div>
+
+    <div class="slide-body">
+      <div class="fig-frame">
+        <svg viewBox="0 0 980 165" width="980" height="165" role="img" aria-label="Three-edge chain m1 to i1 to m2 to i2 linking two non-overlapping outcomes">
+          <!-- edges -->
+          <line x1="150" y1="84" x2="365" y2="84" stroke="#E61E25" stroke-width="4.2"/>
+          <line x1="365" y1="84" x2="615" y2="84" stroke="#9795B5" stroke-width="2.6" stroke-dasharray="7 5"/>
+          <line x1="615" y1="84" x2="830" y2="84" stroke="#E61E25" stroke-width="4.2"/>
+
+          <!-- edge labels -->
+          <text x="258" y="34" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="18" font-weight="700" fill="#E61E25">outcome y(i₁, m₁)</text>
+          <text x="490" y="36" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="15.5" fill="#5D5A88">m₂ moves from i₁ to i₂</text>
+          <text x="722" y="34" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="18" font-weight="700" fill="#E61E25">outcome y(i₂, m₂)</text>
+
+          <!-- nodes -->
+          <circle cx="150" cy="84" r="26" fill="#FFFFFF" stroke="#1D1D40" stroke-width="2.6"/>
+          <text x="150" y="91" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="19" font-weight="700" fill="#1D1D40">m₁</text>
+
+          <rect x="339" y="58" width="52" height="52" rx="5" fill="#F2F1FA" stroke="#1D1D40" stroke-width="2.6"/>
+          <text x="365" y="91" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="19" font-weight="700" fill="#1D1D40">i₁</text>
+
+          <circle cx="615" cy="84" r="26" fill="#FFFFFF" stroke="#1D1D40" stroke-width="2.6"/>
+          <text x="615" y="91" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="19" font-weight="700" fill="#1D1D40">m₂</text>
+
+          <rect x="804" y="58" width="52" height="52" rx="5" fill="#F2F1FA" stroke="#1D1D40" stroke-width="2.6"/>
+          <text x="830" y="91" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="19" font-weight="700" fill="#1D1D40">i₂</text>
+
+          <!-- captions -->
+          <text x="150" y="140" text-anchor="middle" font-family="DM Mono, monospace" font-size="13.5" fill="#5D5A88">executive 1</text>
+          <text x="365" y="140" text-anchor="middle" font-family="DM Mono, monospace" font-size="13.5" fill="#5D5A88">firm 1</text>
+          <text x="615" y="140" text-anchor="middle" font-family="DM Mono, monospace" font-size="13.5" fill="#5D5A88">executive 2</text>
+          <text x="830" y="140" text-anchor="middle" font-family="DM Mono, monospace" font-size="13.5" fill="#5D5A88">firm 2</text>
+        </svg>
+      </div>
+
+      <p>The two endpoint outcomes share neither firm nor executive, so their transitory shocks are independent.</p>
+
+      <div class="eq-box red-bar">
+        $$\operatorname{Cov}(y_{i_1 m_1}, y_{i_2 m_2}) = \rho\,(\sigma_a + \rho\sigma_z)(\sigma_z + \rho\sigma_a)$$
+      </div>
+
+      <p>On a forest, extending any path by two edges multiplies covariance by $\rho^2$. The decay rate identifies $|\rho|$; mixed firm–executive paths and scale parameters identify its sign.</p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 09 / 18 — EMPIRICAL COVARIANCE DECAY (FIGURE 3)                       -->
+<!-- ===================================================================== -->
+<section id="cov-decay">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow">Evidence · Figure 3</span>
+      </div>
+      <h2>Revenue covariance decays along mobility paths</h2>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2-wide-left">
+        <div class="fig-frame">
+          <img src="figures/cov_decay_moments.svg" alt="Covariance of year-adjusted log revenues along the executive mobility network" style="max-height:485px;">
+        </div>
+
+        <div class="stack">
+          <div class="panel accent-left">
+            <h3>Geometric decay</h3>
+            <p>Firm–firm covariance falls from <strong>0.833</strong> (2 links) to <strong>0.295</strong> (4 links) to <strong>0.082</strong> (6 links).</p>
+          </div>
+          <div class="panel">
+            <h3>Minimum-distance fit</h3>
+            <p>8 moments across firm, executive, and mixed paths yield $\hat{\rho} = 0.586$ (implied $\operatorname{Corr}(a,z) = 0.596$).</p>
+          </div>
+          <p class="caption">78,998 walk pairs per point; 1.96 SE bars. Hollow diamond at 2 links compares executives at the same firm and is excluded from the fit.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 10 / 18 — THE FIVE-PARAMETER GMRF MODEL                               -->
+<!-- ===================================================================== -->
+<section id="gmrf-model">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow">Model</span>
+      </div>
+      <h2>A five-parameter network model</h2>
+    </div>
+
+    <div class="slide-body">
+      <p class="lead">Stack all latent firm and executive effects in $\mathbf{x} = (\mathbf{a}^\top, \mathbf{z}^\top)^\top \sim \mathcal{N}(\mathbf{0}, \mathbf{Q}^{-1})$.</p>
+
+      <div class="eq-box">
+        $$\mathbf{Q} = \frac{1}{1-\rho^2}\,\mathbf{S}\Big[(1-\rho^2)\mathbf{I} + \rho^2\mathbf{D} - \rho\mathbf{A}\Big]\mathbf{S}, \qquad \mathbf{S} = \operatorname{diag}(\sigma_a^{-1}\mathbf{I}_{N_f},\; \sigma_z^{-1}\mathbf{I}_{N_m})$$
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Gaussian Markov random field</h3>
+          <p>Off-diagonals of $\mathbf{Q}$ are nonzero only on observed links $\mathbf{A}$. Conditional on direct neighbors, distant nodes are independent; on a forest every link has correlation $\rho$.</p>
+        </div>
+
+        <div class="panel navy-left">
+          <h3>Five parameters, full economy</h3>
+          <p>$\boldsymbol{\theta} = (\sigma_a, \sigma_z, \rho, \sigma_\varepsilon, \eta)$. Sparse Cholesky evaluates the exact marginal likelihood on all 2.34M nodes and 514,095 components.</p>
+        </div>
+      </div>
+
+      <p class="caption">Spectral pruning removes 90,329 cycle-closing links (4.7%) while keeping every node and component. <a class="back-link" href="#/appendix-1">Methods in Appendix A1–A3 →</a></p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 11 / 18 — SEPARATING SORTING FROM WITHIN-FIRM SHOCKS                  -->
+<!-- ===================================================================== -->
+<section id="shocks">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow">Estimation</span>
+      </div>
+      <h2>Separating sorting from persistent firm shocks</h2>
+    </div>
+
+    <div class="slide-body">
+      <p class="lead">Business shocks persist across successive executive teams at the same firm. Three estimators isolate sorting from within-firm persistence.</p>
+
+      <div class="grid-3">
+        <div class="panel">
+          <span class="label-caps">Method 1</span>
+          <h3>Minimum distance</h3>
+          <p>Matches cross-firm covariances along network walks; excludes the same-firm two-link executive pair.</p>
+        </div>
+
+        <div class="panel accent-left">
+          <span class="label-caps red">Method 2 · Preferred</span>
+          <h3>AR(1) MLE</h3>
+          <p>Orders match clusters chronologically within each firm; shock correlation decays as $\eta^{|r_g - r_h|}$ across transitions.</p>
+        </div>
+
+        <div class="panel">
+          <span class="label-caps">Method 3</span>
+          <h3>Firm-average MLE</h3>
+          <p>Collapses each firm to one average log-revenue outcome; allows arbitrary shock dependence within a firm.</p>
+        </div>
+      </div>
+
+      <p class="small slate">Both likelihoods estimate the common intercept and calendar-year effects jointly with $\boldsymbol{\theta}$ by generalized least squares.</p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 12 / 18 — MAIN RESULTS: TABLE 1 PANEL A                               -->
+<!-- ===================================================================== -->
+<section id="table1-methods">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow">Results · Table 1A</span>
+      </div>
+      <h2>All three estimators find strong positive sorting</h2>
+    </div>
+
+    <div class="slide-body">
+      <table class="ct-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Minimum distance</th>
+            <th class="col-red">AR(1) MLE (preferred)</th>
+            <th>Firm-average MLE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Sorting parameter $\rho$</td><td>0.586</td><td class="col-red">0.643</td><td>0.661</td></tr>
+          <tr><td>Firm scale $\sigma_a$</td><td>1.334</td><td class="col-hl">1.044</td><td>1.040</td></tr>
+          <tr><td>Executive scale $\sigma_z$</td><td>0.116</td><td class="col-hl">0.131</td><td>0.105</td></tr>
+          <tr><td>Match shock $\sigma_\varepsilon$</td><td>1.799</td><td class="col-hl">1.750</td><td>1.562</td></tr>
+          <tr class="section-sep"><td>Implied $\operatorname{Corr}(a, z)$</td><td>0.596</td><td class="col-red">0.660</td><td>0.683</td></tr>
+          <tr><td>Within-firm AR(1) $\eta$</td><td>&mdash;</td><td class="col-hl">0.523</td><td>&mdash;</td></tr>
+          <tr><td>Observations</td><td>2,922,926</td><td class="col-hl">1,847,165</td><td>951,952</td></tr>
+        </tbody>
+      </table>
+
+      <p class="caption">Common estimation graph (1,847,165 retained links; 1,666,623 observed match clusters across 951,952 firms). Implied $\operatorname{Corr}(a,z)$ uses exact graph-implied second moments from $\mathbf{Q}^{-1}$. Firm-average $\hat{\rho}$ sits within 2% of optimizer cap 0.668.</p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 13 / 18 — SAMPLE COVERAGE: TABLE 1 PANEL B                            -->
+<!-- ===================================================================== -->
+<section id="table1-samples">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow">Results · Table 1B</span>
+      </div>
+      <h2>Excluding small components lowers estimated sorting</h2>
+    </div>
+
+    <div class="slide-body">
+      <div class="bar-list">
+        <div class="bar-item">
+          <div class="bar-item-label">Full sample<span class="bar-item-sub">1,847,165 links · 514k comp.</span></div>
+          <div class="bar-track"><div class="bar-fill red" style="width:66.0%"></div></div>
+          <div class="bar-val red">0.660</div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-item-label">Excluding singletons<span class="bar-item-sub">1,566,274 links · 233k comp.</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:59.9%"></div></div>
+          <div class="bar-val">0.599</div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-item-label">Giant component only<span class="bar-item-sub">736,465 links · 1 comp.</span></div>
+          <div class="bar-track"><div class="bar-fill slate" style="width:52.2%"></div></div>
+          <div class="bar-val">0.522</div>
+        </div>
+      </div>
+
+      <table class="ct-table compact">
+        <thead>
+          <tr>
+            <th>AR(1) MLE across samples</th>
+            <th>$\hat{\rho}$</th>
+            <th>$\hat{\sigma}_a$</th>
+            <th>$\hat{\sigma}_z$</th>
+            <th>$\hat{\eta}$</th>
+            <th>Implied $\operatorname{Corr}(a,z)$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight"><td>Full pruned graph</td><td class="num-red">0.643</td><td>1.044</td><td>0.131</td><td>0.523</td><td class="num-red">0.660</td></tr>
+          <tr><td>Excluding singletons</td><td>0.586</td><td>1.074</td><td>0.216</td><td>0.530</td><td>0.599</td></tr>
+          <tr><td>Giant component only</td><td>0.517</td><td>1.212</td><td>0.258</td><td>0.537</td><td>0.522</td></tr>
+        </tbody>
+      </table>
+
+      <p class="caption">Bars display graph-implied $\operatorname{Corr}(a,z)$. Small components anchor total revenue variance and change estimated sorting.</p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 14 / 18 — VARIANCE DECOMPOSITION (2022)                               -->
+<!-- ===================================================================== -->
+<section id="variance-decomp">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow">Economic Significance · Table 2</span>
+      </div>
+      <h2>Sorting is ten times the direct executive variance</h2>
+    </div>
+
+    <div class="slide-body">
+      <p class="lead">Log-revenue variance across 441,093 active matches in 2022 ($\operatorname{Var}(\ln R) = 4.344$).</p>
+
+      <div class="vbar" role="img" aria-label="Variance shares: Firm 25.1%, Executive 0.4%, Sorting 4.0%, Match shocks 70.5%">
+        <div class="vbar-seg vbar-firm">Firm 25.1%</div>
+        <div class="vbar-seg vbar-exec" title="Executive 0.4%"></div>
+        <div class="vbar-seg vbar-cross">4.0%</div>
+        <div class="vbar-seg vbar-eps">Match shocks 70.5%</div>
+      </div>
+
+      <div class="vbar-legend">
+        <div class="vbar-leg-item firm">
+          <div class="vbar-leg-pct">25.1%</div>
+          <div class="vbar-leg-name">Firm effects</div>
+          <div class="vbar-leg-var">$V_{\text{firm}} = 1.089$</div>
+        </div>
+        <div class="vbar-leg-item exec">
+          <div class="vbar-leg-pct">0.4%</div>
+          <div class="vbar-leg-name">Executive effects</div>
+          <div class="vbar-leg-var">$V_{\text{exec}} = 0.016$</div>
+        </div>
+        <div class="vbar-leg-item cross">
+          <div class="vbar-leg-pct">4.0%</div>
+          <div class="vbar-leg-name">Sorting ($2\operatorname{Cov}$)</div>
+          <div class="vbar-leg-var">$V_{\text{cross}} = 0.175$</div>
+        </div>
+        <div class="vbar-leg-item eps">
+          <div class="vbar-leg-pct">70.5%</div>
+          <div class="vbar-leg-name">Match shocks</div>
+          <div class="vbar-leg-var">$V_{\varepsilon} = 3.064$</div>
+        </div>
+      </div>
+
+      <p class="small slate">Executive dispersion is small on its own, yet strong positive correlation with the much larger firm component amplifies its share of revenue variance.</p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 15 / 18 — COUNTERFACTUALS (TABLE 2)                                   -->
+<!-- ===================================================================== -->
+<section id="counterfactuals">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow">Economic Significance · Table 2</span>
+      </div>
+      <h2>Random assignment lowers expected revenue by 8.4%</h2>
+    </div>
+
+    <div class="slide-body">
+      <p>Spanning forest of 2022 links ($\mu = 9.258$): $\ln\mathrm{E}[R] = \mu + \tfrac{1}{2}\operatorname{Var}(\ln R)$.</p>
+
+      <table class="ct-table compact">
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th class="col-hl">Baseline<span class="subhead">AR(1) MLE</span></th>
+            <th class="col-red">Random<span class="subhead">$\rho = 0$</span></th>
+            <th>No exec. het.<span class="subhead">$\sigma_z = 0$</span></th>
+            <th>Mean-pres.<span class="subhead">$\sigma_z = 0$</span></th>
+            <th>Perfect<span class="subhead">$\rho \to 1$</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>$V_{\text{firm}}$</td><td class="col-hl">1.089</td><td>1.089</td><td>1.089</td><td>1.089</td><td>1.089</td></tr>
+          <tr><td>$V_{\text{executive}}$</td><td class="col-hl">0.016</td><td>0.016</td><td>0.000</td><td>0.000</td><td>0.017</td></tr>
+          <tr><td>$V_{\text{cross}}$</td><td class="col-hl">0.175</td><td class="col-red">0.000</td><td>0.000</td><td>0.000</td><td>0.272</td></tr>
+          <tr><td>$V_{\varepsilon}$</td><td class="col-hl">3.064</td><td>3.064</td><td>3.064</td><td>3.064</td><td>3.064</td></tr>
+          <tr class="section-sep"><td>$\operatorname{Var}(\ln R)$</td><td class="col-hl">4.344</td><td>4.169</td><td>4.153</td><td>4.153</td><td>4.442</td></tr>
+          <tr><td>$\ln\mathrm{E}[R]$</td><td class="col-hl">11.430</td><td class="col-red">11.342</td><td>11.334</td><td>11.342</td><td class="num-navy">11.478</td></tr>
+          <tr><td>Change in $\mathrm{E}[R]$</td><td class="col-hl">baseline</td><td class="col-red">&minus;8.4%</td><td>&minus;9.1%</td><td>&minus;8.4%</td><td class="num-navy">+5.0%</td></tr>
+        </tbody>
+      </table>
+
+      <p class="caption">Partial-equilibrium accounting holding marginal distributions of firm and executive quality and match counts fixed; no re-estimation.</p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 16 / 18 — ROBUSTNESS & OBSERVABLES (LATEST PR #193 APPENDIX D)        -->
+<!-- ===================================================================== -->
+<section id="robustness">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow">Robustness · Appendix D</span>
+      </div>
+      <h2>Sorting persists after controlling for observables</h2>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2-wide-left top">
+        <div class="stack-sm">
+          <span class="label-caps">AR(1) MLE with jointly profiled mean controls (Table D.1)</span>
+          <table class="ct-table compact">
+            <thead>
+              <tr>
+                <th>Mean specification</th>
+                <th>$\hat{\rho}$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight"><td>Calendar year (Table 1 baseline)</td><td class="num-red">0.643</td></tr>
+              <tr><td>Two-digit industry $\times$ year</td><td>0.667</td></tr>
+              <tr><td>Year + firm &amp; executive degrees</td><td>0.630</td></tr>
+              <tr><td>Year + biographies (founder, age, exp.)</td><td>0.606</td></tr>
+              <tr><td>Year + biographies + HQ coordinates</td><td>0.605</td></tr>
+            </tbody>
+          </table>
+          <p class="caption">All fits use the same 1,666,623 matches and 1,847,165 links. <a class="back-link" href="#/appendix-7">Full Table D.1 →</a></p>
+        </div>
+
+        <div class="stack">
+          <div class="panel navy-left">
+            <h3>Proximity along walks</h3>
+            <p>From 2 to 6 links, mean headquarters distance rises from <strong>33.6</strong> to <strong>61.6 km</strong>; same-industry share falls from <strong>23.6%</strong> to <strong>8.2%</strong>.</p>
+          </div>
+          <div class="panel">
+            <h3>Decay within industry</h3>
+            <p>Controlling for geography leaves exponential decay $\kappa$ unchanged (0.561 vs. 0.571); adding same-industry lowers it to 0.330, but decay remains strong. <a class="back-link" href="#/appendix-8">Tables D.2–D.3 →</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 17 / 18 — INTERPRETATION & SCOPE                                      -->
+<!-- ===================================================================== -->
+<section id="scope">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow">Discussion</span>
+      </div>
+      <h2>Interpretation and scope</h2>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="panel navy-left">
+          <span class="label-caps">Identification</span>
+          <h3>Cross-firm independence</h3>
+          <p>Interpreting covariance decay as firm productivity and executive talent requires transitory shocks to be independent across distinct firms.</p>
+        </div>
+
+        <div class="panel">
+          <span class="label-caps">Economic channels</span>
+          <h3>Founders and legacies</h3>
+          <p>Owner-managers blend executive talent with ownership decisions. Endogenous turnover and post-departure legacies can enter estimated effects.</p>
+        </div>
+
+        <div class="panel accent-left">
+          <span class="label-caps">Portability</span>
+          <h3>Other sparse networks</h3>
+          <p>The variance-stable GMRF extends directly to sparse buyer–supplier graphs, inventor collaborations, and non-bipartite networks.</p>
+        </div>
+      </div>
+
+      <p class="small slate">When mobility is dense (Veneto workers), GMRF and leave-out agree (0.160 vs. 0.155). When mobility is sparse, GMRF retains the entire graph. <a class="back-link" href="#/appendix-6">Table S2 →</a></p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 18 / 18 — CONCLUSION (DARK NAVY CLOSING)                              -->
+<!-- ===================================================================== -->
+<section id="conclusion" class="dark-slide">
+  <div class="closing-slide">
+    <div class="ct-confetti" aria-hidden="true">
+      <i class="px w15" style="width:40px;height:40px;top:92px;right:64px"></i>
+      <i class="px red" style="width:18px;height:18px;top:140px;right:116px"></i>
+      <i class="px w25" style="width:14px;height:14px;top:104px;right:148px"></i>
+      <i class="px red" style="width:22px;height:22px;top:154px;right:54px"></i>
+    </div>
+
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow" style="color:rgba(255,255,255,0.55)">Summary</span>
+      </div>
+      <h2>Takeaways</h2>
+    </div>
+
+    <div class="closing-grid">
+      <div class="closing-card">
+        <div class="closing-num">0.660</div>
+        <div class="closing-title">Strong positive sorting</div>
+        <div class="closing-desc">Preferred AR(1) MLE estimates $\hat{\rho} = 0.643$, robust across minimum distance, firm averages, and observable controls.</div>
+      </div>
+
+      <div class="closing-card">
+        <div class="closing-num">514<span class="accent">k</span></div>
+        <div class="closing-title">Full-economy network</div>
+        <div class="closing-desc">Five parameters replace 2.34 million fixed effects and keep every connected component instead of 10% of links.</div>
+      </div>
+
+      <div class="closing-card">
+        <div class="closing-num"><span class="accent">&minus;8.4%</span></div>
+        <div class="closing-title">Aggregate revenue stakes</div>
+        <div class="closing-desc">Random assignment lowers expected 2022 revenue by 8.4%; perfect sorting adds 5.0% over the observed allocation.</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="closing-links">
+        <span>Miklós Koren · <strong style="color:#fff">miklos@koren.work</strong> · koren.mk</span>
+        <a class="ct-btn-pill" href="#/appendix-1">Methods Appendix →</a>
+      </div>
+      <div class="slide-foot" style="margin-top:14px">
+        <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+        <span class="slide-num"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- APPENDIX A1 — LINK-FORMATION MICROFOUNDATION                          -->
+<!-- ===================================================================== -->
+<section id="appendix-1" data-appendix="true">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow appendix">Appendix · Microfoundation</span>
+      </div>
+      <h2>From selective link formation to the GMRF</h2>
+    </div>
+
+    <div class="slide-body">
+      <p>Before matching, types are independent: $a_i \sim \mathcal{N}(0,\omega_a^2)$, $z_m \sim \mathcal{N}(0,\omega_z^2)$. Potential links form with logistic probability $p_{im} = \frac{\exp(\kappa + h_{im})}{1 + \exp(\kappa + h_{im})}$:</p>
+
+      <div class="eq-box">
+        $$h_{im}(\mathbf{x}) = \frac{1}{\tau}\!\left(a_i z_m - \alpha_1 a_i - \zeta_1 z_m - \frac{\alpha_2}{2}a_i^2 - \frac{\zeta_2}{2}z_m^2\right)$$
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Sparse-link approximation</h3>
+          <p>When links are rare, keeping formed-link kernels $e^{h_{im}}$ yields a Gaussian density $p^+(\mathbf{x}\mid E) \propto \exp(-\tfrac{1}{2}\mathbf{x}^\top\mathbf{Q}\mathbf{x} + \mathbf{b}^\top\mathbf{x})$.</p>
+        </div>
+
+        <div class="panel navy-left">
+          <h3>Exact coefficient matching</h3>
+          <p>With $\tau = \frac{\sigma_a\sigma_z(1-\rho^2)}{\rho}$, $\alpha_2 = \rho\frac{\sigma_z}{\sigma_a}$, $\zeta_2 = \rho\frac{\sigma_a}{\sigma_z}$, link selection generates the exact variance-stable precision $\mathbf{Q}$.</p>
+        </div>
+      </div>
+
+      <p class="caption">Proposition 1 (SM 6): under augmented-graph spectral margin $|\rho|\lambda_{\mathrm{NB}}^{(1)}(G;D) &lt; 1$, KL divergence and log-likelihood error relative to the complete logit network are $O(e^\kappa)$ as $\kappa \to -\infty$.</p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Back to summary</a></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- APPENDIX A2 — EXACT LIKELIHOOD & WOODBURY COMPUTATION                 -->
+<!-- ===================================================================== -->
+<section id="appendix-2" data-appendix="true">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow appendix">Appendix · Computation</span>
+      </div>
+      <h2>Exact sparse likelihood via Woodbury identity</h2>
+    </div>
+
+    <div class="slide-body">
+      <p>Integrating out latent types $\mathbf{x}$ from $\mathbf{y} = \mathbf{V}\mathbf{x} + \boldsymbol{\varepsilon}$ with $\boldsymbol{\varepsilon}\sim\mathcal{N}(\mathbf{0},\mathbf{E}_\eta)$ produces a dense $K \times K$ covariance $\boldsymbol{\Omega} = \mathbf{V}\mathbf{Q}^{-1}\mathbf{V}^\top + \mathbf{E}_\eta$.</p>
+
+      <div class="eq-box red-bar">
+        $$\mathbf{P} = \mathbf{Q} + \mathbf{V}^\top \mathbf{E}_\eta^{-1} \mathbf{V} \qquad (2{,}340{,}776 \times 2{,}340{,}776,\; \text{sparse})$$
+      </div>
+
+      <div class="eq-box">
+        $$\ln\det\boldsymbol{\Omega} = \ln\det\mathbf{E}_\eta + \ln\det\mathbf{P} - \ln\det\mathbf{Q}$$
+        $$\mathbf{y}^\top\boldsymbol{\Omega}^{-1}\mathbf{y} = \mathbf{y}^\top\mathbf{E}_\eta^{-1}\mathbf{y} - (\mathbf{V}^\top\mathbf{E}_\eta^{-1}\mathbf{y})^\top\mathbf{P}^{-1}(\mathbf{V}^\top\mathbf{E}_\eta^{-1}\mathbf{y})$$
+      </div>
+
+      <p class="small slate">At each candidate $\boldsymbol{\theta}$, GLS profiles out the intercept and 32 calendar-year effects. Exact sparse Cholesky supplies both factorizations (SM 4).</p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Back to summary</a></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- APPENDIX A3 — SPECTRAL PRUNING (FIGURE B.1)                           -->
+<!-- ===================================================================== -->
+<section id="appendix-3" data-appendix="true">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow appendix">Appendix · Figure B.1</span>
+      </div>
+      <h2>Spectral feasibility and cycle-edge pruning</h2>
+    </div>
+
+    <div class="slide-body">
+      <p class="small">Positive definiteness requires $|\rho|\lambda_{\mathrm{NB}} &lt; 1$. Unpruned $\lambda_{\mathrm{NB}} = 16.049$ caps $\rho_{\mathrm{PD}} = 0.062$. Protecting a spanning forest and pruning 90,329 cycle-closing links lowers $\lambda_{\mathrm{NB}}$ to 1.468 ($\rho_{\mathrm{box}} = 0.668$) while keeping all 514,095 components.</p>
+
+      <div class="fig-frame">
+        <img src="figures/pruning.svg" alt="Spectral pruning trajectory and sorting parameter ceiling" style="max-height:390px;">
+      </div>
+
+      <p class="caption">Pruning depends solely on the mobility graph, never on revenue outcomes. Computed via the sparse Ihara–Bass companion matrix on the 2-core (SM 2).</p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Back to summary</a></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- APPENDIX A4 — MATCH CLUSTERS & AR(1) SHOCKS                           -->
+<!-- ===================================================================== -->
+<section id="appendix-4" data-appendix="true">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow appendix">Appendix · Observation Design</span>
+      </div>
+      <h2>Match clusters, simultaneous executives, and AR(1) errors</h2>
+    </div>
+
+    <div class="slide-body">
+      <p>Firm histories are split whenever the recorded executive team changes. Each cluster $g$ with $q_g$ retained executives contributes one observation and one shock:</p>
+
+      <div class="eq-box">
+        $$y_g = a_i + \frac{1}{q_g}\sum_{m \in M_g} z_m + \varepsilon_g, \qquad (\mathbf{R}_\eta)_{gh} = \eta^{|r_g - r_h|}$$
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Within-firm persistence</h3>
+          <p>$r_g$ indexes the chronological order of observed clusters at firm $i$. Inverse AR(1) blocks are tridiagonal, preserving sparsity of $\mathbf{P}$.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Links without revenue</h3>
+          <p>191,625 retained links lack positive sales; they enter $\mathbf{A}$ and $\mathbf{D}$ in $\mathbf{Q}$ to bridge observed firms without adding a row to $\mathbf{V}$.</p>
+        </div>
+      </div>
+
+      <p class="caption">Of 1,666,623 observed match clusters, 45,445 lose some team members during pruning and reweight over surviving members (SM 3).</p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Back to summary</a></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- APPENDIX A5 — FOREST COVARIANCE FORMULAS                              -->
+<!-- ===================================================================== -->
+<section id="appendix-5" data-appendix="true">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow appendix">Appendix · Identification Algebra</span>
+      </div>
+      <h2>Forest covariance formulas and sign identification</h2>
+    </div>
+
+    <div class="slide-body">
+      <p>On a forest, latent correlations obey $\operatorname{Corr}(u, v) = \rho^{d(u,v)}$. For oriented outcome pairs at distinct firms with endpoint distance $h$:</p>
+
+      <div class="eq-box">
+        $$C_h^{EE,\mathrm{in}} = \rho^{h-2}(\sigma_a + \rho\sigma_z)^2 \qquad (h \ge 4)$$
+        $$C_h^{FF,\mathrm{in}} = \rho^{h-2}(\sigma_z + \rho\sigma_a)^2 \qquad (h \ge 2)$$
+        $$C_h^{FE} = \rho^{h-2}(\sigma_a + \rho\sigma_z)(\sigma_z + \rho\sigma_a) \qquad (h \ge 3)$$
+      </div>
+
+      <p>Within any fixed orientation, adding two edges multiplies covariance by $C_{h+2}/C_h = \rho^2$, separating $|\rho|$ from $(\sigma_a, \sigma_z)$. Odd-distance mixed moments $C_h^{FE}$ identify the sign of $\rho$ jointly with the scales (SM 1).</p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Back to summary</a></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- APPENDIX A6 — DENSE VS SPARSE ESTIMATOR COMPARISON (TABLE S2)         -->
+<!-- ===================================================================== -->
+<section id="appendix-6" data-appendix="true">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow appendix">Appendix · Table S2</span>
+      </div>
+      <h2>GMRF vs. leave-out on dense and sparse networks</h2>
+    </div>
+
+    <div class="slide-body">
+      <table class="ct-table compact">
+        <thead>
+          <tr>
+            <th>Statistic</th>
+            <th>Naive FE</th>
+            <th>Homosced.</th>
+            <th>Leave-out (KSS)</th>
+            <th class="col-red">Weighted GMRF</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="panel-row"><td colspan="5">Panel A. Dense worker–firm replication data (Veneto, 56,044 job spells)</td></tr>
+          <tr><td>Firm–worker correlation</td><td>&minus;0.086</td><td>0.105</td><td>0.155</td><td class="col-red">0.160</td></tr>
+
+          <tr class="panel-row"><td colspan="5">Panel B. Hungarian executive common subgraph (91,085 pairs, i.i.d. errors)</td></tr>
+          <tr><td>Firm variance</td><td>8.216</td><td>&mdash;</td><td>4.223</td><td class="col-hl">3.681</td></tr>
+          <tr><td>Executive variance</td><td>4.408</td><td>&mdash;</td><td>0.435</td><td class="col-hl">0.023</td></tr>
+          <tr><td>Firm–executive correlation</td><td>&minus;0.594</td><td>&mdash;</td><td>&minus;0.162</td><td class="col-red">+0.351</td></tr>
+          <tr><td>Match-noise variance</td><td>&mdash;</td><td>&mdash;</td><td>1.495</td><td class="col-hl">1.656</td></tr>
+        </tbody>
+      </table>
+
+      <p class="caption">Panel A: GMRF and KSS agree when mobility is dense. Panel B holds observations identical (38,701 firms, 35,324 executives; max leverage 0.974) under i.i.d. match errors to isolate estimator differences from serial correlation (SM 5).</p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Back to summary</a></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- APPENDIX A7 — MEAN CONTROLS IN AR(1) MLE (TABLE D.1, PR #193)         -->
+<!-- ===================================================================== -->
+<section id="appendix-7" data-appendix="true">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow appendix">Appendix · Table D.1</span>
+      </div>
+      <h2>Mean controls in the AR(1) likelihood</h2>
+    </div>
+
+    <div class="slide-body">
+      <table class="ct-table tiny">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th class="col-hl">Table 1 AR(1)</th>
+            <th>Industry $\times$ year</th>
+            <th>Year + degrees</th>
+            <th>Year + bio.</th>
+            <th>Bio. + HQ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight"><td>Sorting parameter $\rho$</td><td class="num-red">0.643</td><td>0.667</td><td>0.630</td><td>0.606</td><td>0.605</td></tr>
+          <tr><td>Firm degree</td><td>&mdash;</td><td>&mdash;</td><td>0.235</td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td>Executive degree</td><td>&mdash;</td><td>&mdash;</td><td>0.014</td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td>Founder present</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&minus;0.366</td><td>&minus;0.366</td></tr>
+          <tr><td>Firm age / age² (decades)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>0.351 / &minus;0.084</td><td>0.353 / &minus;0.085</td></tr>
+          <tr><td>Exec. experience / exp.² (decades)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>0.474 / &minus;0.164</td><td>0.474 / &minus;0.164</td></tr>
+          <tr><td>Headquarters quadratic + missing</td><td>No</td><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+
+      <p class="caption">All five columns estimate the mean controls jointly with covariance parameters in AR(1) MLE on the same 1,666,623 matches and 1,847,165 links (PR #193). Industry $\times$ year estimate hits optimizer cap 0.668.</p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Back to summary</a></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- APPENDIX A8 — PROXIMITY ALONG MOBILITY WALKS (TABLES D.2 & D.3)       -->
+<!-- ===================================================================== -->
+<section id="appendix-8" data-appendix="true">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow appendix">Appendix · Tables D.2 &amp; D.3</span>
+      </div>
+      <h2>Geography and industry proximity along mobility walks</h2>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2 top">
+        <div class="stack-sm">
+          <span class="label-caps">Table D.2 · Firm proximity (Figure 3 walk sample)</span>
+          <table class="ct-table tiny">
+            <thead>
+              <tr>
+                <th>Links</th>
+                <th>Cov.</th>
+                <th>Distinct cov.</th>
+                <th>Dist. (km)</th>
+                <th>Same ind.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>2</td><td>0.833</td><td>0.832</td><td>33.6</td><td>23.6%</td></tr>
+              <tr><td>4</td><td>0.295</td><td>0.275</td><td>50.5</td><td>11.7%</td></tr>
+              <tr><td>6</td><td>0.082</td><td>0.081</td><td>61.6</td><td>8.2%</td></tr>
+            </tbody>
+          </table>
+          <p class="caption">236,276 complete distinct-firm pairs (78,900 / 78,500 / 78,876 at 2 / 4 / 6 links).</p>
+        </div>
+
+        <div class="stack-sm">
+          <span class="label-caps">Table D.3 · NLS decay $\hat{q}_i = \exp(\alpha - \kappa h_i + \gamma d_i + \delta s_i)$</span>
+          <table class="ct-table tiny">
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Mobility</th>
+                <th>+ Dist.</th>
+                <th>+ Ind.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight"><td>Decay $\kappa$</td><td class="num-red">0.561</td><td>0.571</td><td>0.330</td></tr>
+              <tr><td>Distance (per 100 km)</td><td>&mdash;</td><td>0.097</td><td>0.148</td></tr>
+              <tr><td>Same 2-digit industry</td><td>&mdash;</td><td>&mdash;</td><td>1.177</td></tr>
+              <tr class="section-sep"><td>Indicator 4 links vs. 2</td><td>&minus;1.105</td><td>&minus;1.124</td><td>&minus;0.638</td></tr>
+              <tr><td>Indicator 6 links vs. 2</td><td>&minus;2.323</td><td>&minus;2.363</td><td>&minus;1.358</td></tr>
+            </tbody>
+          </table>
+          <p class="caption">PR #193 aligned directly to Figure 3 walks. Covariance decays strongly even controlling for industry and distance.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Back to summary</a></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- APPENDIX A9 — FUNDING & DATA AVAILABILITY                             -->
+<!-- ===================================================================== -->
+<section id="appendix-9" data-appendix="true">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow appendix">Appendix · Acknowledgements</span>
+      </div>
+      <h2>Funding and data availability</h2>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2 top">
+        <div class="panel navy-left">
+          <span class="label-caps">Funding</span>
+          <h3>Grants</h3>
+          <p>European Research Council Advanced Grant <strong>MACROMGR</strong> (agreement 101097789) and National Research, Development and Innovation Office of Hungary Forefront Research Excellence Program (contract 144193).</p>
+        </div>
+
+        <div class="panel">
+          <span class="label-caps">Data &amp; code</span>
+          <h3>Reproducibility</h3>
+          <p>Source data: <em>Cégjegyzék LTS</em> and <em>Mérleg LTS</em> (HUN-REN KRTK / Opten Zrt). Opten has authorized public release of the full pseudonymized edge list alongside all cleaning and estimation code.</p>
+        </div>
+      </div>
+
+      <p class="caption">The views expressed are those of the authors and do not necessarily reflect the official views of the European Union, the ERC, or NKFIH.</p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Back to summary</a></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+</div>
+</div>
+
+<script src="vendor/reveal/dist/reveal.js"></script>
+<script src="vendor/reveal/plugin/notes.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script>
+  // Render KaTeX math across all slides before Reveal initializes layout
+  renderMathInElement(document.body, {
+    delimiters: [
+      { left: '$$', right: '$$', display: true },
+      { left: '$',  right: '$',  display: false }
+    ],
+    throwOnError: false
+  });
+
+  // Populate section-aware slide numbers: Main "02 / 18", Appendix "A1 / A9"
+  (function numberSlides() {
+    const sections = Array.from(document.querySelectorAll('.reveal .slides > section'));
+    const mainSlides = sections.filter(s => !s.hasAttribute('data-appendix'));
+    const appSlides  = sections.filter(s =>  s.hasAttribute('data-appendix'));
+    const pad2 = n => (n < 10 ? '0' + n : String(n));
+
+    mainSlides.forEach((sec, idx) => {
+      const el = sec.querySelector('.slide-num');
+      if (el) el.textContent = pad2(idx + 1) + ' / ' + pad2(mainSlides.length);
+    });
+    appSlides.forEach((sec, idx) => {
+      const el = sec.querySelector('.slide-num');
+      if (el) el.textContent = 'A' + (idx + 1) + ' / A' + appSlides.length;
+    });
+  })();
+
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    margin: 0.02,
+    minScale: 0.2,
+    maxScale: 2.0,
+    center: false,
+    hash: true,
+    slideNumber: false,
+    progress: true,
+    controls: false,
+    controlsTutorial: false,
+    transition: 'none',
+    backgroundTransition: 'none',
+    pdfSeparateFragments: false,
+    plugins: [ RevealNotes ]
+  });
+</script>
+</body>
+</html>
