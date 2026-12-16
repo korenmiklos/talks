@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="380" viewBox="0 0 1152 380" role="img" aria-labelledby="title desc">
+<title id="title">Ugyanaz a 27 elem, más csoportosítás</title><desc id="desc">Balra három alkalmazássiló függőleges ellipszisekkel. Középen ugyanazok a pontok csoportosítás nélkül. Jobbra vízszintes ellipszisek kapcsolják össze az elemeket emberi kontextusok szerint.</desc>
+<!-- Conceptual schematic, not observed data. Scaffolding: three small multiples, identical coordinates, no numerical axes. Encoding: dots are identical information objects; enclosure alone changes from tool columns to project rows. Annotation: direct tool/context labels; all 27 positions fixed across panels. -->
+<defs><g id="dots" fill="#1e3bd1">
+<circle cx="61" cy="112" r="5"/><circle cx="79" cy="119" r="5"/><circle cx="68" cy="132" r="5"/><circle cx="167" cy="112" r="5"/><circle cx="185" cy="119" r="5"/><circle cx="174" cy="132" r="5"/><circle cx="273" cy="112" r="5"/><circle cx="291" cy="119" r="5"/><circle cx="280" cy="132" r="5"/>
+<circle cx="61" cy="192" r="5"/><circle cx="79" cy="199" r="5"/><circle cx="68" cy="212" r="5"/><circle cx="167" cy="192" r="5"/><circle cx="185" cy="199" r="5"/><circle cx="174" cy="212" r="5"/><circle cx="273" cy="192" r="5"/><circle cx="291" cy="199" r="5"/><circle cx="280" cy="212" r="5"/>
+<circle cx="61" cy="272" r="5"/><circle cx="79" cy="279" r="5"/><circle cx="68" cy="292" r="5"/><circle cx="167" cy="272" r="5"/><circle cx="185" cy="279" r="5"/><circle cx="174" cy="292" r="5"/><circle cx="273" cy="272" r="5"/><circle cx="291" cy="279" r="5"/><circle cx="280" cy="292" r="5"/>
+</g></defs>
+<g font-family="DM Sans, sans-serif" fill="#1a244a" text-anchor="middle">
+<g transform="translate(0)"><text x="176" y="28" font-size="26">Alkalmazássilók</text><g font-size="17" fill="#576382"><text x="70" y="69">Word</text><text x="176" y="69">Excel</text><text x="282" y="69">E-mail</text></g><g fill="none" stroke="#ccd4f0" stroke-width="2"><ellipse cx="70" cy="202" rx="41" ry="119"/><ellipse cx="176" cy="202" rx="41" ry="119"/><ellipse cx="282" cy="202" rx="41" ry="119"/></g><use href="#dots"/></g>
+<g transform="translate(400)"><text x="176" y="28" font-size="26">n = 1: szétválasztás</text><use href="#dots"/></g>
+<g transform="translate(800)"><text x="176" y="28" font-size="26">Emberi kontextus</text><g fill="none" stroke="#1e3bd1" stroke-width="2"><ellipse cx="176" cy="122" rx="146" ry="32"/><ellipse cx="176" cy="202" rx="146" ry="32"/><ellipse cx="176" cy="282" rx="146" ry="32"/></g><g font-size="15" fill="#576382"><text x="176" y="81">Kurzus</text><text x="176" y="161">Kutatás</text><text x="176" y="241">Pályázat</text></g><use href="#dots"/></g>
+</g></svg>

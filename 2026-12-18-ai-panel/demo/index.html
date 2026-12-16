@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paneljegyzet — MKE</title>
+<style>
+@font-face{font-family:DM Sans;src:url('../fonts/DMSans-400.ttf')}@font-face{font-family:DM Sans;src:url('../fonts/DMSans-600.ttf');font-weight:600}@font-face{font-family:DM Mono;src:url('../fonts/DMMono-400.ttf')}
+*{box-sizing:border-box}body{margin:0;background:#f0f2fc;color:#1a244a;font:18px 'DM Sans',sans-serif}main{max-width:980px;margin:36px auto;padding:32px 48px;background:white}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}small{font:12px 'DM Mono',monospace;color:#576382}h1{font-size:38px;letter-spacing:-.04em;font-weight:600;margin:8px 0}label{display:block;color:#1e3bd1;font-size:16px;margin:20px 0 8px}textarea{width:100%;resize:vertical;border:0;border-bottom:1px solid #ccd4f0;font:22px/1.5 'DM Sans',sans-serif;color:#1a244a;min-height:84px;padding:8px 0;background:white}textarea:focus{outline:2px solid #1e3bd1;outline-offset:6px}footer{margin-top:32px;display:flex;justify-content:space-between;align-items:center;gap:20px}button{border:0;background:#1e3bd1;color:white;font:16px 'DM Sans',sans-serif;padding:14px 22px;cursor:pointer}#status{font-size:13px;color:#576382}a{color:#1e3bd1}
+</style>
+</head>
+<body><main>
+<header><small>SAJÁT MUNKAFELÜLET · n = 1</small><small>MKE · 2026. DECEMBER 18.</small></header>
+<h1>AI = translate + compute</h1><small>Paneljegyzet · 15 perc · három kapaszkodó</small>
+<label for="claim">Fő állítás</label><textarea id="claim" rows="2">A fordítás másolható. A számítási kapacitás szűkös.</textarea>
+<label for="example">Példa</label><textarea id="example" rows="2">Nem kell megtanulnom egy új programot. Megépítem a saját felületemet.</textarea>
+<label for="closing">Zárómondat</label><textarea id="closing" rows="2">Most már mi választhatjuk meg, milyen súrlódásokat tartunk meg.</textarea>
+<footer><span id="status" role="status">A jegyzet ezen a gépen marad.</span><button id="download" type="button">Jegyzet letöltése</button></footer>
+</main>
+<script>
+const fields=[...document.querySelectorAll('textarea')],status=document.querySelector('#status'),key='mke-paneljegyzet-v1';
+let storageAvailable=true;
+try{const saved=localStorage.getItem(key);if(saved){const values=JSON.parse(saved);fields.forEach(f=>{if(typeof values[f.id]==='string')f.value=values[f.id]});}}catch{storageAvailable=false;}
+function showStatus(){const words=fields.map(f=>f.value.trim()).join(' ').split(/\s+/).filter(Boolean).length;status.textContent=words+' szó · '+(storageAvailable?'Automatikus mentés ezen a gépen.':'Automatikus mentés nem elérhető; töltsd le a jegyzetet.');}
+fields.forEach(f=>f.addEventListener('input',()=>{try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(fields.map(x=>[x.id,x.value]))));storageAvailable=true;}catch{storageAvailable=false;}showStatus();}));
+document.querySelector('#download').addEventListener('click',()=>{const text='AI = translate + compute\nMKE · 2026. december 18.\n\n'+fields.map(f=>document.querySelector('label[for="'+f.id+'"]').textContent+'\n'+f.value).join('\n\n');const u=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='mke-paneljegyzet.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);});
+showStatus();
+</script></body></html>
