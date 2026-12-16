@@ -80,11 +80,11 @@
     <div class="slide-body">
       <div class="grid-2">
         <div class="stack">
-          <p class="lead">Firm $i$ has productivity $A_i$; executive $m$ has talent $Z_m$. Their match produces $A_i Z_m$.</p>
+          <p class="lead">$A_i$: firm productivity<br>$Z_m$: executive talent</p>
           <div class="eq-box red-bar">
             $$Y = \sum_{(i,m) \in \mathcal{M}} A_i Z_m$$
           </div>
-          <p>Holding the distributions of $A_i$ and $Z_m$ fixed, aggregate output rises with $\operatorname{Cov}(a_i, z_m)$.</p>
+          <p>Fixed marginal distributions.<br>Higher sorting, higher output.</p>
           <p class="caption">Lucas (1978); Gabaix and Landier (2008); Terviö (2008); Hsieh and Klenow (2009).</p>
         </div>
 
@@ -169,25 +169,25 @@
           <span class="label-caps">Sorting correlation</span>
           <div class="stat-value">0.660</div>
           <div class="stat-label">Persistent firm–executive correlation</div>
-          <div class="stat-sub">Implied by AR(1) MLE sorting parameter $\hat{\rho} = 0.643$ across 1.85M links.</div>
+          <div class="stat-sub">AR(1) MLE: $\hat{\rho} = 0.643$</div>
         </div>
 
         <div class="stat-tile">
           <span class="label-caps">2022 counterfactual</span>
           <div class="stat-value">&minus;8.4%</div>
           <div class="stat-label">Expected revenue under random assignment</div>
-          <div class="stat-sub">Model-based accounting on 441,093 active matches; perfect sorting adds +5.0%.</div>
+          <div class="stat-sub">Model-based accounting · 2022</div>
         </div>
 
         <div class="stat-tile">
           <span class="label-caps">Network coverage</span>
           <div class="stat-value">514k</div>
           <div class="stat-label">Connected components retained</div>
-          <div class="stat-sub">All 1.04M firms and 1.30M executives in the likelihood, not just the giant component.</div>
+          <div class="stat-sub">1.04M firms · 1.30M executives</div>
         </div>
       </div>
 
-      <p class="small slate">Hungarian corporate registry linked to annual accounts, 1990–2022. Five covariance parameters replace 2.34 million fixed effects.</p>
+      <p class="small slate">Hungary · Registry + annual accounts · 1990–2022</p>
     </div>
 
     <div class="slide-foot">
@@ -233,14 +233,15 @@
 
         <div class="stack">
           <div class="panel navy-left">
-            <h3>Administrative universe</h3>
-            <p>Corporate registry appointments (<em>Cégjegyzék LTS</em>) linked to double-entry annual accounts (<em>Mérleg LTS</em>), excluding mining and finance.</p>
+            <h3>Registry + annual accounts</h3>
+            <p><em>Cégjegyzék LTS</em> · <em>Mérleg LTS</em></p>
+            <p class="caption">Excluding mining and finance</p>
           </div>
           <div class="panel">
             <h3>12.2 million spell-years</h3>
-            <p>Follows private and public firms over 33 years. Consecutive years with an unchanged executive team form one match cluster.</p>
+            <p>Match cluster = unchanged executive team</p>
           </div>
-          <p class="caption">Links without positive sales remain in the graph and connect observed firms.</p>
+          <p class="caption">Missing sales: links retained</p>
         </div>
       </div>
     </div>
@@ -390,7 +391,7 @@
       <div class="fig-frame">
         <img src="figures/graph_descriptives.svg" alt="Degree and component-size distributions in the full linked executive-firm graph" style="max-height:470px;">
       </div>
-      <p class="caption">Full linked executive–firm graph before spectral pruning (1,036,205 firms, 1,304,571 executives, 1,937,494 edges). Logarithmic axes.</p>
+      <p class="caption">Unpruned graph · Logarithmic axes</p>
     </div>
 
     <div class="slide-foot">
@@ -414,7 +415,7 @@
     </div>
 
     <div class="slide-body">
-      <p class="lead">Outcome model: $y_{im} = a_i + z_m + \varepsilon_{im}$. Limited mobility makes fixed effects noisy; leave-out corrections require cycles (leverage $h_k &lt; 1$).</p>
+      <div class="eq-center">$$y_{im} = a_i + z_m + \varepsilon_{im}$$</div>
 
       <div class="grid-2 top">
         <div class="stack-sm">
@@ -433,7 +434,7 @@
               <tr class="row-highlight"><td>Largest 2-edge-connected block</td><td>175,661</td><td class="num-red">10.1%</td></tr>
             </tbody>
           </table>
-          <p class="caption">Kline, Saggio and Sølvsten (2020); Wohak and Koren (2025). Bridges make up 81.8% of all edges.</p>
+          <p class="caption">Kline, Saggio and Sølvsten (2020); Wohak and Koren (2025)</p>
         </div>
 
         <div class="stack-sm">
@@ -453,7 +454,7 @@
               <tr><td>Manufacturing</td><td>8.5%</td><td>9.5%</td></tr>
             </tbody>
           </table>
-          <p class="caption">Giant component holds 33.0% of firms and 55.9% of firm-average employment.</p>
+          <p class="caption">Giant: 33.0% of firms · 55.9% of firm-average employment</p>
         </div>
       </div>
     </div>
@@ -512,13 +513,14 @@
         </svg>
       </div>
 
-      <p>The two endpoint outcomes share neither firm nor executive, so their transitory shocks are independent.</p>
+      <p>Different firms, different executives</p>
 
       <div class="eq-box red-bar">
         $$\operatorname{Cov}(y_{i_1 m_1}, y_{i_2 m_2}) = \rho\,(\sigma_a + \rho\sigma_z)(\sigma_z + \rho\sigma_a)$$
       </div>
 
-      <p>On a forest, extending any path by two edges multiplies covariance by $\rho^2$. The decay rate identifies $|\rho|$; mixed firm–executive paths and scale parameters identify its sign.</p>
+      <div class="eq-center">$$\text{Forest:}\qquad C_{h+2}/C_h = \rho^2$$</div>
+      <p class="caption">Sign: mixed paths + scale parameters</p>
     </div>
 
     <div class="slide-foot">
@@ -549,14 +551,11 @@
 
         <div class="stack">
           <div class="panel accent-left">
-            <h3>Geometric decay</h3>
-            <p>Firm–firm covariance falls from <strong>0.833</strong> (2 links) to <strong>0.295</strong> (4 links) to <strong>0.082</strong> (6 links).</p>
+            <h3>Minimum distance</h3>
+            <p>$\hat{\rho} = 0.586$</p>
+            <p>$\operatorname{Corr}(a,z) = 0.596$</p>
           </div>
-          <div class="panel">
-            <h3>Minimum-distance fit</h3>
-            <p>8 moments across firm, executive, and mixed paths yield $\hat{\rho} = 0.586$ (implied $\operatorname{Corr}(a,z) = 0.596$).</p>
-          </div>
-          <p class="caption">78,998 walk pairs per point; 1.96 SE bars. Hollow diamond at 2 links compares executives at the same firm and is excluded from the fit.</p>
+          <p class="caption">78,998 pairs per point · 1.96 SE bars<br>Hollow diamond: same firm; excluded</p>
         </div>
       </div>
     </div>
@@ -582,7 +581,7 @@
     </div>
 
     <div class="slide-body">
-      <p class="lead">Stack all latent firm and executive effects in $\mathbf{x} = (\mathbf{a}^\top, \mathbf{z}^\top)^\top \sim \mathcal{N}(\mathbf{0}, \mathbf{Q}^{-1})$.</p>
+      <div class="eq-center">$$\mathbf{x} = (\mathbf{a}^\top, \mathbf{z}^\top)^\top \sim \mathcal{N}(\mathbf{0}, \mathbf{Q}^{-1})$$</div>
 
       <div class="eq-box">
         $$\mathbf{Q} = \frac{1}{1-\rho^2}\,\mathbf{S}\Big[(1-\rho^2)\mathbf{I} + \rho^2\mathbf{D} - \rho\mathbf{A}\Big]\mathbf{S}, \qquad \mathbf{S} = \operatorname{diag}(\sigma_a^{-1}\mathbf{I}_{N_f},\; \sigma_z^{-1}\mathbf{I}_{N_m})$$
@@ -591,16 +590,18 @@
       <div class="grid-2">
         <div class="panel">
           <h3>Gaussian Markov random field</h3>
-          <p>Off-diagonals of $\mathbf{Q}$ are nonzero only on observed links $\mathbf{A}$. Conditional on direct neighbors, distant nodes are independent; on a forest every link has correlation $\rho$.</p>
+          <p>Conditional dependence: direct neighbors only</p>
+          <p>Forest link correlation: $\rho$</p>
         </div>
 
         <div class="panel navy-left">
           <h3>Five parameters, full economy</h3>
-          <p>$\boldsymbol{\theta} = (\sigma_a, \sigma_z, \rho, \sigma_\varepsilon, \eta)$. Sparse Cholesky evaluates the exact marginal likelihood on all 2.34M nodes and 514,095 components.</p>
+          <p>$\boldsymbol{\theta} = (\sigma_a, \sigma_z, \rho, \sigma_\varepsilon, \eta)$</p>
+          <p>2.34M nodes · 514,095 components</p>
         </div>
       </div>
 
-      <p class="caption">Spectral pruning removes 90,329 cycle-closing links (4.7%) while keeping every node and component. <a class="back-link" href="#/appendix-1">Methods in Appendix A1–A3 →</a></p>
+      <p class="caption">Pruning: 4.7% of links · All nodes and components retained · <a class="back-link" href="#/appendix-1">Methods →</a></p>
     </div>
 
     <div class="slide-foot">
@@ -624,29 +625,29 @@
     </div>
 
     <div class="slide-body">
-      <p class="lead">Business shocks persist across successive executive teams at the same firm. Three estimators isolate sorting from within-firm persistence.</p>
+      <p class="lead">Persistent shocks across executive teams</p>
 
       <div class="grid-3">
         <div class="panel">
-          <span class="label-caps">Method 1</span>
           <h3>Minimum distance</h3>
-          <p>Matches cross-firm covariances along network walks; excludes the same-firm two-link executive pair.</p>
+          <p>Cross-firm covariance decay</p>
+          <p>Same-firm moment excluded</p>
         </div>
 
         <div class="panel accent-left">
-          <span class="label-caps red">Method 2 · Preferred</span>
+          <span class="label-caps red">Preferred</span>
           <h3>AR(1) MLE</h3>
-          <p>Orders match clusters chronologically within each firm; shock correlation decays as $\eta^{|r_g - r_h|}$ across transitions.</p>
+          <p>Within-firm shock correlation:<br>$\eta^{|r_g - r_h|}$</p>
         </div>
 
         <div class="panel">
-          <span class="label-caps">Method 3</span>
           <h3>Firm-average MLE</h3>
-          <p>Collapses each firm to one average log-revenue outcome; allows arbitrary shock dependence within a firm.</p>
+          <p>One outcome per firm</p>
+          <p>Arbitrary within-firm dependence</p>
         </div>
       </div>
 
-      <p class="small slate">Both likelihoods estimate the common intercept and calendar-year effects jointly with $\boldsymbol{\theta}$ by generalized least squares.</p>
+      <p class="caption">Likelihoods: jointly fitted calendar-year means</p>
     </div>
 
     <div class="slide-foot">
@@ -690,7 +691,7 @@
         </tbody>
       </table>
 
-      <p class="caption">Common estimation graph (1,847,165 retained links; 1,666,623 observed match clusters across 951,952 firms). Implied $\operatorname{Corr}(a,z)$ uses exact graph-implied second moments from $\mathbf{Q}^{-1}$. Firm-average $\hat{\rho}$ sits within 2% of optimizer cap 0.668.</p>
+      <p class="caption">1,666,623 match outcomes · Correlations from $\mathbf{Q}^{-1}$<br>Observations: MD traversals / AR(1) links / firm averages · Firm-average cap: 0.668</p>
     </div>
 
     <div class="slide-foot">
@@ -750,7 +751,7 @@
         </tbody>
       </table>
 
-      <p class="caption">Bars display graph-implied $\operatorname{Corr}(a,z)$. Small components anchor total revenue variance and change estimated sorting.</p>
+      <p class="caption">Bars: graph-implied $\operatorname{Corr}(a,z)$</p>
     </div>
 
     <div class="slide-foot">
@@ -774,7 +775,7 @@
     </div>
 
     <div class="slide-body">
-      <p class="lead">Log-revenue variance across 441,093 active matches in 2022 ($\operatorname{Var}(\ln R) = 4.344$).</p>
+      <p class="lead">2022 · 441,093 matches · $\operatorname{Var}(\ln R) = 4.344$</p>
 
       <div class="vbar" role="img" aria-label="Variance shares: Firm 25.1%, Executive 0.4%, Sorting 4.0%, Match shocks 70.5%">
         <div class="vbar-seg vbar-firm">Firm 25.1%</div>
@@ -806,7 +807,6 @@
         </div>
       </div>
 
-      <p class="small slate">Executive dispersion is small on its own, yet strong positive correlation with the much larger firm component amplifies its share of revenue variance.</p>
     </div>
 
     <div class="slide-foot">
@@ -830,7 +830,7 @@
     </div>
 
     <div class="slide-body">
-      <p>Spanning forest of 2022 links ($\mu = 9.258$): $\ln\mathrm{E}[R] = \mu + \tfrac{1}{2}\operatorname{Var}(\ln R)$.</p>
+      <p>2022 forest · $\mu = 9.258$ · $\ln\mathrm{E}[R] = \mu + \tfrac{1}{2}\operatorname{Var}(\ln R)$</p>
 
       <table class="ct-table compact">
         <thead>
@@ -854,7 +854,7 @@
         </tbody>
       </table>
 
-      <p class="caption">Partial-equilibrium accounting holding marginal distributions of firm and executive quality and match counts fixed; no re-estimation.</p>
+      <p class="caption">Model-based accounting · Fixed marginals and match counts<br>Mean-preserving compression: mean adjusted to random-assignment revenue</p>
     </div>
 
     <div class="slide-foot">
@@ -880,7 +880,7 @@
     <div class="slide-body">
       <div class="grid-2-wide-left top">
         <div class="stack-sm">
-          <span class="label-caps">AR(1) MLE with jointly profiled mean controls (Table D.1)</span>
+          <span class="label-caps">AR(1) MLE · Jointly fitted means</span>
           <table class="ct-table compact">
             <thead>
               <tr>
@@ -896,17 +896,19 @@
               <tr><td>Year + biographies + HQ coordinates</td><td>0.605</td></tr>
             </tbody>
           </table>
-          <p class="caption">All fits use the same 1,666,623 matches and 1,847,165 links. <a class="back-link" href="#/appendix-7">Full Table D.1 →</a></p>
+          <p class="caption">Same matches and graph · Industry-year cap: 0.668<br><a class="back-link" href="#/appendix-7">Table D.1 →</a></p>
         </div>
 
         <div class="stack">
           <div class="panel navy-left">
-            <h3>Proximity along walks</h3>
-            <p>From 2 to 6 links, mean headquarters distance rises from <strong>33.6</strong> to <strong>61.6 km</strong>; same-industry share falls from <strong>23.6%</strong> to <strong>8.2%</strong>.</p>
+            <h3>2 → 6 links</h3>
+            <p>Headquarters: 33.6 → 61.6 km</p>
+            <p>Same industry: 23.6% → 8.2%</p>
           </div>
           <div class="panel">
-            <h3>Decay within industry</h3>
-            <p>Controlling for geography leaves exponential decay $\kappa$ unchanged (0.561 vs. 0.571); adding same-industry lowers it to 0.330, but decay remains strong. <a class="back-link" href="#/appendix-8">Tables D.2–D.3 →</a></p>
+            <h3>Covariance decay $\kappa$</h3>
+            <p>Baseline: 0.561<br>+ Geography: 0.571<br>+ Industry: 0.330</p>
+            <a class="back-link" href="#/appendix-8">Tables D.2–D.3 →</a>
           </div>
         </div>
       </div>
@@ -937,23 +939,23 @@
         <div class="panel navy-left">
           <span class="label-caps">Identification</span>
           <h3>Cross-firm independence</h3>
-          <p>Interpreting covariance decay as firm productivity and executive talent requires transitory shocks to be independent across distinct firms.</p>
+          <p>Transitory shocks independent across firms</p>
         </div>
 
         <div class="panel">
           <span class="label-caps">Economic channels</span>
           <h3>Founders and legacies</h3>
-          <p>Owner-managers blend executive talent with ownership decisions. Endogenous turnover and post-departure legacies can enter estimated effects.</p>
+          <p>Ownership · Endogenous turnover<br>Post-departure effects</p>
         </div>
 
         <div class="panel accent-left">
           <span class="label-caps">Portability</span>
           <h3>Other sparse networks</h3>
-          <p>The variance-stable GMRF extends directly to sparse buyer–supplier graphs, inventor collaborations, and non-bipartite networks.</p>
+          <p>Buyer–supplier · Inventor networks<br>Non-bipartite graphs</p>
         </div>
       </div>
 
-      <p class="small slate">When mobility is dense (Veneto workers), GMRF and leave-out agree (0.160 vs. 0.155). When mobility is sparse, GMRF retains the entire graph. <a class="back-link" href="#/appendix-6">Table S2 →</a></p>
+      <p class="small slate">Dense Veneto benchmark: GMRF 0.160 · Leave-out 0.155 · <a class="back-link" href="#/appendix-6">Table S2 →</a></p>
     </div>
 
     <div class="slide-foot">
@@ -987,19 +989,19 @@
       <div class="closing-card">
         <div class="closing-num">0.660</div>
         <div class="closing-title">Strong positive sorting</div>
-        <div class="closing-desc">Preferred AR(1) MLE estimates $\hat{\rho} = 0.643$, robust across minimum distance, firm averages, and observable controls.</div>
+        <div class="closing-desc">Firm–executive correlation</div>
       </div>
 
       <div class="closing-card">
         <div class="closing-num">514<span class="accent">k</span></div>
         <div class="closing-title">Full-economy network</div>
-        <div class="closing-desc">Five parameters replace 2.34 million fixed effects and keep every connected component instead of 10% of links.</div>
+        <div class="closing-desc">All connected components retained</div>
       </div>
 
       <div class="closing-card">
         <div class="closing-num"><span class="accent">&minus;8.4%</span></div>
         <div class="closing-title">Aggregate revenue stakes</div>
-        <div class="closing-desc">Random assignment lowers expected 2022 revenue by 8.4%; perfect sorting adds 5.0% over the observed allocation.</div>
+        <div class="closing-desc">Random assignment · 2022 · Model-based</div>
       </div>
     </div>
 
@@ -1030,7 +1032,8 @@
     </div>
 
     <div class="slide-body">
-      <p>Before matching, types are independent: $a_i \sim \mathcal{N}(0,\omega_a^2)$, $z_m \sim \mathcal{N}(0,\omega_z^2)$. Potential links form with logistic probability $p_{im} = \frac{\exp(\kappa + h_{im})}{1 + \exp(\kappa + h_{im})}$:</p>
+      <p>Independent types: $a_i \sim \mathcal{N}(0,\omega_a^2)$, $z_m \sim \mathcal{N}(0,\omega_z^2)$</p>
+      <p>Logistic links: $p_{im} = \frac{\exp(\kappa + h_{im})}{1 + \exp(\kappa + h_{im})}$</p>
 
       <div class="eq-box">
         $$h_{im}(\mathbf{x}) = \frac{1}{\tau}\!\left(a_i z_m - \alpha_1 a_i - \zeta_1 z_m - \frac{\alpha_2}{2}a_i^2 - \frac{\zeta_2}{2}z_m^2\right)$$
@@ -1039,16 +1042,18 @@
       <div class="grid-2">
         <div class="panel">
           <h3>Sparse-link approximation</h3>
-          <p>When links are rare, keeping formed-link kernels $e^{h_{im}}$ yields a Gaussian density $p^+(\mathbf{x}\mid E) \propto \exp(-\tfrac{1}{2}\mathbf{x}^\top\mathbf{Q}\mathbf{x} + \mathbf{b}^\top\mathbf{x})$.</p>
+          <p>Formed-link kernels only</p>
+          <p>$p^+(\mathbf{x}\mid E) \propto \exp(-\tfrac{1}{2}\mathbf{x}^\top\mathbf{Q}\mathbf{x} + \mathbf{b}^\top\mathbf{x})$</p>
         </div>
 
         <div class="panel navy-left">
           <h3>Exact coefficient matching</h3>
-          <p>With $\tau = \frac{\sigma_a\sigma_z(1-\rho^2)}{\rho}$, $\alpha_2 = \rho\frac{\sigma_z}{\sigma_a}$, $\zeta_2 = \rho\frac{\sigma_a}{\sigma_z}$, link selection generates the exact variance-stable precision $\mathbf{Q}$.</p>
+          <p>$\tau = \frac{\sigma_a\sigma_z(1-\rho^2)}{\rho}$</p>
+          <p>$\alpha_2 = \rho\frac{\sigma_z}{\sigma_a}$, $\zeta_2 = \rho\frac{\sigma_a}{\sigma_z}$</p>
         </div>
       </div>
 
-      <p class="caption">Proposition 1 (SM 6): under augmented-graph spectral margin $|\rho|\lambda_{\mathrm{NB}}^{(1)}(G;D) &lt; 1$, KL divergence and log-likelihood error relative to the complete logit network are $O(e^\kappa)$ as $\kappa \to -\infty$.</p>
+      <p class="caption">SM 6, Proposition 1 · Fixed finite risk set · $|\rho|\lambda_{\mathrm{NB}}^{(1)}(G;D) &lt; 1$<br>KL and log-likelihood error: $O(e^\kappa)$ as $\kappa \to -\infty$</p>
     </div>
 
     <div class="slide-foot">
@@ -1072,7 +1077,8 @@
     </div>
 
     <div class="slide-body">
-      <p>Integrating out latent types $\mathbf{x}$ from $\mathbf{y} = \mathbf{V}\mathbf{x} + \boldsymbol{\varepsilon}$ with $\boldsymbol{\varepsilon}\sim\mathcal{N}(\mathbf{0},\mathbf{E}_\eta)$ produces a dense $K \times K$ covariance $\boldsymbol{\Omega} = \mathbf{V}\mathbf{Q}^{-1}\mathbf{V}^\top + \mathbf{E}_\eta$.</p>
+      <p>$\mathbf{y} = \mathbf{V}\mathbf{x} + \boldsymbol{\varepsilon}$, $\boldsymbol{\varepsilon}\sim\mathcal{N}(\mathbf{0},\mathbf{E}_\eta)$</p>
+      <p>Dense: $\boldsymbol{\Omega} = \mathbf{V}\mathbf{Q}^{-1}\mathbf{V}^\top + \mathbf{E}_\eta$</p>
 
       <div class="eq-box red-bar">
         $$\mathbf{P} = \mathbf{Q} + \mathbf{V}^\top \mathbf{E}_\eta^{-1} \mathbf{V} \qquad (2{,}340{,}776 \times 2{,}340{,}776,\; \text{sparse})$$
@@ -1083,7 +1089,7 @@
         $$\mathbf{y}^\top\boldsymbol{\Omega}^{-1}\mathbf{y} = \mathbf{y}^\top\mathbf{E}_\eta^{-1}\mathbf{y} - (\mathbf{V}^\top\mathbf{E}_\eta^{-1}\mathbf{y})^\top\mathbf{P}^{-1}(\mathbf{V}^\top\mathbf{E}_\eta^{-1}\mathbf{y})$$
       </div>
 
-      <p class="small slate">At each candidate $\boldsymbol{\theta}$, GLS profiles out the intercept and 32 calendar-year effects. Exact sparse Cholesky supplies both factorizations (SM 4).</p>
+      <p class="caption">GLS: intercept + 32 year effects · Exact sparse Cholesky · SM 4</p>
     </div>
 
     <div class="slide-foot">
@@ -1107,13 +1113,13 @@
     </div>
 
     <div class="slide-body">
-      <p class="small">Positive definiteness requires $|\rho|\lambda_{\mathrm{NB}} &lt; 1$. Unpruned $\lambda_{\mathrm{NB}} = 16.049$ caps $\rho_{\mathrm{PD}} = 0.062$. Protecting a spanning forest and pruning 90,329 cycle-closing links lowers $\lambda_{\mathrm{NB}}$ to 1.468 ($\rho_{\mathrm{box}} = 0.668$) while keeping all 514,095 components.</p>
+      <p class="small">$|\rho|\lambda_{\mathrm{NB}} &lt; 1$ · $\lambda_{\mathrm{NB}}$: 16.049 → 1.468 · $\rho_{\mathrm{box}} = 0.668$<br>90,329 cycle-closing links removed · All 514,095 components retained</p>
 
       <div class="fig-frame">
         <img src="figures/pruning.svg" alt="Spectral pruning trajectory and sorting parameter ceiling" style="max-height:390px;">
       </div>
 
-      <p class="caption">Pruning depends solely on the mobility graph, never on revenue outcomes. Computed via the sparse Ihara–Bass companion matrix on the 2-core (SM 2).</p>
+      <p class="caption">Graph-only pruning · Protected spanning forest · Ihara–Bass on the 2-core · SM 2</p>
     </div>
 
     <div class="slide-foot">
@@ -1137,7 +1143,7 @@
     </div>
 
     <div class="slide-body">
-      <p>Firm histories are split whenever the recorded executive team changes. Each cluster $g$ with $q_g$ retained executives contributes one observation and one shock:</p>
+      <p>Unchanged team = one cluster · One outcome, one shock<br>$q_g$: retained executives · $M_g$: retained team</p>
 
       <div class="eq-box">
         $$y_g = a_i + \frac{1}{q_g}\sum_{m \in M_g} z_m + \varepsilon_g, \qquad (\mathbf{R}_\eta)_{gh} = \eta^{|r_g - r_h|}$$
@@ -1146,16 +1152,18 @@
       <div class="grid-2">
         <div class="panel">
           <h3>Within-firm persistence</h3>
-          <p>$r_g$ indexes the chronological order of observed clusters at firm $i$. Inverse AR(1) blocks are tridiagonal, preserving sparsity of $\mathbf{P}$.</p>
+          <p>$r_g$: observed cluster order</p>
+          <p>Tridiagonal inverse shock blocks</p>
         </div>
 
         <div class="panel">
           <h3>Links without revenue</h3>
-          <p>191,625 retained links lack positive sales; they enter $\mathbf{A}$ and $\mathbf{D}$ in $\mathbf{Q}$ to bridge observed firms without adding a row to $\mathbf{V}$.</p>
+          <p>191,625 links without positive sales</p>
+          <p>Enter $\mathbf{Q}$; no outcome row</p>
         </div>
       </div>
 
-      <p class="caption">Of 1,666,623 observed match clusters, 45,445 lose some team members during pruning and reweight over surviving members (SM 3).</p>
+      <p class="caption">45,445 / 1,666,623 clusters: teams reduced by pruning; surviving members reweighted · SM 3</p>
     </div>
 
     <div class="slide-foot">
@@ -1179,7 +1187,8 @@
     </div>
 
     <div class="slide-body">
-      <p>On a forest, latent correlations obey $\operatorname{Corr}(u, v) = \rho^{d(u,v)}$. For oriented outcome pairs at distinct firms with endpoint distance $h$:</p>
+      <p>Forest: $\operatorname{Corr}(u, v) = \rho^{d(u,v)}$</p>
+      <p>Distinct firms · Endpoint distance $h$ · Fixed edge orientation</p>
 
       <div class="eq-box">
         $$C_h^{EE,\mathrm{in}} = \rho^{h-2}(\sigma_a + \rho\sigma_z)^2 \qquad (h \ge 4)$$
@@ -1187,7 +1196,7 @@
         $$C_h^{FE} = \rho^{h-2}(\sigma_a + \rho\sigma_z)(\sigma_z + \rho\sigma_a) \qquad (h \ge 3)$$
       </div>
 
-      <p>Within any fixed orientation, adding two edges multiplies covariance by $C_{h+2}/C_h = \rho^2$, separating $|\rho|$ from $(\sigma_a, \sigma_z)$. Odd-distance mixed moments $C_h^{FE}$ identify the sign of $\rho$ jointly with the scales (SM 1).</p>
+      <p>$C_{h+2}/C_h = \rho^2$ · Sign: $C_h^{FE}$ + scales · SM 1</p>
     </div>
 
     <div class="slide-foot">
@@ -1233,7 +1242,7 @@
         </tbody>
       </table>
 
-      <p class="caption">Panel A: GMRF and KSS agree when mobility is dense. Panel B holds observations identical (38,701 firms, 35,324 executives; max leverage 0.974) under i.i.d. match errors to isolate estimator differences from serial correlation (SM 5).</p>
+      <p class="caption">Panel B: identical observations · i.i.d. match errors<br>38,701 firms · 35,324 executives · Maximum leverage 0.974 · SM 5</p>
     </div>
 
     <div class="slide-foot">
@@ -1279,7 +1288,7 @@
         </tbody>
       </table>
 
-      <p class="caption">All five columns estimate the mean controls jointly with covariance parameters in AR(1) MLE on the same 1,666,623 matches and 1,847,165 links (PR #193). Industry $\times$ year estimate hits optimizer cap 0.668.</p>
+      <p class="caption">Jointly fitted means · 1,666,623 matches · 1,847,165 links<br>Industry $\times$ year: near optimizer cap 0.668</p>
     </div>
 
     <div class="slide-foot">
@@ -1344,7 +1353,7 @@
               <tr><td>Indicator 6 links vs. 2</td><td>&minus;2.323</td><td>&minus;2.363</td><td>&minus;1.358</td></tr>
             </tbody>
           </table>
-          <p class="caption">PR #193 aligned directly to Figure 3 walks. Covariance decays strongly even controlling for industry and distance.</p>
+          <p class="caption">Figure 3 walks · Same complete-case sample</p>
         </div>
       </div>
     </div>
@@ -1374,17 +1383,19 @@
         <div class="panel navy-left">
           <span class="label-caps">Funding</span>
           <h3>Grants</h3>
-          <p>European Research Council Advanced Grant <strong>MACROMGR</strong> (agreement 101097789) and National Research, Development and Innovation Office of Hungary Forefront Research Excellence Program (contract 144193).</p>
+          <p>ERC Advanced Grant <strong>MACROMGR</strong><br>101097789</p>
+          <p>NKFIH Forefront Research Excellence<br>144193</p>
         </div>
 
         <div class="panel">
           <span class="label-caps">Data &amp; code</span>
           <h3>Reproducibility</h3>
-          <p>Source data: <em>Cégjegyzék LTS</em> and <em>Mérleg LTS</em> (HUN-REN KRTK / Opten Zrt). Opten has authorized public release of the full pseudonymized edge list alongside all cleaning and estimation code.</p>
+          <p><em>Cégjegyzék LTS</em> · <em>Mérleg LTS</em><br>HUN-REN KRTK / Opten Zrt</p>
+          <p>Authorized release: pseudonymized links + code</p>
         </div>
       </div>
 
-      <p class="caption">The views expressed are those of the authors and do not necessarily reflect the official views of the European Union, the ERC, or NKFIH.</p>
+      <p class="caption">Authors' views; not necessarily those of the EU, ERC or NKFIH.</p>
     </div>
 
     <div class="slide-foot">
