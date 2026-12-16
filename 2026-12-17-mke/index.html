@@ -419,7 +419,7 @@
 
       <div class="grid-2 top">
         <div class="stack-sm">
-          <span class="label-caps">Leave-out admissibility funnel (KSS)</span>
+          <span class="label-caps">Historical leave-out funnel (KSS)</span>
           <table class="ct-table compact">
             <thead>
               <tr>
@@ -908,6 +908,7 @@
           <div class="panel">
             <h3>Covariance decay $\kappa$</h3>
             <p>Baseline: 0.561<br>+ Geography: 0.571<br>+ Industry: 0.330</p>
+            <p class="caption">Slower decay → higher forest-equivalent $\rho$</p>
             <a class="back-link" href="#/appendix-8">Tables D.2–D.3 →</a>
           </div>
         </div>
@@ -1214,7 +1215,7 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow appendix">Appendix · Table S2</span>
+        <span class="eyebrow appendix">Appendix · Historical Table S2 comparison</span>
       </div>
       <h2>GMRF vs. leave-out on dense and sparse networks</h2>
     </div>
@@ -1242,7 +1243,7 @@
         </tbody>
       </table>
 
-      <p class="caption">Panel B: identical observations · i.i.d. match errors<br>38,701 firms · 35,324 executives · Maximum leverage 0.974 · SM 5</p>
+      <p class="caption">Historical samples · Panel B: identical observations, i.i.d. match errors<br>38,701 firms · 35,324 executives · Maximum leverage 0.974 · SM 5</p>
     </div>
 
     <div class="slide-foot">
@@ -1353,7 +1354,17 @@
               <tr><td>Indicator 6 links vs. 2</td><td>&minus;2.323</td><td>&minus;2.363</td><td>&minus;1.358</td></tr>
             </tbody>
           </table>
-          <p class="caption">Figure 3 walks · Same complete-case sample</p>
+          <span class="label-caps">Interaction fit · Industry-specific slopes</span>
+          <table class="ct-table tiny">
+            <thead>
+              <tr><th>Endpoint industries</th><th>Decay per edge</th><th>Forest-equivalent $\rho_F$</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Different</td><td>0.735</td><td>0.480</td></tr>
+              <tr class="row-highlight"><td>Same</td><td>0.145</td><td class="num-red">0.865</td></tr>
+            </tbody>
+          </table>
+          <p class="caption">$\kappa_{\rm same}=\kappa-\lambda$ · $\rho_F=e^{-\kappa_{\rm type}}$<br>Individual edges: $h=2,4,6$ · Descriptive mapping</p>
         </div>
       </div>
     </div>
@@ -1364,6 +1375,12 @@
     </div>
   </div>
 </section>
+
+<!-- Interaction-fit source: choo-siow-calvo PR #193, commit 1d17bf65b56e3949a9e96e755f25c7600d437b63,
+     output/appendix-d/proximity/main-figure-3/table-d3.csv.
+     Across-industry kappa = 0.7346172588097525; lambda = 0.5900831963124166.
+     Within-industry kappa = 0.1445340624973359. Forest-equivalent rho uses exp(-kappa)
+     because h counts individual graph edges. These are descriptive mappings, not GMRF MLEs. -->
 
 <!-- ===================================================================== -->
 <!-- APPENDIX A9 — FUNDING & DATA AVAILABILITY                             -->
