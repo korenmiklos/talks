@@ -9,8 +9,8 @@ FONTS   := $(wildcard fonts/*.ttf)
 REVEAL_ASSETS := style.css vendor/reveal/dist/reset.css vendor/reveal/dist/reveal.css \
 	vendor/reveal/dist/reveal.js vendor/reveal/plugin/notes.js \
 	vendor/katex/katex.min.css vendor/katex/katex.min.js vendor/katex/auto-render.min.js \
-	figures/wdr-costs.png figures/libreoffice-writer.png figures/custom-ui.png \
-	figures/context-cloud.svg demo/index.html assets/wordmark-white.svg \
+	figures/wdr-costs.png figures/libreoffice-calc.png figures/custom-ui.png \
+	figures/context-cloud.svg assets/wordmark-white.svg \
 	assets/avatar-blue.svg $(FONTS) $(wildcard vendor/katex/fonts/*)
 
 .PHONY: all reveal typst preview clean
