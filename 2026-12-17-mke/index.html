@@ -43,7 +43,7 @@
       <div class="cover-authors">
         <div class="author-block">
           <span class="author-name">Miklós Koren</span>
-          <span class="author-affil">CEU · HUN-REN KRTK · CEPR · CESifo</span>
+          <span class="author-affil">CEU · MTA KRTK · CEPR · CESifo</span>
         </div>
         <div class="author-block">
           <span class="author-name">Ulrich Wohak</span>
@@ -61,7 +61,7 @@
       <span>ERC MACROMGR (101097789) · NKFIH Élvonal (144193)</span>
     </div>
   </div>
-  <aside class="notes">20-minute talk at MKE. Main deck is 18 slides; methods and robustness details live in Appendix A1–A9.</aside>
+  <aside class="notes">20-minute talk at MKE. Main deck is 19 slides; methods and robustness details live in Appendix A1–A9.</aside>
 </section>
 
 <!-- ===================================================================== -->
@@ -211,39 +211,26 @@
     </div>
 
     <div class="slide-body">
-      <div class="grid-2-wide-left">
-        <table class="ct-table">
-          <thead>
-            <tr>
-              <th>Full unpruned graph</th>
-              <th>Value</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Firms</td><td>1,036,205</td></tr>
-            <tr><td>Executives</td><td>1,304,571</td></tr>
-            <tr><td>Unique firm–executive links</td><td>1,937,494</td></tr>
-            <tr><td>Connected components</td><td>514,095</td></tr>
-            <tr><td>Singleton components (1 firm, 1 exec)</td><td>280,891</td></tr>
-            <tr class="section-sep"><td>Giant component: firms / executives</td><td>33.0% / 29.6%</td></tr>
-            <tr><td>Bridge share of all edges</td><td class="num-red">81.8%</td></tr>
-            <tr><td>Mean shortest path (giant, exec pairs)</td><td>19.5 edges</td></tr>
-          </tbody>
-        </table>
+      <table class="ct-table">
+        <thead>
+          <tr>
+            <th>Full unpruned graph</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Firms</td><td>1,036,205</td></tr>
+          <tr><td>Executives</td><td>1,304,571</td></tr>
+          <tr><td>Unique firm–executive links</td><td>1,937,494</td></tr>
+          <tr><td>Connected components</td><td>514,095</td></tr>
+          <tr><td>Singleton components (1 firm, 1 exec)</td><td>280,891</td></tr>
+          <tr class="section-sep"><td>Giant component: firms / executives</td><td>33.0% / 29.6%</td></tr>
+          <tr><td>Bridge share of all edges</td><td class="num-red">81.8%</td></tr>
+          <tr><td>Mean shortest path (giant, exec pairs)</td><td>19.5 edges</td></tr>
+        </tbody>
+      </table>
 
-        <div class="stack">
-          <div class="panel navy-left">
-            <h3>Registry + annual accounts</h3>
-            <p><em>Cégjegyzék LTS</em> · <em>Mérleg LTS</em></p>
-            <p class="caption">Excluding mining and finance</p>
-          </div>
-          <div class="panel">
-            <h3>12.2 million spell-years</h3>
-            <p>Match cluster = unchanged executive team</p>
-          </div>
-          <p class="caption">Missing sales: links retained</p>
-        </div>
-      </div>
+      <p class="caption"><em>Cégjegyzék LTS</em> · <em>Mérleg LTS</em> (excl. mining and finance) · 12.2M spell-years · Missing-sales links retained</p>
     </div>
 
     <div class="slide-foot">
@@ -415,48 +402,62 @@
     </div>
 
     <div class="slide-body">
-      <div class="eq-center">$$y_{im} = a_i + z_m + \varepsilon_{im}$$</div>
+      <table class="ct-table">
+        <thead>
+          <tr>
+            <th>Historical leave-out funnel (KSS)</th>
+            <th>Pairs</th>
+            <th>Share</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Unique matched pairs</td><td>1,732,154</td><td>100.0%</td></tr>
+          <tr><td>Drop bridges ($h_k = 1$)</td><td>265,995</td><td>15.4%</td></tr>
+          <tr class="row-highlight"><td>Largest 2-edge-connected block</td><td>175,661</td><td class="num-red">10.1%</td></tr>
+        </tbody>
+      </table>
 
-      <div class="grid-2 top">
-        <div class="stack-sm">
-          <span class="label-caps">Historical leave-out funnel (KSS)</span>
-          <table class="ct-table compact">
-            <thead>
-              <tr>
-                <th>Stage</th>
-                <th>Pairs</th>
-                <th>Share</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Unique matched pairs</td><td>1,732,154</td><td>100.0%</td></tr>
-              <tr><td>Drop bridges ($h_k = 1$)</td><td>265,995</td><td>15.4%</td></tr>
-              <tr class="row-highlight"><td>Largest 2-edge-connected block</td><td>175,661</td><td class="num-red">10.1%</td></tr>
-            </tbody>
-          </table>
-          <p class="caption">Kline, Saggio and Sølvsten (2020); Wohak and Koren (2025)</p>
-        </div>
+      <p class="caption">$y_{im} = a_i + z_m + \varepsilon_{im}$ · Kline, Saggio and Sølvsten (2020); Wohak and Koren (2025)</p>
+    </div>
 
-        <div class="stack-sm">
-          <span class="label-caps">Giant component vs. outside</span>
-          <table class="ct-table compact">
-            <thead>
-              <tr>
-                <th>Firm characteristic</th>
-                <th>Giant</th>
-                <th>Other</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Mean employment</td><td>9.1</td><td>3.5</td></tr>
-              <tr><td>Median employment</td><td>1.4</td><td>1.2</td></tr>
-              <tr><td>Founder-managed</td><td>46.8%</td><td class="num-red">72.1%</td></tr>
-              <tr><td>Manufacturing</td><td>8.5%</td><td>9.5%</td></tr>
-            </tbody>
-          </table>
-          <p class="caption">Giant: 33.0% of firms · 55.9% of firm-average employment</p>
-        </div>
+    <div class="slide-foot">
+      <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 08 / 19 — GIANT COMPONENT SELECTION                                   -->
+<!-- ===================================================================== -->
+<section id="giant-selection">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow">Empirical Challenge</span>
       </div>
+      <h2>The giant component is larger and less founder-managed</h2>
+    </div>
+
+    <div class="slide-body">
+      <table class="ct-table">
+        <thead>
+          <tr>
+            <th>Firm characteristic</th>
+            <th>Giant</th>
+            <th>Other</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Mean employment</td><td>9.1</td><td>3.5</td></tr>
+          <tr><td>Median employment</td><td>1.4</td><td>1.2</td></tr>
+          <tr><td>Founder-managed</td><td>46.8%</td><td class="num-red">72.1%</td></tr>
+          <tr><td>Manufacturing</td><td>8.5%</td><td>9.5%</td></tr>
+        </tbody>
+      </table>
+
+      <p class="caption">Giant component: 33.0% of firms · 55.9% of firm-average employment</p>
     </div>
 
     <div class="slide-foot">
@@ -587,21 +588,8 @@
         $$\mathbf{Q} = \frac{1}{1-\rho^2}\,\mathbf{S}\Big[(1-\rho^2)\mathbf{I} + \rho^2\mathbf{D} - \rho\mathbf{A}\Big]\mathbf{S}, \qquad \mathbf{S} = \operatorname{diag}(\sigma_a^{-1}\mathbf{I}_{N_f},\; \sigma_z^{-1}\mathbf{I}_{N_m})$$
       </div>
 
-      <div class="grid-2">
-        <div class="panel">
-          <h3>Gaussian Markov random field</h3>
-          <p>Conditional dependence: direct neighbors only</p>
-          <p>Forest link correlation: $\rho$</p>
-        </div>
-
-        <div class="panel navy-left">
-          <h3>Five parameters, full economy</h3>
-          <p>$\boldsymbol{\theta} = (\sigma_a, \sigma_z, \rho, \sigma_\varepsilon, \eta)$</p>
-          <p>2.34M nodes · 514,095 components</p>
-        </div>
-      </div>
-
-      <p class="caption">Pruning: 4.7% of links · All nodes and components retained · <a class="back-link" href="#/appendix-1">Methods →</a></p>
+      <p class="small">$\boldsymbol{\theta} = (\sigma_a, \sigma_z, \rho, \sigma_\varepsilon, \eta)$ · Direct neighbors only · Forest link correlation $\rho$</p>
+      <p class="caption">2.34M nodes · 514,095 components · 4.7% cycle links pruned · <a class="back-link" href="#/appendix-1">Methods →</a></p>
     </div>
 
     <div class="slide-foot">
@@ -733,25 +721,7 @@
         </div>
       </div>
 
-      <table class="ct-table compact">
-        <thead>
-          <tr>
-            <th>AR(1) MLE across samples</th>
-            <th>$\hat{\rho}$</th>
-            <th>$\hat{\sigma}_a$</th>
-            <th>$\hat{\sigma}_z$</th>
-            <th>$\hat{\eta}$</th>
-            <th>Implied $\operatorname{Corr}(a,z)$</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="row-highlight"><td>Full pruned graph</td><td class="num-red">0.643</td><td>1.044</td><td>0.131</td><td>0.523</td><td class="num-red">0.660</td></tr>
-          <tr><td>Excluding singletons</td><td>0.586</td><td>1.074</td><td>0.216</td><td>0.530</td><td>0.599</td></tr>
-          <tr><td>Giant component only</td><td>0.517</td><td>1.212</td><td>0.258</td><td>0.537</td><td>0.522</td></tr>
-        </tbody>
-      </table>
-
-      <p class="caption">Bars: graph-implied $\operatorname{Corr}(a,z)$</p>
+      <p class="caption">AR(1) MLE · Graph-implied $\operatorname{Corr}(a,z)$ ($\hat{\rho} = 0.643,\, 0.586,\, 0.517$)</p>
     </div>
 
     <div class="slide-foot">
@@ -878,41 +848,23 @@
     </div>
 
     <div class="slide-body">
-      <div class="grid-2-wide-left top">
-        <div class="stack-sm">
-          <span class="label-caps">AR(1) MLE · Jointly fitted means</span>
-          <table class="ct-table compact">
-            <thead>
-              <tr>
-                <th>Mean specification</th>
-                <th>$\hat{\rho}$</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="row-highlight"><td>Calendar year (Table 1 baseline)</td><td class="num-red">0.643</td></tr>
-              <tr><td>Two-digit industry $\times$ year</td><td>0.667</td></tr>
-              <tr><td>Year + firm &amp; executive degrees</td><td>0.630</td></tr>
-              <tr><td>Year + biographies (founder, age, exp.)</td><td>0.606</td></tr>
-              <tr><td>Year + biographies + HQ coordinates</td><td>0.605</td></tr>
-            </tbody>
-          </table>
-          <p class="caption">Same matches and graph · Industry-year cap: 0.668<br><a class="back-link" href="#/appendix-7">Table D.1 →</a></p>
-        </div>
+      <table class="ct-table">
+        <thead>
+          <tr>
+            <th>Mean specification (AR(1) MLE)</th>
+            <th>$\hat{\rho}$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight"><td>Calendar year (Table 1 baseline)</td><td class="num-red">0.643</td></tr>
+          <tr><td>Two-digit industry $\times$ year</td><td>0.667</td></tr>
+          <tr><td>Year + firm &amp; executive degrees</td><td>0.630</td></tr>
+          <tr><td>Year + biographies (founder, age, exp.)</td><td>0.606</td></tr>
+          <tr><td>Year + biographies + HQ coordinates</td><td>0.605</td></tr>
+        </tbody>
+      </table>
 
-        <div class="stack">
-          <div class="panel navy-left">
-            <h3>2 → 6 links</h3>
-            <p>Headquarters: 33.6 → 61.6 km</p>
-            <p>Same industry: 23.6% → 8.2%</p>
-          </div>
-          <div class="panel">
-            <h3>Covariance decay $\kappa$</h3>
-            <p>Baseline: 0.561<br>+ Geography: 0.571<br>+ Industry: 0.330</p>
-            <p class="caption">Slower decay → higher forest-equivalent $\rho$</p>
-            <a class="back-link" href="#/appendix-8">Tables D.2–D.3 →</a>
-          </div>
-        </div>
-      </div>
+      <p class="caption">Jointly fitted means · Same matches and graph · Industry-year cap: 0.668 · <a class="back-link" href="#/appendix-7">Table D.1 →</a> · <a class="back-link" href="#/appendix-8">Proximity D.2–D.3 →</a></p>
     </div>
 
     <div class="slide-foot">
@@ -1407,7 +1359,7 @@
         <div class="panel">
           <span class="label-caps">Data &amp; code</span>
           <h3>Reproducibility</h3>
-          <p><em>Cégjegyzék LTS</em> · <em>Mérleg LTS</em><br>HUN-REN KRTK / Opten Zrt</p>
+          <p><em>Cégjegyzék LTS</em> · <em>Mérleg LTS</em><br>MTA KRTK / Opten Zrt</p>
           <p>Authorized release: pseudonymized links + code</p>
         </div>
       </div>
