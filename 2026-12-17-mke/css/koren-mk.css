@@ -93,6 +93,41 @@
   font-display: block;
 }
 
+/* Quiet presenter timing controls, outside the scaled slide canvas. */
+.talk-timing {
+  position: fixed;
+  bottom: 8px;
+  left: 8px;
+  z-index: 40;
+  max-width: calc(100vw - 32px);
+  padding: 6px 9px;
+  border: 1px solid var(--ct-border);
+  border-radius: 5px;
+  background: var(--ct-white);
+  color: var(--ct-slate);
+  font: 12px/1.5 var(--ct-font-sans);
+  opacity: 0.3;
+}
+.talk-timing:hover,
+.talk-timing:focus-within,
+.talk-timing[open] { opacity: 1; }
+.talk-timing summary { cursor: pointer; }
+.timing-clock { font-family: var(--ct-font-mono); }
+.timing-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.timing-actions button {
+  padding: 5px 10px;
+  border: 1px solid var(--ct-border);
+  border-radius: 20px;
+  background: var(--ct-white);
+  color: var(--ct-navy);
+  font: inherit;
+  cursor: pointer;
+}
+.timing-actions button:disabled { opacity: 0.4; cursor: default; }
+.talk-timing p { margin: 8px 0 0; }
+@media print { .talk-timing { display: none; } }
+.print-pdf .talk-timing { display: none; }
+
 /* ---- Brand design tokens ---- */
 :root {
   --ct-red:        #E61E25;
