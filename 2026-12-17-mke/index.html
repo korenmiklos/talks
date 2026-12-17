@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="hu">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Better Executives Work at Better Firms — MKE 2026</title>
+  <title>A jobb vezetők jobb vállalatoknál dolgoznak — MKE 2026</title>
   <link rel="icon" type="image/svg+xml" href="assets/bead-favicon.svg">
   <link rel="stylesheet" href="vendor/reveal/dist/reset.css">
   <link rel="stylesheet" href="vendor/reveal/dist/reveal.css">
@@ -32,13 +32,13 @@
 
     <div class="cover-top">
       <img class="cover-logo" src="assets/logo-koren-mk.svg" alt="koren.mk">
-      <span class="eyebrow">MKE Annual Conference · December 17, 2026</span>
+      <span class="eyebrow">MKE éves konferencia · 2026. december 17.</span>
     </div>
 
     <div class="cover-main">
-      <span class="cover-kicker">Executive Mobility &amp; Talent Allocation</span>
-      <h1 class="cover-title">Better executives work<br>at better firms</h1>
-      <p class="cover-subtitle">Identifying talent sorting from mobility networks</p>
+      <span class="cover-kicker">Vezetői mobilitás és a tehetség elosztása</span>
+      <h1 class="cover-title">A jobb vezetők jobb<br>vállalatoknál dolgoznak</h1>
+      <p class="cover-subtitle">A pozitív illeszkedés azonosítása mobilitási hálózatokból</p>
 
       <div class="cover-authors">
         <div class="author-block">
@@ -61,7 +61,7 @@
       <span>ERC MACROMGR (101097789) · NKFIH Élvonal (144193)</span>
     </div>
   </div>
-  <aside class="notes">20-minute talk at MKE. Main deck is 19 slides; methods and robustness details live in Appendix A1–A9.</aside>
+  <aside class="notes">20 perces előadás az MKE konferenciáján. A fő előadás 19 diából áll; a módszertani és robusztussági részletek az A1–A9 függelékben találhatók.</aside>
 </section>
 
 <!-- ===================================================================== -->
@@ -72,26 +72,26 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Motivation</span>
+        <span class="eyebrow">Motiváció</span>
       </div>
-      <h2>Does executive sorting raise aggregate output?</h2>
+      <h2>Növeli-e a pozitív illeszkedés az összkibocsátást?</h2>
     </div>
 
     <div class="slide-body">
       <div class="grid-2">
         <div class="stack">
-          <p class="lead">$A_i$: firm productivity<br>$Z_m$: executive talent</p>
+          <p class="lead">$A_i$: vállalati termelékenység<br>$Z_m$: vezetői tehetség</p>
           <div class="eq-box red-bar">
             $$Y = \sum_{(i,m) \in \mathcal{M}} A_i Z_m$$
           </div>
-          <p>Fixed marginal distributions.<br>Higher sorting, higher output.</p>
+          <p>Rögzített peremeloszlások.<br>Erősebb pozitív illeszkedés, nagyobb kibocsátás.</p>
           <p class="caption">Lucas (1978); Gabaix and Landier (2008); Terviö (2008); Hsieh and Klenow (2009).</p>
         </div>
 
         <div class="fig-frame">
-          <svg viewBox="0 0 430 330" width="430" height="330" role="img" aria-label="Positive assortative matching between ranked firms and ranked executives">
-            <text x="68" y="24" text-anchor="middle" font-family="DM Mono, monospace" font-size="12" fill="#5D5A88" letter-spacing="0.08em">FIRMS, RANKED</text>
-            <text x="352" y="24" text-anchor="middle" font-family="DM Mono, monospace" font-size="12" fill="#5D5A88" letter-spacing="0.08em">EXECUTIVES, RANKED</text>
+          <svg viewBox="0 0 430 330" width="430" height="330" role="img" aria-label="Rangsorolt vállalatok és vezetők pozitív illeszkedése">
+            <text x="68" y="24" text-anchor="middle" font-family="DM Mono, monospace" font-size="12" fill="#5D5A88" letter-spacing="0.08em">VÁLLALATI RANGSOR</text>
+            <text x="352" y="24" text-anchor="middle" font-family="DM Mono, monospace" font-size="12" fill="#5D5A88" letter-spacing="0.08em">VEZETŐI RANGSOR</text>
 
             <!-- dashed mismatch links -->
             <line x1="90" y1="62"  x2="330" y2="162" stroke="#D4D2E3" stroke-width="1.6" stroke-dasharray="6 5"/>
@@ -135,9 +135,9 @@
 
             <!-- legend -->
             <line x1="60"  y1="312" x2="88"  y2="312" stroke="#E61E25" stroke-width="2.6"/>
-            <text x="96"  y="316" font-family="Brockmann, sans-serif" font-size="13.5" fill="#5D5A88">positive sorting</text>
+            <text x="96"  y="316" font-family="Brockmann, sans-serif" font-size="13.5" fill="#5D5A88">pozitív illeszkedés</text>
             <line x1="230" y1="312" x2="258" y2="312" stroke="#9795B5" stroke-width="1.6" stroke-dasharray="6 4"/>
-            <text x="266" y="316" font-family="Brockmann, sans-serif" font-size="13.5" fill="#5D5A88">frictions / mismatch</text>
+            <text x="266" y="316" font-family="Brockmann, sans-serif" font-size="13.5" fill="#5D5A88">súrlódás / eltérés</text>
           </svg>
         </div>
       </div>
@@ -158,36 +158,36 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Preview</span>
+        <span class="eyebrow">Előzetes eredmények</span>
       </div>
-      <h2>Preview of findings</h2>
+      <h2>Főbb eredmények</h2>
     </div>
 
     <div class="slide-body">
       <div class="grid-3">
         <div class="stat-tile red-top">
-          <span class="label-caps">Sorting correlation</span>
+          <span class="label-caps">Illeszkedési korreláció</span>
           <div class="stat-value">0.660</div>
-          <div class="stat-label">Persistent firm–executive correlation</div>
+          <div class="stat-label">Tartós vállalat–vezető korreláció</div>
           <div class="stat-sub">AR(1) MLE: $\hat{\rho} = 0.643$</div>
         </div>
 
         <div class="stat-tile">
-          <span class="label-caps">2022 counterfactual</span>
+          <span class="label-caps">2022-es tényellentétes helyzet</span>
           <div class="stat-value">&minus;8.4%</div>
-          <div class="stat-label">Expected revenue under random assignment</div>
-          <div class="stat-sub">Model-based accounting · 2022</div>
+          <div class="stat-label">Várható árbevétel véletlen párosítás mellett</div>
+          <div class="stat-sub">Modellalapú számítás · 2022</div>
         </div>
 
         <div class="stat-tile">
-          <span class="label-caps">Network coverage</span>
+          <span class="label-caps">Hálózati lefedettség</span>
           <div class="stat-value">514k</div>
-          <div class="stat-label">Connected components retained</div>
-          <div class="stat-sub">1.04M firms · 1.30M executives</div>
+          <div class="stat-label">Megtartott összefüggő komponens</div>
+          <div class="stat-sub">1.04M vállalat · 1.30M vezető</div>
         </div>
       </div>
 
-      <p class="small slate">Hungary · Registry + annual accounts · 1990–2022</p>
+      <p class="small slate">Magyarország · Cégjegyzék + éves beszámolók · 1990–2022</p>
     </div>
 
     <div class="slide-foot">
@@ -205,32 +205,32 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Data</span>
+        <span class="eyebrow">Adatok</span>
       </div>
-      <h2>Hungarian executive mobility network, 1990–2022</h2>
+      <h2>A magyar vezetői mobilitási hálózat, 1990–2022</h2>
     </div>
 
     <div class="slide-body">
       <table class="ct-table">
         <thead>
           <tr>
-            <th>Full unpruned graph</th>
-            <th>Value</th>
+            <th>Teljes, ritkítás előtti gráf</th>
+            <th>Érték</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>Firms</td><td>1,036,205</td></tr>
-          <tr><td>Executives</td><td>1,304,571</td></tr>
-          <tr><td>Unique firm–executive links</td><td>1,937,494</td></tr>
-          <tr><td>Connected components</td><td>514,095</td></tr>
-          <tr><td>Singleton components (1 firm, 1 exec)</td><td>280,891</td></tr>
-          <tr class="section-sep"><td>Giant component: firms / executives</td><td>33.0% / 29.6%</td></tr>
-          <tr><td>Bridge share of all edges</td><td class="num-red">81.8%</td></tr>
-          <tr><td>Mean shortest path (giant, exec pairs)</td><td>19.5 edges</td></tr>
+          <tr><td>Vállalatok</td><td>1,036,205</td></tr>
+          <tr><td>Vezetők</td><td>1,304,571</td></tr>
+          <tr><td>Egyedi vállalat–vezető kapcsolatok</td><td>1,937,494</td></tr>
+          <tr><td>Összefüggő komponensek</td><td>514,095</td></tr>
+          <tr><td>Egyetlen párból álló komponensek (1 vállalat, 1 vezető)</td><td>280,891</td></tr>
+          <tr class="section-sep"><td>Óriáskomponens: vállalatok / vezetők</td><td>33.0% / 29.6%</td></tr>
+          <tr><td>Hidak aránya az élek között</td><td class="num-red">81.8%</td></tr>
+          <tr><td>Átlagos legrövidebb út (óriáskomponens, vezetőpárok)</td><td>19.5 él</td></tr>
         </tbody>
       </table>
 
-      <p class="caption"><em>Cégjegyzék LTS</em> · <em>Mérleg LTS</em> (excl. mining and finance) · 12.2M spell-years · Missing-sales links retained</p>
+      <p class="caption"><em>Cégjegyzék LTS</em> · <em>Mérleg LTS</em> (bányászat és pénzügy nélkül) · 12.2M megbízatási év · Az árbevétel nélküli kapcsolatok is megmaradnak</p>
     </div>
 
     <div class="slide-foot">
@@ -248,30 +248,30 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Data · Figure 1</span>
+        <span class="eyebrow">Adatok · 1. ábra</span>
       </div>
-      <h2>The bipartite executive–firm mobility graph</h2>
+      <h2>A vezetők és vállalatok páros mobilitási gráfja</h2>
     </div>
 
     <div class="slide-body">
       <div class="fig-frame">
-        <svg viewBox="0 0 1120 455" width="1120" height="455" role="img" aria-label="Bipartite graph of executives and firms showing a length-4 path, a 4-cycle, and small components">
+        <svg viewBox="0 0 1120 455" width="1120" height="455" role="img" aria-label="Vezetők és vállalatok páros gráfja: 4 hosszú út, 4-es kör és kis komponensek">
           <!-- Column titles -->
-          <text x="360" y="24" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" fill="#1D1D40" letter-spacing="0.08em">ONE FRAGMENT OF THE GIANT COMPONENT</text>
-          <text x="948" y="24" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" fill="#1D1D40" letter-spacing="0.08em">SMALL COMPONENTS</text>
+          <text x="360" y="24" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" fill="#1D1D40" letter-spacing="0.08em">AZ ÓRIÁSKOMPONENS EGY RÉSZLETE</text>
+          <text x="948" y="24" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" fill="#1D1D40" letter-spacing="0.08em">KIS KOMPONENSEK</text>
 
           <!-- Vertical dashed separator -->
           <line x1="780" y1="34" x2="780" y2="415" stroke="#D4D2E3" stroke-width="1.6" stroke-dasharray="6 5"/>
 
           <!-- Annotations -->
-          <text x="54" y="54" font-family="Brockmann, sans-serif" font-size="15.5" font-weight="600" fill="#E61E25">highlighted: length-4 path  1 – A – 6 – E – 9</text>
-          <text x="54" y="438" font-family="Brockmann, sans-serif" font-size="15.5" font-weight="600" fill="#148FFF">dashed: 4-cycle  3 – B – 7 – C – 3</text>
+          <text x="54" y="54" font-family="Brockmann, sans-serif" font-size="15.5" font-weight="600" fill="#E61E25">kiemelve: 4 hosszú út  1 – A – 6 – E – 9</text>
+          <text x="54" y="438" font-family="Brockmann, sans-serif" font-size="15.5" font-weight="600" fill="#148FFF">szaggatott: 4-es kör  3 – B – 7 – C – 3</text>
 
           <!-- Legend center bottom -->
           <circle cx="472" cy="433" r="8" fill="#FFFFFF" stroke="#1D1D40" stroke-width="1.8"/>
-          <text x="488" y="438" font-family="Brockmann, sans-serif" font-size="14.5" fill="#5D5A88">Executive</text>
+          <text x="488" y="438" font-family="Brockmann, sans-serif" font-size="14.5" fill="#5D5A88">Vezető</text>
           <rect x="578" y="425" width="16" height="16" rx="2" fill="#F2F1FA" stroke="#1D1D40" stroke-width="1.8"/>
-          <text x="602" y="438" font-family="Brockmann, sans-serif" font-size="14.5" fill="#5D5A88">Firm</text>
+          <text x="602" y="438" font-family="Brockmann, sans-serif" font-size="14.5" fill="#5D5A88">Vállalat</text>
 
           <!-- Normal edges (giant fragment) -->
           <!-- Coord map: x_svg = 58 + x*70, y_svg = 400 - y*66 -->
@@ -348,8 +348,8 @@
           </g>
 
           <!-- Small components note -->
-          <text x="945" y="384" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="14.5" fill="#5D5A88">≈ 514,000 further components,</text>
-          <text x="945" y="405" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="14.5" fill="#5D5A88">280,891 a single firm–executive pair</text>
+          <text x="945" y="384" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="14.5" fill="#5D5A88">≈ 514,000 további komponens,</text>
+          <text x="945" y="405" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="14.5" fill="#5D5A88">280,891 egyetlen vállalat–vezető pár</text>
         </svg>
       </div>
     </div>
@@ -369,16 +369,16 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Data · Figure 2</span>
+        <span class="eyebrow">Adatok · 2. ábra</span>
       </div>
-      <h2>Most links sit in sparse chains and small components</h2>
+      <h2>A legtöbb kapcsolat ritka láncokban és kis komponensekben van</h2>
     </div>
 
     <div class="slide-body">
       <div class="fig-frame">
-        <img src="figures/graph_descriptives.svg" alt="Degree and component-size distributions in the full linked executive-firm graph" style="max-height:470px;">
+        <img src="figures/graph_descriptives.svg" alt="Fokszám- és komponensméret-eloszlás a teljes vezető–vállalat gráfban" style="max-height:470px;">
       </div>
-      <p class="caption">Unpruned graph · Logarithmic axes</p>
+      <p class="caption">Ritkítás előtti gráf · Logaritmikus tengelyek</p>
     </div>
 
     <div class="slide-foot">
@@ -396,24 +396,24 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Empirical Challenge</span>
+        <span class="eyebrow">Empirikus kihívás</span>
       </div>
-      <h2>Fixed effects and leave-out discard most of the economy</h2>
+      <h2>A fix hatások és a leave-out a gazdaság nagy részét kizárják</h2>
     </div>
 
     <div class="slide-body">
       <table class="ct-table">
         <thead>
           <tr>
-            <th>Historical leave-out funnel (KSS)</th>
-            <th>Pairs</th>
-            <th>Share</th>
+            <th>Korábbi leave-out mintaszűrés (KSS)</th>
+            <th>Párok</th>
+            <th>Arány</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>Unique matched pairs</td><td>1,732,154</td><td>100.0%</td></tr>
-          <tr><td>Drop bridges ($h_k = 1$)</td><td>265,995</td><td>15.4%</td></tr>
-          <tr class="row-highlight"><td>Largest 2-edge-connected block</td><td>175,661</td><td class="num-red">10.1%</td></tr>
+          <tr><td>Egyedi párosítások</td><td>1,732,154</td><td>100.0%</td></tr>
+          <tr><td>Hidak elhagyása után ($h_k = 1$)</td><td>265,995</td><td>15.4%</td></tr>
+          <tr class="row-highlight"><td>Legnagyobb kétszeresen élösszefüggő blokk</td><td>175,661</td><td class="num-red">10.1%</td></tr>
         </tbody>
       </table>
 
@@ -435,29 +435,29 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Empirical Challenge</span>
+        <span class="eyebrow">Empirikus kihívás</span>
       </div>
-      <h2>The giant component is larger and less founder-managed</h2>
+      <h2>Az óriáskomponens vállalatai nagyobbak, ritkább az alapítói vezetés</h2>
     </div>
 
     <div class="slide-body">
       <table class="ct-table">
         <thead>
           <tr>
-            <th>Firm characteristic</th>
-            <th>Giant</th>
-            <th>Other</th>
+            <th>Vállalati jellemző</th>
+            <th>Óriáskomponens</th>
+            <th>Többi</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>Mean employment</td><td>9.1</td><td>3.5</td></tr>
-          <tr><td>Median employment</td><td>1.4</td><td>1.2</td></tr>
-          <tr><td>Founder-managed</td><td>46.8%</td><td class="num-red">72.1%</td></tr>
-          <tr><td>Manufacturing</td><td>8.5%</td><td>9.5%</td></tr>
+          <tr><td>Átlagos létszám</td><td>9.1</td><td>3.5</td></tr>
+          <tr><td>Medián létszám</td><td>1.4</td><td>1.2</td></tr>
+          <tr><td>Alapító által vezetett</td><td>46.8%</td><td class="num-red">72.1%</td></tr>
+          <tr><td>Feldolgozóipar</td><td>8.5%</td><td>9.5%</td></tr>
         </tbody>
       </table>
 
-      <p class="caption">Giant component: 33.0% of firms · 55.9% of firm-average employment</p>
+      <p class="caption">Óriáskomponens: a vállalatok 33.0%-a · A vállalati átlaglétszámok összegének 55.9%-a</p>
     </div>
 
     <div class="slide-foot">
@@ -475,23 +475,23 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Identification</span>
+        <span class="eyebrow">Azonosítás</span>
       </div>
-      <h2>Identification from executive mobility chains</h2>
+      <h2>Azonosítás vezetői mobilitási láncokból</h2>
     </div>
 
     <div class="slide-body">
       <div class="fig-frame">
-        <svg viewBox="0 0 980 165" width="980" height="165" role="img" aria-label="Three-edge chain m1 to i1 to m2 to i2 linking two non-overlapping outcomes">
+        <svg viewBox="0 0 980 165" width="980" height="165" role="img" aria-label="Háromélű lánc: m1–i1–m2–i2, két közös szereplő nélküli eredmény összekapcsolása">
           <!-- edges -->
           <line x1="150" y1="84" x2="365" y2="84" stroke="#E61E25" stroke-width="4.2"/>
           <line x1="365" y1="84" x2="615" y2="84" stroke="#9795B5" stroke-width="2.6" stroke-dasharray="7 5"/>
           <line x1="615" y1="84" x2="830" y2="84" stroke="#E61E25" stroke-width="4.2"/>
 
           <!-- edge labels -->
-          <text x="258" y="34" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="18" font-weight="700" fill="#E61E25">outcome y(i₁, m₁)</text>
-          <text x="490" y="36" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="15.5" fill="#5D5A88">m₂ moves from i₁ to i₂</text>
-          <text x="722" y="34" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="18" font-weight="700" fill="#E61E25">outcome y(i₂, m₂)</text>
+          <text x="258" y="34" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="18" font-weight="700" fill="#E61E25">eredmény: y(i₁, m₁)</text>
+          <text x="490" y="36" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="15.5" fill="#5D5A88">m₂ i₁-ből i₂-be lép át</text>
+          <text x="722" y="34" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="18" font-weight="700" fill="#E61E25">eredmény: y(i₂, m₂)</text>
 
           <!-- nodes -->
           <circle cx="150" cy="84" r="26" fill="#FFFFFF" stroke="#1D1D40" stroke-width="2.6"/>
@@ -507,21 +507,21 @@
           <text x="830" y="91" text-anchor="middle" font-family="Brockmann, sans-serif" font-size="19" font-weight="700" fill="#1D1D40">i₂</text>
 
           <!-- captions -->
-          <text x="150" y="140" text-anchor="middle" font-family="DM Mono, monospace" font-size="13.5" fill="#5D5A88">executive 1</text>
-          <text x="365" y="140" text-anchor="middle" font-family="DM Mono, monospace" font-size="13.5" fill="#5D5A88">firm 1</text>
-          <text x="615" y="140" text-anchor="middle" font-family="DM Mono, monospace" font-size="13.5" fill="#5D5A88">executive 2</text>
-          <text x="830" y="140" text-anchor="middle" font-family="DM Mono, monospace" font-size="13.5" fill="#5D5A88">firm 2</text>
+          <text x="150" y="140" text-anchor="middle" font-family="DM Mono, monospace" font-size="13.5" fill="#5D5A88">1. vezető</text>
+          <text x="365" y="140" text-anchor="middle" font-family="DM Mono, monospace" font-size="13.5" fill="#5D5A88">1. vállalat</text>
+          <text x="615" y="140" text-anchor="middle" font-family="DM Mono, monospace" font-size="13.5" fill="#5D5A88">2. vezető</text>
+          <text x="830" y="140" text-anchor="middle" font-family="DM Mono, monospace" font-size="13.5" fill="#5D5A88">2. vállalat</text>
         </svg>
       </div>
 
-      <p>Different firms, different executives</p>
+      <p>Különböző vállalatok, különböző vezetők</p>
 
       <div class="eq-box red-bar">
         $$\operatorname{Cov}(y_{i_1 m_1}, y_{i_2 m_2}) = \rho\,(\sigma_a + \rho\sigma_z)(\sigma_z + \rho\sigma_a)$$
       </div>
 
-      <div class="eq-center">$$\text{Forest:}\qquad C_{h+2}/C_h = \rho^2$$</div>
-      <p class="caption">Sign: mixed paths + scale parameters</p>
+      <div class="eq-center">$$\text{Erdő:}\qquad C_{h+2}/C_h = \rho^2$$</div>
+      <p class="caption">Előjel: vegyes utak + skálaparaméterek</p>
     </div>
 
     <div class="slide-foot">
@@ -539,24 +539,24 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Evidence · Figure 3</span>
+        <span class="eyebrow">Empirikus eredmények · 3. ábra</span>
       </div>
-      <h2>Revenue covariance decays along mobility paths</h2>
+      <h2>Az árbevétel kovarianciája csökken a mobilitási utak mentén</h2>
     </div>
 
     <div class="slide-body">
       <div class="grid-2-wide-left">
         <div class="fig-frame">
-          <img src="figures/cov_decay_moments.svg" alt="Covariance of year-adjusted log revenues along the executive mobility network" style="max-height:485px;">
+          <img src="figures/cov_decay_moments.svg" alt="Az évhatástól megtisztított log árbevételek kovarianciája a vezetői mobilitási hálózat mentén" style="max-height:485px;">
         </div>
 
         <div class="stack">
           <div class="panel accent-left">
-            <h3>Minimum distance</h3>
+            <h3>Minimumtávolság</h3>
             <p>$\hat{\rho} = 0.586$</p>
             <p>$\operatorname{Corr}(a,z) = 0.596$</p>
           </div>
-          <p class="caption">78,998 pairs per point · 1.96 SE bars<br>Hollow diamond: same firm; excluded</p>
+          <p class="caption">Pontonként 78,998 pár · 1.96 standard hibányi sávok<br>Üres rombusz: azonos vállalat; kizárva</p>
         </div>
       </div>
     </div>
@@ -576,9 +576,9 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Model</span>
+        <span class="eyebrow">Modell</span>
       </div>
-      <h2>A five-parameter network model</h2>
+      <h2>Ötparaméteres hálózati modell</h2>
     </div>
 
     <div class="slide-body">
@@ -588,8 +588,8 @@
         $$\mathbf{Q} = \frac{1}{1-\rho^2}\,\mathbf{S}\Big[(1-\rho^2)\mathbf{I} + \rho^2\mathbf{D} - \rho\mathbf{A}\Big]\mathbf{S}, \qquad \mathbf{S} = \operatorname{diag}(\sigma_a^{-1}\mathbf{I}_{N_f},\; \sigma_z^{-1}\mathbf{I}_{N_m})$$
       </div>
 
-      <p class="small">$\boldsymbol{\theta} = (\sigma_a, \sigma_z, \rho, \sigma_\varepsilon, \eta)$ · Direct neighbors only · Forest link correlation $\rho$</p>
-      <p class="caption">2.34M nodes · 514,095 components · 4.7% cycle links pruned · <a class="back-link" href="#/appendix-1">Methods →</a></p>
+      <p class="small">$\boldsymbol{\theta} = (\sigma_a, \sigma_z, \rho, \sigma_\varepsilon, \eta)$ · Csak közvetlen szomszédok · Élenkénti korreláció az erdőben: $\rho$</p>
+      <p class="caption">2.34M csúcs · 514,095 komponens · Körök megszüntetése: az élek 4.7%-a elhagyva · <a class="back-link" href="#/appendix-1">Módszertan →</a></p>
     </div>
 
     <div class="slide-foot">
@@ -607,35 +607,35 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Estimation</span>
+        <span class="eyebrow">Becslés</span>
       </div>
-      <h2>Separating sorting from persistent firm shocks</h2>
+      <h2>A pozitív illeszkedés és a tartós vállalati sokkok elkülönítése</h2>
     </div>
 
     <div class="slide-body">
-      <p class="lead">Persistent shocks across executive teams</p>
+      <p class="lead">Vezetőváltásokon átívelő tartós sokkok</p>
 
       <div class="grid-3">
         <div class="panel">
-          <h3>Minimum distance</h3>
-          <p>Cross-firm covariance decay</p>
-          <p>Same-firm moment excluded</p>
+          <h3>Minimumtávolság</h3>
+          <p>Vállalatok közötti kovariancia lecsengése</p>
+          <p>Azonos vállalati momentum kizárva</p>
         </div>
 
         <div class="panel accent-left">
-          <span class="label-caps red">Preferred</span>
+          <span class="label-caps red">Fő becslés</span>
           <h3>AR(1) MLE</h3>
-          <p>Within-firm shock correlation:<br>$\eta^{|r_g - r_h|}$</p>
+          <p>Vállalaton belüli sokkok korrelációja:<br>$\eta^{|r_g - r_h|}$</p>
         </div>
 
         <div class="panel">
-          <h3>Firm-average MLE</h3>
-          <p>One outcome per firm</p>
-          <p>Arbitrary within-firm dependence</p>
+          <h3>Vállalati átlag MLE</h3>
+          <p>Vállalatonként egy eredmény</p>
+          <p>Tetszőleges vállalaton belüli függőség</p>
         </div>
       </div>
 
-      <p class="caption">Likelihoods: jointly fitted calendar-year means</p>
+      <p class="caption">Likelihoodok: együttesen becsült naptári éves átlagok</p>
     </div>
 
     <div class="slide-foot">
@@ -653,33 +653,33 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Results · Table 1A</span>
+        <span class="eyebrow">Eredmények · 1A táblázat</span>
       </div>
-      <h2>All three estimators find strong positive sorting</h2>
+      <h2>Mindhárom becslés erős pozitív illeszkedést mutat</h2>
     </div>
 
     <div class="slide-body">
       <table class="ct-table">
         <thead>
           <tr>
-            <th>Parameter</th>
-            <th>Minimum distance</th>
-            <th class="col-red">AR(1) MLE (preferred)</th>
-            <th>Firm-average MLE</th>
+            <th>Paraméter</th>
+            <th>Minimumtávolság</th>
+            <th class="col-red">AR(1) MLE (fő becslés)</th>
+            <th>Vállalati átlag MLE</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>Sorting parameter $\rho$</td><td>0.586</td><td class="col-red">0.643</td><td>0.661</td></tr>
-          <tr><td>Firm scale $\sigma_a$</td><td>1.334</td><td class="col-hl">1.044</td><td>1.040</td></tr>
-          <tr><td>Executive scale $\sigma_z$</td><td>0.116</td><td class="col-hl">0.131</td><td>0.105</td></tr>
-          <tr><td>Match shock $\sigma_\varepsilon$</td><td>1.799</td><td class="col-hl">1.750</td><td>1.562</td></tr>
-          <tr class="section-sep"><td>Implied $\operatorname{Corr}(a, z)$</td><td>0.596</td><td class="col-red">0.660</td><td>0.683</td></tr>
-          <tr><td>Within-firm AR(1) $\eta$</td><td>&mdash;</td><td class="col-hl">0.523</td><td>&mdash;</td></tr>
-          <tr><td>Observations</td><td>2,922,926</td><td class="col-hl">1,847,165</td><td>951,952</td></tr>
+          <tr><td>Illeszkedési paraméter $\rho$</td><td>0.586</td><td class="col-red">0.643</td><td>0.661</td></tr>
+          <tr><td>Vállalati skála $\sigma_a$</td><td>1.334</td><td class="col-hl">1.044</td><td>1.040</td></tr>
+          <tr><td>Vezetői skála $\sigma_z$</td><td>0.116</td><td class="col-hl">0.131</td><td>0.105</td></tr>
+          <tr><td>Párosítási sokk $\sigma_\varepsilon$</td><td>1.799</td><td class="col-hl">1.750</td><td>1.562</td></tr>
+          <tr class="section-sep"><td>Implikált $\operatorname{Corr}(a, z)$</td><td>0.596</td><td class="col-red">0.660</td><td>0.683</td></tr>
+          <tr><td>Vállalaton belüli AR(1) $\eta$</td><td>&mdash;</td><td class="col-hl">0.523</td><td>&mdash;</td></tr>
+          <tr><td>Megfigyelések</td><td>2,922,926</td><td class="col-hl">1,847,165</td><td>951,952</td></tr>
         </tbody>
       </table>
 
-      <p class="caption">1,666,623 match outcomes · Correlations from $\mathbf{Q}^{-1}$<br>Observations: MD traversals / AR(1) links / firm averages · Firm-average cap: 0.668</p>
+      <p class="caption">1,666,623 párosítási eredmény · Korrelációk: $\mathbf{Q}^{-1}$ alapján<br>Megfigyelések: MD útbejárások / AR(1) kapcsolatok / vállalati átlagok · Vállalati átlag felső korlátja: 0.668</p>
     </div>
 
     <div class="slide-foot">
@@ -697,31 +697,31 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Results · Table 1B</span>
+        <span class="eyebrow">Eredmények · 1B táblázat</span>
       </div>
-      <h2>Excluding small components lowers estimated sorting</h2>
+      <h2>A kis komponensek kizárása csökkenti a becsült pozitív illeszkedést</h2>
     </div>
 
     <div class="slide-body">
       <div class="bar-list">
         <div class="bar-item">
-          <div class="bar-item-label">Full sample<span class="bar-item-sub">1,847,165 links · 514k comp.</span></div>
+          <div class="bar-item-label">Teljes minta<span class="bar-item-sub">1,847,165 kapcsolat · 514k komp.</span></div>
           <div class="bar-track"><div class="bar-fill red" style="width:66.0%"></div></div>
           <div class="bar-val red">0.660</div>
         </div>
         <div class="bar-item">
-          <div class="bar-item-label">Excluding singletons<span class="bar-item-sub">1,566,274 links · 233k comp.</span></div>
+          <div class="bar-item-label">Egypáros komponensek nélkül<span class="bar-item-sub">1,566,274 kapcsolat · 233k komp.</span></div>
           <div class="bar-track"><div class="bar-fill" style="width:59.9%"></div></div>
           <div class="bar-val">0.599</div>
         </div>
         <div class="bar-item">
-          <div class="bar-item-label">Giant component only<span class="bar-item-sub">736,465 links · 1 comp.</span></div>
+          <div class="bar-item-label">Csak az óriáskomponens<span class="bar-item-sub">736,465 kapcsolat · 1 komp.</span></div>
           <div class="bar-track"><div class="bar-fill slate" style="width:52.2%"></div></div>
           <div class="bar-val">0.522</div>
         </div>
       </div>
 
-      <p class="caption">AR(1) MLE · Graph-implied $\operatorname{Corr}(a,z)$ ($\hat{\rho} = 0.643,\, 0.586,\, 0.517$)</p>
+      <p class="caption">AR(1) MLE · A gráf által implikált $\operatorname{Corr}(a,z)$ ($\hat{\rho} = 0.643,\, 0.586,\, 0.517$)</p>
     </div>
 
     <div class="slide-foot">
@@ -739,40 +739,40 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Economic Significance · Table 2</span>
+        <span class="eyebrow">Gazdasági jelentőség · 2. táblázat</span>
       </div>
-      <h2>Sorting is ten times the direct executive variance</h2>
+      <h2>Az illeszkedés varianciahatása a közvetlen vezetői hatás tízszerese</h2>
     </div>
 
     <div class="slide-body">
-      <p class="lead">2022 · 441,093 matches · $\operatorname{Var}(\ln R) = 4.344$</p>
+      <p class="lead">2022 · 441,093 párosítás · $\operatorname{Var}(\ln R) = 4.344$</p>
 
-      <div class="vbar" role="img" aria-label="Variance shares: Firm 25.1%, Executive 0.4%, Sorting 4.0%, Match shocks 70.5%">
-        <div class="vbar-seg vbar-firm">Firm 25.1%</div>
-        <div class="vbar-seg vbar-exec" title="Executive 0.4%"></div>
+      <div class="vbar" role="img" aria-label="Varianciaarányok: vállalat 25.1%, vezető 0.4%, illeszkedés 4.0%, párosítási sokkok 70.5%">
+        <div class="vbar-seg vbar-firm">Vállalat 25.1%</div>
+        <div class="vbar-seg vbar-exec" title="Vezető 0.4%"></div>
         <div class="vbar-seg vbar-cross">4.0%</div>
-        <div class="vbar-seg vbar-eps">Match shocks 70.5%</div>
+        <div class="vbar-seg vbar-eps">Párosítási sokkok 70.5%</div>
       </div>
 
       <div class="vbar-legend">
         <div class="vbar-leg-item firm">
           <div class="vbar-leg-pct">25.1%</div>
-          <div class="vbar-leg-name">Firm effects</div>
-          <div class="vbar-leg-var">$V_{\text{firm}} = 1.089$</div>
+          <div class="vbar-leg-name">Vállalati hatások</div>
+          <div class="vbar-leg-var">$V_{\text{vállalat}} = 1.089$</div>
         </div>
         <div class="vbar-leg-item exec">
           <div class="vbar-leg-pct">0.4%</div>
-          <div class="vbar-leg-name">Executive effects</div>
-          <div class="vbar-leg-var">$V_{\text{exec}} = 0.016$</div>
+          <div class="vbar-leg-name">Vezetői hatások</div>
+          <div class="vbar-leg-var">$V_{\text{vezető}} = 0.016$</div>
         </div>
         <div class="vbar-leg-item cross">
           <div class="vbar-leg-pct">4.0%</div>
-          <div class="vbar-leg-name">Sorting ($2\operatorname{Cov}$)</div>
-          <div class="vbar-leg-var">$V_{\text{cross}} = 0.175$</div>
+          <div class="vbar-leg-name">Illeszkedés ($2\operatorname{Cov}$)</div>
+          <div class="vbar-leg-var">$V_{\text{kereszt}} = 0.175$</div>
         </div>
         <div class="vbar-leg-item eps">
           <div class="vbar-leg-pct">70.5%</div>
-          <div class="vbar-leg-name">Match shocks</div>
+          <div class="vbar-leg-name">Párosítási sokkok</div>
           <div class="vbar-leg-var">$V_{\varepsilon} = 3.064$</div>
         </div>
       </div>
@@ -794,37 +794,37 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Economic Significance · Table 2</span>
+        <span class="eyebrow">Gazdasági jelentőség · 2. táblázat</span>
       </div>
-      <h2>Random assignment lowers expected revenue by 8.4%</h2>
+      <h2>A véletlen párosítás 8.4%-kal csökkenti a várható árbevételt</h2>
     </div>
 
     <div class="slide-body">
-      <p>2022 forest · $\mu = 9.258$ · $\ln\mathrm{E}[R] = \mu + \tfrac{1}{2}\operatorname{Var}(\ln R)$</p>
+      <p>2022-es erdő · $\mu = 9.258$ · $\ln\mathrm{E}[R] = \mu + \tfrac{1}{2}\operatorname{Var}(\ln R)$</p>
 
       <table class="ct-table compact">
         <thead>
           <tr>
-            <th>Component</th>
-            <th class="col-hl">Baseline<span class="subhead">AR(1) MLE</span></th>
-            <th class="col-red">Random<span class="subhead">$\rho = 0$</span></th>
-            <th>No exec. het.<span class="subhead">$\sigma_z = 0$</span></th>
-            <th>Mean-pres.<span class="subhead">$\sigma_z = 0$</span></th>
-            <th>Perfect<span class="subhead">$\rho \to 1$</span></th>
+            <th>Összetevő</th>
+            <th class="col-hl">Alapeset<span class="subhead">AR(1) MLE</span></th>
+            <th class="col-red">Véletlen<span class="subhead">$\rho = 0$</span></th>
+            <th>Azonos vezetők<span class="subhead">$\sigma_z = 0$</span></th>
+            <th>Átlagőrző<span class="subhead">$\sigma_z = 0$</span></th>
+            <th>Tökéletes<span class="subhead">$\rho \to 1$</span></th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>$V_{\text{firm}}$</td><td class="col-hl">1.089</td><td>1.089</td><td>1.089</td><td>1.089</td><td>1.089</td></tr>
-          <tr><td>$V_{\text{executive}}$</td><td class="col-hl">0.016</td><td>0.016</td><td>0.000</td><td>0.000</td><td>0.017</td></tr>
-          <tr><td>$V_{\text{cross}}$</td><td class="col-hl">0.175</td><td class="col-red">0.000</td><td>0.000</td><td>0.000</td><td>0.272</td></tr>
+          <tr><td>$V_{\text{vállalat}}$</td><td class="col-hl">1.089</td><td>1.089</td><td>1.089</td><td>1.089</td><td>1.089</td></tr>
+          <tr><td>$V_{\text{vezető}}$</td><td class="col-hl">0.016</td><td>0.016</td><td>0.000</td><td>0.000</td><td>0.017</td></tr>
+          <tr><td>$V_{\text{kereszt}}$</td><td class="col-hl">0.175</td><td class="col-red">0.000</td><td>0.000</td><td>0.000</td><td>0.272</td></tr>
           <tr><td>$V_{\varepsilon}$</td><td class="col-hl">3.064</td><td>3.064</td><td>3.064</td><td>3.064</td><td>3.064</td></tr>
           <tr class="section-sep"><td>$\operatorname{Var}(\ln R)$</td><td class="col-hl">4.344</td><td>4.169</td><td>4.153</td><td>4.153</td><td>4.442</td></tr>
           <tr><td>$\ln\mathrm{E}[R]$</td><td class="col-hl">11.430</td><td class="col-red">11.342</td><td>11.334</td><td>11.342</td><td class="num-navy">11.478</td></tr>
-          <tr><td>Change in $\mathrm{E}[R]$</td><td class="col-hl">baseline</td><td class="col-red">&minus;8.4%</td><td>&minus;9.1%</td><td>&minus;8.4%</td><td class="num-navy">+5.0%</td></tr>
+          <tr><td>$\mathrm{E}[R]$ változása</td><td class="col-hl">alapeset</td><td class="col-red">&minus;8.4%</td><td>&minus;9.1%</td><td>&minus;8.4%</td><td class="num-navy">+5.0%</td></tr>
         </tbody>
       </table>
 
-      <p class="caption">Model-based accounting · Fixed marginals and match counts<br>Mean-preserving compression: mean adjusted to random-assignment revenue</p>
+      <p class="caption">Modellalapú számítás · Rögzített peremeloszlások és párosításszám<br>Átlagőrző összehúzás: az átlag a véletlen párosítás árbevételéhez igazítva</p>
     </div>
 
     <div class="slide-foot">
@@ -842,29 +842,29 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Robustness · Appendix D</span>
+        <span class="eyebrow">Robusztusság · D függelék</span>
       </div>
-      <h2>Sorting persists after controlling for observables</h2>
+      <h2>A pozitív illeszkedés a megfigyelhető jellemzők kiszűrése után is fennmarad</h2>
     </div>
 
     <div class="slide-body">
       <table class="ct-table">
         <thead>
           <tr>
-            <th>Mean specification (AR(1) MLE)</th>
+            <th>Átlagmodell (AR(1) MLE)</th>
             <th>$\hat{\rho}$</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="row-highlight"><td>Calendar year (Table 1 baseline)</td><td class="num-red">0.643</td></tr>
-          <tr><td>Two-digit industry $\times$ year</td><td>0.667</td></tr>
-          <tr><td>Year + firm &amp; executive degrees</td><td>0.630</td></tr>
-          <tr><td>Year + biographies (founder, age, exp.)</td><td>0.606</td></tr>
-          <tr><td>Year + biographies + HQ coordinates</td><td>0.605</td></tr>
+          <tr class="row-highlight"><td>Naptári év (1. táblázat, alapeset)</td><td class="num-red">0.643</td></tr>
+          <tr><td>Kétszámjegyű ágazat $\times$ év</td><td>0.667</td></tr>
+          <tr><td>Év + vállalati és vezetői fokszám</td><td>0.630</td></tr>
+          <tr><td>Év + életrajzi adatok (alapító, kor, tapasztalat)</td><td>0.606</td></tr>
+          <tr><td>Év + életrajzi adatok + székhelykoordináták</td><td>0.605</td></tr>
         </tbody>
       </table>
 
-      <p class="caption">Jointly fitted means · Same matches and graph · Industry-year cap: 0.668 · <a class="back-link" href="#/appendix-7">Table D.1 →</a> · <a class="back-link" href="#/appendix-8">Proximity D.2–D.3 →</a></p>
+      <p class="caption">Együttesen becsült átlagok · Azonos párosítások és gráf · Ágazat–év felső korlát: 0.668 · <a class="back-link" href="#/appendix-7">D.1 táblázat →</a> · <a class="back-link" href="#/appendix-8">Közelség: D.2–D.3 →</a></p>
     </div>
 
     <div class="slide-foot">
@@ -882,33 +882,33 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Discussion</span>
+        <span class="eyebrow">Értelmezés</span>
       </div>
-      <h2>Interpretation and scope</h2>
+      <h2>Értelmezés és alkalmazhatóság</h2>
     </div>
 
     <div class="slide-body">
       <div class="grid-3">
         <div class="panel navy-left">
-          <span class="label-caps">Identification</span>
-          <h3>Cross-firm independence</h3>
-          <p>Transitory shocks independent across firms</p>
+          <span class="label-caps">Azonosítás</span>
+          <h3>Vállalatok közötti függetlenség</h3>
+          <p>Az átmeneti sokkok vállalatok között függetlenek</p>
         </div>
 
         <div class="panel">
-          <span class="label-caps">Economic channels</span>
-          <h3>Founders and legacies</h3>
-          <p>Ownership · Endogenous turnover<br>Post-departure effects</p>
+          <span class="label-caps">Gazdasági mechanizmusok</span>
+          <h3>Alapítók és örökségük</h3>
+          <p>Tulajdon · Endogén vezetőváltás<br>Távozás utáni hatások</p>
         </div>
 
         <div class="panel accent-left">
-          <span class="label-caps">Portability</span>
-          <h3>Other sparse networks</h3>
-          <p>Buyer–supplier · Inventor networks<br>Non-bipartite graphs</p>
+          <span class="label-caps">Átvihetőség</span>
+          <h3>Más ritka hálózatok</h3>
+          <p>Vevő–beszállító · Feltalálói hálózatok<br>Nem páros gráfok</p>
         </div>
       </div>
 
-      <p class="small slate">Dense Veneto benchmark: GMRF 0.160 · Leave-out 0.155 · <a class="back-link" href="#/appendix-6">Table S2 →</a></p>
+      <p class="small slate">Sűrű venetói referenciahálózat: GMRF 0.160 · Leave-out 0.155 · <a class="back-link" href="#/appendix-6">S2 táblázat →</a></p>
     </div>
 
     <div class="slide-foot">
@@ -933,35 +933,35 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow" style="color:rgba(255,255,255,0.55)">Summary</span>
+        <span class="eyebrow" style="color:rgba(255,255,255,0.55)">Összegzés</span>
       </div>
-      <h2>Takeaways</h2>
+      <h2>Fő tanulságok</h2>
     </div>
 
     <div class="closing-grid">
       <div class="closing-card">
         <div class="closing-num">0.660</div>
-        <div class="closing-title">Strong positive sorting</div>
-        <div class="closing-desc">Firm–executive correlation</div>
+        <div class="closing-title">Erős pozitív illeszkedés</div>
+        <div class="closing-desc">Vállalat–vezető korreláció</div>
       </div>
 
       <div class="closing-card">
         <div class="closing-num">514<span class="accent">k</span></div>
-        <div class="closing-title">Full-economy network</div>
-        <div class="closing-desc">All connected components retained</div>
+        <div class="closing-title">A teljes gazdaság hálózata</div>
+        <div class="closing-desc">Minden összefüggő komponens megmarad</div>
       </div>
 
       <div class="closing-card">
         <div class="closing-num"><span class="accent">&minus;8.4%</span></div>
-        <div class="closing-title">Aggregate revenue stakes</div>
-        <div class="closing-desc">Random assignment · 2022 · Model-based</div>
+        <div class="closing-title">Az összárbevétel változása</div>
+        <div class="closing-desc">Véletlen párosítás · 2022 · Modellalapú</div>
       </div>
     </div>
 
     <div>
       <div class="closing-links">
         <span>Miklós Koren · <strong style="color:#fff">miklos@koren.work</strong> · koren.mk</span>
-        <a class="ct-btn-pill" href="#/appendix-1">Methods Appendix →</a>
+        <a class="ct-btn-pill" href="#/appendix-1">Módszertani függelék →</a>
       </div>
       <div class="slide-foot" style="margin-top:14px">
         <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
@@ -979,14 +979,14 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow appendix">Appendix · Microfoundation</span>
+        <span class="eyebrow appendix">Függelék · Mikroalapok</span>
       </div>
-      <h2>From selective link formation to the GMRF</h2>
+      <h2>A szelektív kapcsolatképződéstől a GMRF-ig</h2>
     </div>
 
     <div class="slide-body">
-      <p>Independent types: $a_i \sim \mathcal{N}(0,\omega_a^2)$, $z_m \sim \mathcal{N}(0,\omega_z^2)$</p>
-      <p>Logistic links: $p_{im} = \frac{\exp(\kappa + h_{im})}{1 + \exp(\kappa + h_{im})}$</p>
+      <p>Független típusok: $a_i \sim \mathcal{N}(0,\omega_a^2)$, $z_m \sim \mathcal{N}(0,\omega_z^2)$</p>
+      <p>Logisztikus kapcsolatképződés: $p_{im} = \frac{\exp(\kappa + h_{im})}{1 + \exp(\kappa + h_{im})}$</p>
 
       <div class="eq-box">
         $$h_{im}(\mathbf{x}) = \frac{1}{\tau}\!\left(a_i z_m - \alpha_1 a_i - \zeta_1 z_m - \frac{\alpha_2}{2}a_i^2 - \frac{\zeta_2}{2}z_m^2\right)$$
@@ -994,23 +994,23 @@
 
       <div class="grid-2">
         <div class="panel">
-          <h3>Sparse-link approximation</h3>
-          <p>Formed-link kernels only</p>
+          <h3>Közelítés ritka kapcsolatokkal</h3>
+          <p>Csak a létrejött kapcsolatok sűrűségmagjai</p>
           <p>$p^+(\mathbf{x}\mid E) \propto \exp(-\tfrac{1}{2}\mathbf{x}^\top\mathbf{Q}\mathbf{x} + \mathbf{b}^\top\mathbf{x})$</p>
         </div>
 
         <div class="panel navy-left">
-          <h3>Exact coefficient matching</h3>
+          <h3>Az együtthatók pontos megfeleltetése</h3>
           <p>$\tau = \frac{\sigma_a\sigma_z(1-\rho^2)}{\rho}$</p>
           <p>$\alpha_2 = \rho\frac{\sigma_z}{\sigma_a}$, $\zeta_2 = \rho\frac{\sigma_a}{\sigma_z}$</p>
         </div>
       </div>
 
-      <p class="caption">SM 6, Proposition 1 · Fixed finite risk set · $|\rho|\lambda_{\mathrm{NB}}^{(1)}(G;D) &lt; 1$<br>KL and log-likelihood error: $O(e^\kappa)$ as $\kappa \to -\infty$</p>
+      <p class="caption">SM 6, 1. állítás · Rögzített, véges lehetséges kapcsolathalmaz · $|\rho|\lambda_{\mathrm{NB}}^{(1)}(G;D) &lt; 1$<br>KL- és log-likelihood-hiba: $O(e^\kappa)$, ha $\kappa \to -\infty$</p>
     </div>
 
     <div class="slide-foot">
-      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Back to summary</a></span>
+      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Vissza az összegzéshez</a></span>
       <span class="slide-num"></span>
     </div>
   </div>
@@ -1024,17 +1024,17 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow appendix">Appendix · Computation</span>
+        <span class="eyebrow appendix">Függelék · Számítás</span>
       </div>
-      <h2>Exact sparse likelihood via Woodbury identity</h2>
+      <h2>Pontos likelihood ritka mátrixokkal: Woodbury-azonosság</h2>
     </div>
 
     <div class="slide-body">
       <p>$\mathbf{y} = \mathbf{V}\mathbf{x} + \boldsymbol{\varepsilon}$, $\boldsymbol{\varepsilon}\sim\mathcal{N}(\mathbf{0},\mathbf{E}_\eta)$</p>
-      <p>Dense: $\boldsymbol{\Omega} = \mathbf{V}\mathbf{Q}^{-1}\mathbf{V}^\top + \mathbf{E}_\eta$</p>
+      <p>Sűrű mátrix: $\boldsymbol{\Omega} = \mathbf{V}\mathbf{Q}^{-1}\mathbf{V}^\top + \mathbf{E}_\eta$</p>
 
       <div class="eq-box red-bar">
-        $$\mathbf{P} = \mathbf{Q} + \mathbf{V}^\top \mathbf{E}_\eta^{-1} \mathbf{V} \qquad (2{,}340{,}776 \times 2{,}340{,}776,\; \text{sparse})$$
+        $$\mathbf{P} = \mathbf{Q} + \mathbf{V}^\top \mathbf{E}_\eta^{-1} \mathbf{V} \qquad (2{,}340{,}776 \times 2{,}340{,}776,\; \text{ritka})$$
       </div>
 
       <div class="eq-box">
@@ -1042,11 +1042,11 @@
         $$\mathbf{y}^\top\boldsymbol{\Omega}^{-1}\mathbf{y} = \mathbf{y}^\top\mathbf{E}_\eta^{-1}\mathbf{y} - (\mathbf{V}^\top\mathbf{E}_\eta^{-1}\mathbf{y})^\top\mathbf{P}^{-1}(\mathbf{V}^\top\mathbf{E}_\eta^{-1}\mathbf{y})$$
       </div>
 
-      <p class="caption">GLS: intercept + 32 year effects · Exact sparse Cholesky · SM 4</p>
+      <p class="caption">GLS: konstans + 32 évhatás · Pontos Cholesky-felbontás ritka mátrixokon · SM 4</p>
     </div>
 
     <div class="slide-foot">
-      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Back to summary</a></span>
+      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Vissza az összegzéshez</a></span>
       <span class="slide-num"></span>
     </div>
   </div>
@@ -1060,23 +1060,23 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow appendix">Appendix · Figure B.1</span>
+        <span class="eyebrow appendix">Függelék · B.1. ábra</span>
       </div>
-      <h2>Spectral feasibility and cycle-edge pruning</h2>
+      <h2>Spektrális megengedettség és körélek ritkítása</h2>
     </div>
 
     <div class="slide-body">
-      <p class="small">$|\rho|\lambda_{\mathrm{NB}} &lt; 1$ · $\lambda_{\mathrm{NB}}$: 16.049 → 1.468 · $\rho_{\mathrm{box}} = 0.668$<br>90,329 cycle-closing links removed · All 514,095 components retained</p>
+      <p class="small">$|\rho|\lambda_{\mathrm{NB}} &lt; 1$ · $\lambda_{\mathrm{NB}}$: 16.049 → 1.468 · $\rho_{\mathrm{box}} = 0.668$<br>90,329 kört záró kapcsolat törölve · Mind az 514,095 komponens megmarad</p>
 
       <div class="fig-frame">
-        <img src="figures/pruning.svg" alt="Spectral pruning trajectory and sorting parameter ceiling" style="max-height:390px;">
+        <img src="figures/pruning.svg" alt="A spektrális ritkítás menete és a pozitív illeszkedés paraméterének felső korlátja" style="max-height:390px;">
       </div>
 
-      <p class="caption">Graph-only pruning · Protected spanning forest · Ihara–Bass on the 2-core · SM 2</p>
+      <p class="caption">Csak a gráfra épülő ritkítás · Megőrzött feszítőerdő · Ihara–Bass a 2-magon · SM 2</p>
     </div>
 
     <div class="slide-foot">
-      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Back to summary</a></span>
+      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Vissza az összegzéshez</a></span>
       <span class="slide-num"></span>
     </div>
   </div>
@@ -1090,13 +1090,13 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow appendix">Appendix · Observation Design</span>
+        <span class="eyebrow appendix">Függelék · Megfigyelési egységek</span>
       </div>
-      <h2>Match clusters, simultaneous executives, and AR(1) errors</h2>
+      <h2>Párosítási klaszterek, egyidejű vezetők és AR(1) hibák</h2>
     </div>
 
     <div class="slide-body">
-      <p>Unchanged team = one cluster · One outcome, one shock<br>$q_g$: retained executives · $M_g$: retained team</p>
+      <p>Változatlan csapat = egy klaszter · Egy kimenet, egy sokk<br>$q_g$: megmaradt vezetők száma · $M_g$: megmaradt csapat</p>
 
       <div class="eq-box">
         $$y_g = a_i + \frac{1}{q_g}\sum_{m \in M_g} z_m + \varepsilon_g, \qquad (\mathbf{R}_\eta)_{gh} = \eta^{|r_g - r_h|}$$
@@ -1104,23 +1104,23 @@
 
       <div class="grid-2">
         <div class="panel">
-          <h3>Within-firm persistence</h3>
-          <p>$r_g$: observed cluster order</p>
-          <p>Tridiagonal inverse shock blocks</p>
+          <h3>Vállalaton belüli perzisztencia</h3>
+          <p>$r_g$: a megfigyelt klaszterek sorrendje</p>
+          <p>Tridiagonális inverz sokkblokkok</p>
         </div>
 
         <div class="panel">
-          <h3>Links without revenue</h3>
-          <p>191,625 links without positive sales</p>
-          <p>Enter $\mathbf{Q}$; no outcome row</p>
+          <h3>Árbevétel nélküli kapcsolatok</h3>
+          <p>191,625 kapcsolat pozitív árbevétel nélkül</p>
+          <p>Szerepelnek $\mathbf{Q}$-ban; kimeneti sor nélkül</p>
         </div>
       </div>
 
-      <p class="caption">45,445 / 1,666,623 clusters: teams reduced by pruning; surviving members reweighted · SM 3</p>
+      <p class="caption">45,445 / 1,666,623 klaszter: a ritkítás csökkenti a csapatot; a megmaradt tagokat újrasúlyozzuk · SM 3</p>
     </div>
 
     <div class="slide-foot">
-      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Back to summary</a></span>
+      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Vissza az összegzéshez</a></span>
       <span class="slide-num"></span>
     </div>
   </div>
@@ -1134,14 +1134,14 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow appendix">Appendix · Identification Algebra</span>
+        <span class="eyebrow appendix">Függelék · Az azonosítás algebrája</span>
       </div>
-      <h2>Forest covariance formulas and sign identification</h2>
+      <h2>Kovarianciaképletek erdőn és az előjel azonosítása</h2>
     </div>
 
     <div class="slide-body">
-      <p>Forest: $\operatorname{Corr}(u, v) = \rho^{d(u,v)}$</p>
-      <p>Distinct firms · Endpoint distance $h$ · Fixed edge orientation</p>
+      <p>Erdőn: $\operatorname{Corr}(u, v) = \rho^{d(u,v)}$</p>
+      <p>Különböző vállalatok · Végpontok távolsága: $h$ · Rögzített élirányítás</p>
 
       <div class="eq-box">
         $$C_h^{EE,\mathrm{in}} = \rho^{h-2}(\sigma_a + \rho\sigma_z)^2 \qquad (h \ge 4)$$
@@ -1149,11 +1149,11 @@
         $$C_h^{FE} = \rho^{h-2}(\sigma_a + \rho\sigma_z)(\sigma_z + \rho\sigma_a) \qquad (h \ge 3)$$
       </div>
 
-      <p>$C_{h+2}/C_h = \rho^2$ · Sign: $C_h^{FE}$ + scales · SM 1</p>
+      <p>$C_{h+2}/C_h = \rho^2$ · Előjel: $C_h^{FE}$ + skálaparaméterek · SM 1</p>
     </div>
 
     <div class="slide-foot">
-      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Back to summary</a></span>
+      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Vissza az összegzéshez</a></span>
       <span class="slide-num"></span>
     </div>
   </div>
@@ -1167,39 +1167,39 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow appendix">Appendix · Historical Table S2 comparison</span>
+        <span class="eyebrow appendix">Függelék · Korábbi összevetés: S2. táblázat</span>
       </div>
-      <h2>GMRF vs. leave-out on dense and sparse networks</h2>
+      <h2>GMRF és kihagyásos becslés sűrű és ritka hálózatokon</h2>
     </div>
 
     <div class="slide-body">
       <table class="ct-table compact">
         <thead>
           <tr>
-            <th>Statistic</th>
-            <th>Naive FE</th>
-            <th>Homosced.</th>
-            <th>Leave-out (KSS)</th>
-            <th class="col-red">Weighted GMRF</th>
+            <th>Mutató</th>
+            <th>Naiv FE</th>
+            <th>Homoszked.</th>
+            <th>Kihagyásos (KSS)</th>
+            <th class="col-red">Súlyozott GMRF</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="panel-row"><td colspan="5">Panel A. Dense worker–firm replication data (Veneto, 56,044 job spells)</td></tr>
-          <tr><td>Firm–worker correlation</td><td>&minus;0.086</td><td>0.105</td><td>0.155</td><td class="col-red">0.160</td></tr>
+          <tr class="panel-row"><td colspan="5">A panel. Sűrű munkavállaló–vállalat replikációs adatok (Veneto, 56,044 munkaviszony)</td></tr>
+          <tr><td>Vállalat–munkavállaló korreláció</td><td>&minus;0.086</td><td>0.105</td><td>0.155</td><td class="col-red">0.160</td></tr>
 
-          <tr class="panel-row"><td colspan="5">Panel B. Hungarian executive common subgraph (91,085 pairs, i.i.d. errors)</td></tr>
-          <tr><td>Firm variance</td><td>8.216</td><td>&mdash;</td><td>4.223</td><td class="col-hl">3.681</td></tr>
-          <tr><td>Executive variance</td><td>4.408</td><td>&mdash;</td><td>0.435</td><td class="col-hl">0.023</td></tr>
-          <tr><td>Firm–executive correlation</td><td>&minus;0.594</td><td>&mdash;</td><td>&minus;0.162</td><td class="col-red">+0.351</td></tr>
-          <tr><td>Match-noise variance</td><td>&mdash;</td><td>&mdash;</td><td>1.495</td><td class="col-hl">1.656</td></tr>
+          <tr class="panel-row"><td colspan="5">B panel. Magyar vezetők közös részgráfja (91,085 pár, független, azonos eloszlású hibák)</td></tr>
+          <tr><td>Vállalati variancia</td><td>8.216</td><td>&mdash;</td><td>4.223</td><td class="col-hl">3.681</td></tr>
+          <tr><td>Vezetői variancia</td><td>4.408</td><td>&mdash;</td><td>0.435</td><td class="col-hl">0.023</td></tr>
+          <tr><td>Vállalat–vezető korreláció</td><td>&minus;0.594</td><td>&mdash;</td><td>&minus;0.162</td><td class="col-red">+0.351</td></tr>
+          <tr><td>Párosítási zaj varianciája</td><td>&mdash;</td><td>&mdash;</td><td>1.495</td><td class="col-hl">1.656</td></tr>
         </tbody>
       </table>
 
-      <p class="caption">Historical samples · Panel B: identical observations, i.i.d. match errors<br>38,701 firms · 35,324 executives · Maximum leverage 0.974 · SM 5</p>
+      <p class="caption">Korábbi minták · B panel: azonos megfigyelések, független, azonos eloszlású párosítási hibák<br>38,701 vállalat · 35,324 vezető · Maximális hatóerő: 0.974 · SM 5</p>
     </div>
 
     <div class="slide-foot">
-      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Back to summary</a></span>
+      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Vissza az összegzéshez</a></span>
       <span class="slide-num"></span>
     </div>
   </div>
@@ -1213,39 +1213,39 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow appendix">Appendix · Table D.1</span>
+        <span class="eyebrow appendix">Függelék · D.1. táblázat</span>
       </div>
-      <h2>Mean controls in the AR(1) likelihood</h2>
+      <h2>Az átlag kontrollváltozói az AR(1) likelihoodban</h2>
     </div>
 
     <div class="slide-body">
       <table class="ct-table tiny">
         <thead>
           <tr>
-            <th>Parameter</th>
-            <th class="col-hl">Table 1 AR(1)</th>
-            <th>Industry $\times$ year</th>
-            <th>Year + degrees</th>
-            <th>Year + bio.</th>
-            <th>Bio. + HQ</th>
+            <th>Paraméter</th>
+            <th class="col-hl">1. táblázat AR(1)</th>
+            <th>Ágazat $\times$ év</th>
+            <th>Év + fokszámok</th>
+            <th>Év + életrajz</th>
+            <th>Életrajz + székhely</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="row-highlight"><td>Sorting parameter $\rho$</td><td class="num-red">0.643</td><td>0.667</td><td>0.630</td><td>0.606</td><td>0.605</td></tr>
-          <tr><td>Firm degree</td><td>&mdash;</td><td>&mdash;</td><td>0.235</td><td>&mdash;</td><td>&mdash;</td></tr>
-          <tr><td>Executive degree</td><td>&mdash;</td><td>&mdash;</td><td>0.014</td><td>&mdash;</td><td>&mdash;</td></tr>
-          <tr><td>Founder present</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&minus;0.366</td><td>&minus;0.366</td></tr>
-          <tr><td>Firm age / age² (decades)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>0.351 / &minus;0.084</td><td>0.353 / &minus;0.085</td></tr>
-          <tr><td>Exec. experience / exp.² (decades)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>0.474 / &minus;0.164</td><td>0.474 / &minus;0.164</td></tr>
-          <tr><td>Headquarters quadratic + missing</td><td>No</td><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
+          <tr class="row-highlight"><td>Illeszkedési paraméter $\rho$</td><td class="num-red">0.643</td><td>0.667</td><td>0.630</td><td>0.606</td><td>0.605</td></tr>
+          <tr><td>Vállalati fokszám</td><td>&mdash;</td><td>&mdash;</td><td>0.235</td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td>Vezetői fokszám</td><td>&mdash;</td><td>&mdash;</td><td>0.014</td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td>Alapító jelen van</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&minus;0.366</td><td>&minus;0.366</td></tr>
+          <tr><td>Vállalat kora / kor² (évtized)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>0.351 / &minus;0.084</td><td>0.353 / &minus;0.085</td></tr>
+          <tr><td>Vezető tapasztalata / tap.² (évtized)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>0.474 / &minus;0.164</td><td>0.474 / &minus;0.164</td></tr>
+          <tr><td>Székhely: másodfokú tagok + hiányjelző</td><td>Nem</td><td>Nem</td><td>Nem</td><td>Nem</td><td>Igen</td></tr>
         </tbody>
       </table>
 
-      <p class="caption">Jointly fitted means · 1,666,623 matches · 1,847,165 links<br>Industry $\times$ year: near optimizer cap 0.668</p>
+      <p class="caption">Együtt becsült átlagok · 1,666,623 párosítás · 1,847,165 kapcsolat<br>Ágazat $\times$ év: az optimalizáló 0.668-as felső korlátja közelében</p>
     </div>
 
     <div class="slide-foot">
-      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Back to summary</a></span>
+      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Vissza az összegzéshez</a></span>
       <span class="slide-num"></span>
     </div>
   </div>
@@ -1259,23 +1259,23 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow appendix">Appendix · Tables D.2 &amp; D.3</span>
+        <span class="eyebrow appendix">Függelék · D.2. és D.3. táblázat</span>
       </div>
-      <h2>Geography and industry proximity along mobility walks</h2>
+      <h2>Földrajzi és ágazati közelség a mobilitási séták mentén</h2>
     </div>
 
     <div class="slide-body">
       <div class="grid-2 top">
         <div class="stack-sm">
-          <span class="label-caps">Table D.2 · Firm proximity (Figure 3 walk sample)</span>
+          <span class="label-caps">D.2. táblázat · Vállalatok közelsége (a 3. ábra sétamintája)</span>
           <table class="ct-table tiny">
             <thead>
               <tr>
-                <th>Links</th>
-                <th>Cov.</th>
-                <th>Distinct cov.</th>
-                <th>Dist. (km)</th>
-                <th>Same ind.</th>
+                <th>Élek</th>
+                <th>Kov.</th>
+                <th>Különbözők kov.</th>
+                <th>Táv. (km)</th>
+                <th>Azonos ágazat</th>
               </tr>
             </thead>
             <tbody>
@@ -1284,45 +1284,45 @@
               <tr><td>6</td><td>0.082</td><td>0.081</td><td>61.6</td><td>8.2%</td></tr>
             </tbody>
           </table>
-          <p class="caption">236,276 complete distinct-firm pairs (78,900 / 78,500 / 78,876 at 2 / 4 / 6 links).</p>
+          <p class="caption">236,276 teljes adatú, különböző vállalatból álló pár (78,900 / 78,500 / 78,876 a 2 / 4 / 6 él hosszú sétákon).</p>
         </div>
 
         <div class="stack-sm">
-          <span class="label-caps">Table D.3 · NLS decay $\hat{q}_i = \exp(\alpha - \kappa h_i + \gamma d_i + \delta s_i)$</span>
+          <span class="label-caps">D.3. táblázat · NLS-lecsengés $\hat{q}_i = \exp(\alpha - \kappa h_i + \gamma d_i + \delta s_i)$</span>
           <table class="ct-table tiny">
             <thead>
               <tr>
-                <th>Parameter</th>
-                <th>Mobility</th>
-                <th>+ Dist.</th>
-                <th>+ Ind.</th>
+                <th>Paraméter</th>
+                <th>Mobilitás</th>
+                <th>+ Táv.</th>
+                <th>+ Ágazat</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="row-highlight"><td>Decay $\kappa$</td><td class="num-red">0.561</td><td>0.571</td><td>0.330</td></tr>
-              <tr><td>Distance (per 100 km)</td><td>&mdash;</td><td>0.097</td><td>0.148</td></tr>
-              <tr><td>Same 2-digit industry</td><td>&mdash;</td><td>&mdash;</td><td>1.177</td></tr>
-              <tr class="section-sep"><td>Indicator 4 links vs. 2</td><td>&minus;1.105</td><td>&minus;1.124</td><td>&minus;0.638</td></tr>
-              <tr><td>Indicator 6 links vs. 2</td><td>&minus;2.323</td><td>&minus;2.363</td><td>&minus;1.358</td></tr>
+              <tr class="row-highlight"><td>Lecsengés $\kappa$</td><td class="num-red">0.561</td><td>0.571</td><td>0.330</td></tr>
+              <tr><td>Távolság (100 km-enként)</td><td>&mdash;</td><td>0.097</td><td>0.148</td></tr>
+              <tr><td>Azonos kétjegyű ágazat</td><td>&mdash;</td><td>&mdash;</td><td>1.177</td></tr>
+              <tr class="section-sep"><td>4 él jelzője, 2 élhez képest</td><td>&minus;1.105</td><td>&minus;1.124</td><td>&minus;0.638</td></tr>
+              <tr><td>6 él jelzője, 2 élhez képest</td><td>&minus;2.323</td><td>&minus;2.363</td><td>&minus;1.358</td></tr>
             </tbody>
           </table>
-          <span class="label-caps">Interaction fit · Industry-specific slopes</span>
+          <span class="label-caps">Interakciós becslés · Ágazatspecifikus meredekségek</span>
           <table class="ct-table tiny">
             <thead>
-              <tr><th>Endpoint industries</th><th>Decay per edge</th><th>Forest-equivalent $\rho_F$</th></tr>
+              <tr><th>Végpontok ágazata</th><th>Élenkénti lecsengés</th><th>Erdőn megfelelő $\rho_F$</th></tr>
             </thead>
             <tbody>
-              <tr><td>Different</td><td>0.735</td><td>0.480</td></tr>
-              <tr class="row-highlight"><td>Same</td><td>0.145</td><td class="num-red">0.865</td></tr>
+              <tr><td>Különböző</td><td>0.735</td><td>0.480</td></tr>
+              <tr class="row-highlight"><td>Azonos</td><td>0.145</td><td class="num-red">0.865</td></tr>
             </tbody>
           </table>
-          <p class="caption">$\kappa_{\rm same}=\kappa-\lambda$ · $\rho_F=e^{-\kappa_{\rm type}}$<br>Individual edges: $h=2,4,6$ · Descriptive mapping</p>
+          <p class="caption">$\kappa_{\rm same}=\kappa-\lambda$ · $\rho_F=e^{-\kappa_{\rm type}}$<br>Egyedi élek: $h=2,4,6$ · Leíró megfeleltetés</p>
         </div>
       </div>
     </div>
 
     <div class="slide-foot">
-      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Back to summary</a></span>
+      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Vissza az összegzéshez</a></span>
       <span class="slide-num"></span>
     </div>
   </div>
@@ -1342,33 +1342,33 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow appendix">Appendix · Acknowledgements</span>
+        <span class="eyebrow appendix">Függelék · Köszönetnyilvánítás</span>
       </div>
-      <h2>Funding and data availability</h2>
+      <h2>Finanszírozás és adathozzáférés</h2>
     </div>
 
     <div class="slide-body">
       <div class="grid-2 top">
         <div class="panel navy-left">
-          <span class="label-caps">Funding</span>
-          <h3>Grants</h3>
-          <p>ERC Advanced Grant <strong>MACROMGR</strong><br>101097789</p>
-          <p>NKFIH Forefront Research Excellence<br>144193</p>
+          <span class="label-caps">Finanszírozás</span>
+          <h3>Támogatások</h3>
+          <p>ERC Advanced Grant: <strong>MACROMGR</strong><br>101097789</p>
+          <p>NKFIH Élvonal kutatási kiválósági program<br>144193</p>
         </div>
 
         <div class="panel">
-          <span class="label-caps">Data &amp; code</span>
-          <h3>Reproducibility</h3>
+          <span class="label-caps">Adatok és kód</span>
+          <h3>Reprodukálhatóság</h3>
           <p><em>Cégjegyzék LTS</em> · <em>Mérleg LTS</em><br>MTA KRTK / Opten Zrt</p>
-          <p>Authorized release: pseudonymized links + code</p>
+          <p>Engedélyezett közzététel: álnevesített kapcsolatok + kód</p>
         </div>
       </div>
 
-      <p class="caption">Authors' views; not necessarily those of the EU, ERC or NKFIH.</p>
+      <p class="caption">A szerzők véleménye nem feltétlenül tükrözi az EU, az ERC vagy az NKFIH álláspontját.</p>
     </div>
 
     <div class="slide-foot">
-      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Back to summary</a></span>
+      <span class="brand-foot"><a class="back-link" href="#/conclusion">← Vissza az összegzéshez</a></span>
       <span class="slide-num"></span>
     </div>
   </div>
