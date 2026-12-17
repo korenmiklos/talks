@@ -64,7 +64,7 @@
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Jövedelem-osztozkodás</span>
+        <span class="eyebrow">Jövedelemeloszlás</span>
       </div>
       <h2>Miért fontos a bérhányad?</h2>
     </div>
@@ -106,7 +106,7 @@
       <p class="slate">Külföldi vállalatok Kelet-Közép-Európában</p>
       <div class="eq-center">$$Y_i = F_f(K_i, L_i, M_i)$$</div>
 
-      <p class="small slate">Tőkeintenzitás, automatizálás, behozott bemenetek (Audi Hungaria: ~3% bérhányad az árbevételben).</p>
+      <p class="small slate">Tőkeintenzitás, automatizálás, importált inputok (Audi Hungaria: ~3% bérhányad az árbevételben).</p>
     </div>
 
     <div class="slide-foot">
@@ -136,7 +136,7 @@
           <tr>
             <th>Tanulmány</th>
             <th>Módszer / adatok</th>
-            <th>Nyúlékonyság</th>
+            <th>Rugalmasság</th>
           </tr>
         </thead>
         <tbody>
@@ -160,38 +160,24 @@
 </section>
 
 <!-- ===================================================================== -->
-<!-- 05 / 06 — NEGATIVE VALUE ADDED & LOG LABOR SHARE                      -->
+<!-- 05 / 06 — DIFF-IN-DIFF AND THE PROPOSED MECHANISM                     -->
 <!-- ===================================================================== -->
 <section id="measurement">
   <div class="slide">
     <div class="slide-head">
       <div class="slide-meta-bar">
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
-        <span class="eyebrow">Mérés · 8. táblázat</span>
+        <span class="eyebrow">Mechanizmus · Diff-in-diff</span>
       </div>
-      <h2>Negatív hozzáadott érték és log bérhányad</h2>
+      <h2>Az egy főre jutó árbevétel gyorsabban nő a bérnél</h2>
     </div>
 
     <div class="slide-body">
-      <table class="ct-table">
-        <thead>
-          <tr>
-            <th>Regressziós visszalépdelés ($L \ge 10$)</th>
-            <th>Becslés</th>
-            <th>Azonosság alapján</th>
-            <th>Elemszám</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Külföldi $\rightarrow \ln LP$</td><td>+0.749</td><td>&mdash;</td><td>457,344</td></tr>
-          <tr><td>Külföldi $\rightarrow \ln W$</td><td>+0.602</td><td>&mdash;</td><td>471,044</td></tr>
-          <tr class="row-highlight"><td>Külföldi $\rightarrow \ln LS$</td><td class="num-red">&minus;0.105</td><td>&minus;0.147</td><td>457,264</td></tr>
-          <tr class="section-sep"><td>$\ln LP \rightarrow \ln W$</td><td>+0.488</td><td>&mdash;</td><td>457,264</td></tr>
-          <tr class="row-highlight"><td>$\ln LP \rightarrow \ln LS$</td><td class="num-red">&minus;0.330</td><td>&minus;0.512</td><td>457,264</td></tr>
-        </tbody>
-      </table>
-
-      <p class="small slate">13,700 vállalatév ($VA \le 0$) kiesik a logaritmizáláskor; az $LS \le 1$ korlát sérti a $\ln LS = \ln W - \ln LP$ azonosságot.</p>
+      <p class="lead">Külföldi felvásárlás után</p>
+      <div class="fig-frame">
+        <img src="figures/koren-telegdy-2026.png" alt="Külföldi felvásárlás becsült hatása a TFP-re, az átlagbérre és az egy dolgozóra jutó árbevételre." style="max-height:340px;">
+      </div>
+      <p class="caption">Forrás: Koren–Telegdy (2026).</p>
     </div>
 
     <div class="slide-foot">
@@ -199,11 +185,40 @@
       <span class="slide-num"></span>
     </div>
   </div>
-  <aside class="notes">A legalább 10 főt foglalkoztató vállalatoknál is a vállalatévek ~3%-ában nem pozitív a hozzáadott érték, így ezek kiesnek a logaritmizáláskor. Az LS felülről 1-re korlátozása sérti az ln(LS) = ln(W) - ln(LP) azonosságot. Jobb a hozzáadott értékkel súlyozott számviteli arány vagy a modellből levezetett függvényforma.</aside>
+  <aside class="notes">Koren–Telegdy (2026): külföldi felvásárlás után a bérek nőnek, de az egy dolgozóra jutó árbevétel gyorsabban emelkedik. Ez árbevétel-alapú összevetés; a következő dián közvetlenül a bérhányad becsült hatása szerepel.</aside>
 </section>
 
 <!-- ===================================================================== -->
-<!-- 06 / 06 — CLOSING (DARK NAVY)                                         -->
+<!-- 06 / 07 — DIRECT WAGE-SHARE EVIDENCE                                  -->
+<!-- ===================================================================== -->
+<section id="wage-share">
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-meta-bar">
+        <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
+        <span class="eyebrow">Kiegészítő bizonyíték · Diff-in-diff</span>
+      </div>
+      <h2>A bérhányad csökkenése támogatja az érvelésüket</h2>
+    </div>
+
+    <div class="slide-body">
+      <p class="lead">Külföldi felvásárlás után: &minus;2.36 százalékpont</p>
+      <div class="fig-frame">
+        <img src="figures/koren-telegdy-2026-wage-share.png" alt="Külföldi felvásárlás becsült hatása a log bérhányadra: −0.0792 (0.0196); a bérhányad szintjére: −0.0236 (0.0067)." style="max-height:340px;">
+      </div>
+      <p class="caption">Forrás: Koren–Telegdy (2026).</p>
+    </div>
+
+    <div class="slide-foot">
+      <span class="brand-foot"><strong>koren<span class="dot-mk">.mk</span></strong></span>
+      <span class="slide-num"></span>
+    </div>
+  </div>
+  <aside class="notes">A bérhányad közvetlen becslése negatív: a szintbeli hatás −0.0236, azaz −2.36 százalékpont. Ez támogató bizonyíték a külföldi tulajdon és az alacsonyabb bérhányad kapcsolatára; önmagában nem különíti el a technológia és a járadékmegosztás szerepét.</aside>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 07 / 07 — CLOSING (DARK NAVY)                                         -->
 <!-- ===================================================================== -->
 <section id="conclusion" class="dark-slide">
   <div class="closing-slide">
@@ -219,7 +234,7 @@
         <span class="ct-mark" aria-hidden="true"><i class="sq-lg"></i><i class="sq-md"></i><i class="sq-sm"></i></span>
         <span class="eyebrow" style="color:rgba(255,255,255,0.55)">Összegzés</span>
       </div>
-      <h2>Elvihető üzenetek</h2>
+      <h2>Három javaslat</h2>
     </div>
 
     <div class="closing-grid">
@@ -237,8 +252,8 @@
 
       <div class="closing-card">
         <div class="closing-num">0<span class="accent">3</span></div>
-        <div class="closing-title">Monopszónia és szintek</div>
-        <div class="closing-desc">Vállalati munkakínálat; korlátozott logok helyett szintek.</div>
+        <div class="closing-title">Diff-in-diff</div>
+        <div class="closing-desc">A bérhányad csökkenése támogató bizonyíték.</div>
       </div>
     </div>
 
