@@ -20,7 +20,6 @@
         <p class="cover-kicker">AI-panel</p>
         <div class="title-main">
           <h1>AI = translat<span class="glyph glyph-0">e</span><br>+ comput<span class="glyph glyph-1">e</span></h1>
-          <p class="lede">Hozzáférés, innováció<br>és tudatos súrlódások</p>
         </div>
         <p class="title-presenter">Koren Miklós<span>CEU &amp; Little Differences</span></p>
       </div>
@@ -45,21 +44,20 @@
           </div>
           <svg viewBox="0 0 480 200" role="img" aria-labelledby="w2v-title w2v-desc">
             <title id="w2v-title">Word2Vec szemléltetés</title>
-            <desc id="w2v-desc">Négy kék pont egy síkon: a kutya és a macska egymáshoz közel, az autó és a busz egy másik csoportban egymáshoz közel.</desc>
+            <desc id="w2v-desc">Négy kék pont egy síkon: a légy és a pókháló egymáshoz közel, míg az alszik és a fal tőlük távolabb helyezkedik el.</desc>
             <rect x="1" y="1" width="478" height="198" fill="#ffffff" stroke="#ccd4f0" stroke-width="1"/>
             <line x1="28" y1="178" x2="454" y2="178" stroke="#ccd4f0" stroke-width="1"/>
             <line x1="28" y1="178" x2="28" y2="18" stroke="#ccd4f0" stroke-width="1"/>
-            <ellipse cx="128" cy="74" rx="84" ry="44" fill="#f0f2fc" stroke="#ccd4f0" stroke-width="1.5" stroke-dasharray="4 4"/>
-            <ellipse cx="348" cy="126" rx="86" ry="44" fill="#f0f2fc" stroke="#ccd4f0" stroke-width="1.5" stroke-dasharray="4 4"/>
-            <circle cx="94" cy="64" r="6" fill="#1e3bd1"/>
-            <circle cx="156" cy="86" r="6" fill="#1e3bd1"/>
-            <circle cx="314" cy="114" r="6" fill="#1e3bd1"/>
-            <circle cx="378" cy="138" r="6" fill="#1e3bd1"/>
+            <ellipse cx="296" cy="78" rx="84" ry="42" fill="#f0f2fc" stroke="#ccd4f0" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="96" cy="56" r="6" fill="#1e3bd1"/>
+            <circle cx="152" cy="142" r="6" fill="#1e3bd1"/>
+            <circle cx="262" cy="70" r="6" fill="#1e3bd1"/>
+            <circle cx="322" cy="88" r="6" fill="#1e3bd1"/>
             <g font-family="DM Sans, sans-serif" font-size="16" fill="#1a244a" text-anchor="middle">
-              <text x="94" y="48">kutya</text>
-              <text x="156" y="109">macska</text>
-              <text x="314" y="98">autó</text>
-              <text x="378" y="161">busz</text>
+              <text x="96" y="40">alszik</text>
+              <text x="152" y="165">fal</text>
+              <text x="262" y="54">légy</text>
+              <text x="322" y="111">pókháló</text>
             </g>
           </svg>
           <figcaption>Hasonló szóhasználat, közeli vektorok.</figcaption>
@@ -72,30 +70,33 @@
           </div>
           <svg viewBox="0 0 480 200" role="img" aria-labelledby="att-title att-desc">
             <title id="att-title">Attention szemléltetés</title>
-            <desc id="att-desc">Az állat fáradt, ezért alszik mondat, amelyben az alszik szót eltérő vastagságú ívek kötik a korábbi szavakhoz, a legvastagabb az állat szóhoz.</desc>
+            <desc id="att-desc">Az „alszik a pókháló közelében a légy a falon” sor, amelyben az alszik szóból jobbra induló, eltérő vastagságú ívek kapcsolódnak a későbbi szavakhoz, a legvastagabb a légy szóhoz.</desc>
             <rect x="1" y="1" width="478" height="198" fill="#ffffff" stroke="#ccd4f0" stroke-width="1"/>
-            <path d="M 422 134 Q 234 -54 46 134" fill="none" stroke="#ccd4f0" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M 422 134 Q 272 -10 122 134" fill="none" stroke="#1e3bd1" stroke-width="5.5" stroke-linecap="round"/>
-            <path d="M 422 134 Q 323 38 224 134" fill="none" stroke="#7087e6" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M 422 134 Q 373 82 324 134" fill="none" stroke="#ccd4f0" stroke-width="1.6" stroke-linecap="round"/>
-            <rect x="86" y="136" width="72" height="32" rx="3" fill="#d9e3ff"/>
-            <rect x="382" y="136" width="80" height="32" rx="3" fill="#1e3bd1"/>
-            <g font-family="DM Sans, sans-serif" font-size="19" text-anchor="middle">
-              <text x="46" y="158" fill="#576382">Az</text>
-              <text x="122" y="158" fill="#1e3bd1" font-weight="600">állat</text>
-              <text x="224" y="158" fill="#1a244a">fáradt,</text>
-              <text x="324" y="158" fill="#576382">ezért</text>
-              <text x="422" y="158" fill="#ffffff" font-weight="500">alszik.</text>
+            <path d="M 49 134 Q 240.5 -52 432 134" fill="none" stroke="#7087e6" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M 49 134 Q 143.5 50 238 134" fill="none" stroke="#ccd4f0" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M 49 134 Q 100.5 82 152 134" fill="none" stroke="#ccd4f0" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M 49 134 Q 195 -4 341 134" fill="none" stroke="#1e3bd1" stroke-width="5.5" stroke-linecap="round"/>
+            <rect x="20" y="136" width="58" height="30" rx="3" fill="#1e3bd1"/>
+            <rect x="315" y="136" width="52" height="30" rx="3" fill="#d9e3ff"/>
+            <g font-family="DM Sans, sans-serif" font-size="15.5" text-anchor="middle">
+              <text x="49" y="156" fill="#ffffff" font-weight="500">alszik</text>
+              <text x="98" y="156" fill="#576382">a</text>
+              <text x="152" y="156" fill="#1a244a">pókháló</text>
+              <text x="238" y="156" fill="#1a244a">közelében</text>
+              <text x="295" y="156" fill="#576382">a</text>
+              <text x="341" y="156" fill="#1e3bd1" font-weight="600">légy</text>
+              <text x="386" y="156" fill="#576382">a</text>
+              <text x="432" y="156" fill="#1a244a">falon</text>
             </g>
           </svg>
-          <figcaption>Melyik korábbi szó fontos most?</figcaption>
+          <figcaption>Melyik másik szó fontos most?</figcaption>
           <p class="source">Szemléltetés, nem becsült súlyok · <a href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener">Interaktív példa: Transformer Explainer</a></p>
         </figure>
       </div>
     </div>
     <footer class="footer"><span class="brand">miklos@littdiff.eu / littledifferences.eu</span><span>02 / 15</span></footer>
   </div>
-  <aside class="notes"><p>Két alapötletet emelek ki. A Word2Vec a szavakat számvektorokkal írja le, így a hasonló környezetben használt szavak egymáshoz közel kerülnek; eredetileg nem gépi fordítóként vezették be. A Transformer-cikk 2017-ben két gépi fordítási feladaton mutatta meg, mire képes a figyelemmechanizmus, vagyis az attention: a modell minden lépésnél megkeresi, mely korábbi szavak fontosak az aktuális szó értelmezéséhez. Az én olvasatomban mindkettő átjárást teremt emberi szöveg, vektor, kód, adat és felület között.</p><p>A két rajz csak szemléltetés: nem becsült koordinátákat és nem valódi figyelemsúlyokat mutatnak, és nem a hivatkozott Transformer Explainerből származnak. Források: Mikolov, Chen, Corrado és Dean (2013), Efficient Estimation of Word Representations in Vector Space, arXiv:1301.3781; Vaswani és szerzőtársai (2017), Attention Is All You Need, arXiv:1706.03762.</p></aside>
+  <aside class="notes"><p>Két alapötletet emelek ki. A Word2Vec a szavakat számvektorokkal írja le, így a hasonló környezetben használt szavak egymáshoz közel kerülnek; eredetileg nem gépi fordítóként vezették be. A Transformer-cikk 2017-ben két gépi fordítási feladaton mutatta meg, mire képes a figyelemmechanizmus, vagyis az attention: a modell minden lépésnél megkeresi, mely szavak fontosak a mondatban az aktuális szó értelmezéséhez. Az én olvasatomban mindkettő átjárást teremt emberi szöveg, vektor, kód, adat és felület között.</p><p>A két rajz csak szemléltetés: nem becsült koordinátákat és nem valódi figyelemsúlyokat mutatnak, és nem a hivatkozott Transformer Explainerből származnak. Források: Mikolov, Chen, Corrado és Dean (2013), Efficient Estimation of Word Representations in Vector Space, arXiv:1301.3781; Vaswani és szerzőtársai (2017), Attention Is All You Need, arXiv:1706.03762.</p></aside>
 </section>
 
 <section id="szukosseg">
