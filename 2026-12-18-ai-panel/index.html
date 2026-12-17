@@ -8,100 +8,396 @@
 </head>
 <body><div class="reveal"><div class="slides">
 
-<section id="cim" class="cover" data-background-color="#1e3bd1"><div class="slide">
-<header class="meta"><span>2026. december 18.<br>MKE</span><span>AI-panel</span></header>
-<div class="content"><img class="brandmark" src="assets/wordmark-white.svg" alt="Little Differences"><div class="cover-title"><h1>AI = translate<br>+ compute</h1><p class="subtitle">Hozzáférés, innováció<br>és tudatos súrlódások</p></div></div>
-<p class="presenter">Koren Miklós<br><span>CEU &amp; Little Differences</span></p>
-<footer class="footer"><span>miklos@littdiff.eu / littledifferences.eu</span><span>01 / 15</span></footer>
-</div><aside class="notes"><p>15 perc, 15 dia. Nem sci-fi és nem a Millennium-problémák felől indulok. A közgazdasági állítás: a mai AI egy nem rivalizáló algoritmikus ötletet — a reprezentációk közötti fordítást — kapcsol össze rivalizáló fizikai erőforrással, számítási kapacitással. A „fordítás” itt tudatosan tág metafora, nem kizárólag nyelvek közötti fordítás.</p></aside></section>
+<section id="cim" class="cover" data-background-color="#1e3bd1">
+  <div class="title-slide">
+    <div class="title-grid">
+      <div class="title-col">
+        <p class="cover-kicker normal-case">2026. december 18.<br>MKE</p>
+        <img class="title-logo" src="assets/wordmark-white.svg" alt="Little Differences">
+        <p class="cover-kicker" aria-hidden="true">&nbsp;</p>
+      </div>
+      <div class="title-col">
+        <p class="cover-kicker">AI-panel</p>
+        <div class="title-main">
+          <h1>AI = translat<span class="glyph glyph-0">e</span><br>+ comput<span class="glyph glyph-1">e</span></h1>
+          <p class="lede">Hozzáférés, innováció<br>és tudatos súrlódások</p>
+        </div>
+        <p class="title-presenter">Koren Miklós<span>CEU &amp; Little Differences</span></p>
+      </div>
+    </div>
+    <footer class="footer footer-dark"><span class="brand">miklos@littdiff.eu / littledifferences.eu</span><span>01 / 15</span></footer>
+  </div>
+  <aside class="notes"><p>Tizenöt perc, tizenöt dia. Nem a sci-fiből és nem a nagy matematikai sejtésekből indulok ki. A közgazdasági állítás egyszerű: a mai AI egy mindenki által használható ötletet — azt, hogy szöveg, adat, kód és felület között könnyen átjárhatunk — köt össze egy véges fizikai erőforrással, a gépidővel. A „fordítás” itt tág metafora, nem csak nyelvek közötti fordítást jelent.</p></aside>
+</section>
 
-<section id="ket-otlet"><div class="slide">
-<header><div class="meta"><span>Kiindulópont</span><span>Ötlet és erőforrás</span></div><h2>Két ötlet. Mindkettő fordítás.</h2></header>
-<div class="content"><div class="two-lines"><p class="large"><span class="serif">Word2Vec</span><br><span class="small"><a href="https://arxiv.org/abs/1301.3781">Mikolov és szerzőtársai · 2013</a></span></p><p class="large"><span class="serif">Attention</span><br><span class="small"><a href="https://arxiv.org/abs/1706.03762">Vaswani és szerzőtársai · 2017</a></span></p></div></div>
-<footer class="footer"><span>miklos@littdiff.eu / littledifferences.eu</span><span>02 / 15</span></footer>
-</div><aside class="notes"><p>A Word2Vec szavakat folytonos vektorokkal reprezentál; nem gépi fordítóként vezették be. A Transformer eredeti cikke két gépi fordítási feladaton mutatta be az attention-alapú architektúrát. A „mindkettő fordítás” az én közgazdasági keretezésem: átjárás természetes nyelv, vektor, kód, adatstruktúra és felület között, nem a cikkek szó szerinti állítása. Az ötlet használata nem fogyasztja el az ötletet; a futtatásnak ettől még költsége van.</p><p>Források: Mikolov, Chen, Corrado és Dean (2013), Efficient Estimation of Word Representations in Vector Space, arXiv:1301.3781. Vaswani és szerzőtársai (2017), Attention Is All You Need, arXiv:1706.03762.</p></aside></section>
+<section id="ket-otlet">
+  <div class="slide">
+    <header>
+      <p class="eyebrow">Kiindulópont · Ötlet és erőforrás</p>
+      <h2>Word2V<span class="glyph glyph-2">e</span>c és att<span class="glyph glyph-3">e</span>nt<span class="glyph glyph-4">i</span>on</h2>
+    </header>
+    <div class="slide-content">
+      <div class="idea-pair">
+        <figure>
+          <div class="idea-head">
+            <h3><span class="serif">Word2Vec</span></h3>
+            <a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">Mikolov és szerzőtársai · 2013</a>
+          </div>
+          <svg viewBox="0 0 480 200" role="img" aria-labelledby="w2v-title w2v-desc">
+            <title id="w2v-title">Word2Vec szemléltetés</title>
+            <desc id="w2v-desc">Négy kék pont egy síkon: a kutya és a macska egymáshoz közel, az autó és a busz egy másik csoportban egymáshoz közel.</desc>
+            <rect x="1" y="1" width="478" height="198" fill="#ffffff" stroke="#ccd4f0" stroke-width="1"/>
+            <line x1="28" y1="178" x2="454" y2="178" stroke="#ccd4f0" stroke-width="1"/>
+            <line x1="28" y1="178" x2="28" y2="18" stroke="#ccd4f0" stroke-width="1"/>
+            <ellipse cx="128" cy="74" rx="84" ry="44" fill="#f0f2fc" stroke="#ccd4f0" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <ellipse cx="348" cy="126" rx="86" ry="44" fill="#f0f2fc" stroke="#ccd4f0" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="94" cy="64" r="6" fill="#1e3bd1"/>
+            <circle cx="156" cy="86" r="6" fill="#1e3bd1"/>
+            <circle cx="314" cy="114" r="6" fill="#1e3bd1"/>
+            <circle cx="378" cy="138" r="6" fill="#1e3bd1"/>
+            <g font-family="DM Sans, sans-serif" font-size="16" fill="#1a244a" text-anchor="middle">
+              <text x="94" y="48">kutya</text>
+              <text x="156" y="109">macska</text>
+              <text x="314" y="98">autó</text>
+              <text x="378" y="161">busz</text>
+            </g>
+          </svg>
+          <figcaption>Hasonló szóhasználat, közeli vektorok.</figcaption>
+          <p class="source">Szemléltetés, nem becsült koordináták.</p>
+        </figure>
+        <figure>
+          <div class="idea-head">
+            <h3><span class="serif">Attention</span></h3>
+            <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani és szerzőtársai · 2017</a>
+          </div>
+          <svg viewBox="0 0 480 200" role="img" aria-labelledby="att-title att-desc">
+            <title id="att-title">Attention szemléltetés</title>
+            <desc id="att-desc">Az állat fáradt, ezért alszik mondat, amelyben az alszik szót eltérő vastagságú ívek kötik a korábbi szavakhoz, a legvastagabb az állat szóhoz.</desc>
+            <rect x="1" y="1" width="478" height="198" fill="#ffffff" stroke="#ccd4f0" stroke-width="1"/>
+            <path d="M 422 134 Q 234 -54 46 134" fill="none" stroke="#ccd4f0" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M 422 134 Q 272 -10 122 134" fill="none" stroke="#1e3bd1" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 422 134 Q 323 38 224 134" fill="none" stroke="#7087e6" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M 422 134 Q 373 82 324 134" fill="none" stroke="#ccd4f0" stroke-width="1.6" stroke-linecap="round"/>
+            <rect x="86" y="136" width="72" height="32" rx="3" fill="#d9e3ff"/>
+            <rect x="382" y="136" width="80" height="32" rx="3" fill="#1e3bd1"/>
+            <g font-family="DM Sans, sans-serif" font-size="19" text-anchor="middle">
+              <text x="46" y="158" fill="#576382">Az</text>
+              <text x="122" y="158" fill="#1e3bd1" font-weight="600">állat</text>
+              <text x="224" y="158" fill="#1a244a">fáradt,</text>
+              <text x="324" y="158" fill="#576382">ezért</text>
+              <text x="422" y="158" fill="#ffffff" font-weight="500">alszik.</text>
+            </g>
+          </svg>
+          <figcaption>Melyik korábbi szó fontos most?</figcaption>
+          <p class="source">Szemléltetés, nem becsült súlyok · <a href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener">Interaktív példa: Transformer Explainer</a></p>
+        </figure>
+      </div>
+    </div>
+    <footer class="footer"><span class="brand">miklos@littdiff.eu / littledifferences.eu</span><span>02 / 15</span></footer>
+  </div>
+  <aside class="notes"><p>Két alapötletet emelek ki. A Word2Vec a szavakat számvektorokkal írja le, így a hasonló környezetben használt szavak egymáshoz közel kerülnek; eredetileg nem gépi fordítóként vezették be. A Transformer-cikk 2017-ben két gépi fordítási feladaton mutatta meg, mire képes a figyelemmechanizmus, vagyis az attention: a modell minden lépésnél megkeresi, mely korábbi szavak fontosak az aktuális szó értelmezéséhez. Az én olvasatomban mindkettő átjárást teremt emberi szöveg, vektor, kód, adat és felület között.</p><p>A két rajz csak szemléltetés: nem becsült koordinátákat és nem valódi figyelemsúlyokat mutatnak, és nem a hivatkozott Transformer Explainerből származnak. Források: Mikolov, Chen, Corrado és Dean (2013), Efficient Estimation of Word Representations in Vector Space, arXiv:1301.3781; Vaswani és szerzőtársai (2017), Attention Is All You Need, arXiv:1706.03762.</p></aside>
+</section>
 
-<section id="szukosseg"><div class="slide">
-<header><div class="meta"><span>Kiindulópont</span><span>Ötlet és erőforrás</span></div><h2>Az aszimmetria</h2></header>
-<div class="content two-lines"><p class="statement">A <span class="serif">fordítás</span> nem rivalizáló.</p><p class="statement">A <strong>számítási kapacitás</strong> rivalizáló.</p></div>
-<footer class="footer"><span>miklos@littdiff.eu / littledifferences.eu</span><span>03 / 15</span></footer>
-</div><aside class="notes"><p>A fordítás alatt itt az algoritmikus tudást értem, nem az egyes válaszok előállítását. Egy modell futtatása számítási kapacitást és energiát foglal le. Az algoritmikus áttörés új felhasználásokat nyit meg, de nem szünteti meg a fizikai szűkösséget. Több nyers output mellett az emberi figyelem, ellenőrzés és döntés is szűk keresztmetszet marad.</p></aside></section>
+<section id="szukosseg">
+  <div class="slide">
+    <header>
+      <p class="eyebrow">Kiindulópont · Ötlet és erőforrás</p>
+      <h2>Az ötl<span class="glyph glyph-0">e</span>t közös. A gép<span class="glyph glyph-1">i</span>dő vég<span class="glyph glyph-2">e</span>s.</h2>
+    </header>
+    <div class="slide-content">
+      <div class="comparison">
+        <div class="comparison-panel">
+          <p class="panel-kicker">Ötlet</p>
+          <h3>A tudást egyszerre sokan használhatják.</h3>
+        </div>
+        <div class="comparison-panel dark">
+          <p class="panel-kicker">Erőforrás</p>
+          <h3>A gépidőért viszont versenyzünk.</h3>
+        </div>
+      </div>
+    </div>
+    <footer class="footer"><span class="brand">miklos@littdiff.eu / littledifferences.eu</span><span>03 / 15</span></footer>
+  </div>
+  <aside class="notes"><p>Egy jó ötletet bárki lemásolhat anélkül, hogy másnak kevesebb jutna belőle. A modell futtatása viszont csipeket, áramot és pénzt kér, ott valódi a szűkösség. És van még egy szűk keresztmetszet, ami akkor is megmarad, ha a gépek rengeteg szöveget és kódot termelnek: az emberi figyelem, az ellenőrzés és a döntés.</p></aside>
+</section>
 
-<section id="tranzakcios-koltseg"><div class="slide">
-<header><div class="meta"><span>Tranzakciós költségek</span><span>World Development Report · 2016</span></div><h2>A fordítási költség tranzakciós költség</h2></header>
-<div class="content wdr-content"><div class="stack"><p class="large">Hozzáférés.</p><p class="large">Hatékonyság.</p><p class="large">Innováció.</p></div><figure><div class="wdr-frame"><img src="figures/wdr-costs.png" alt="A WDR 2016 eredeti sematikus ábrája: az internet alacsonyabb tranzakciós költségei hozzáférést, hatékonyságot és innovációt teremthetnek."></div></figure></div>
-<footer class="footer"><span><a href="https://documents1.worldbank.org/curated/en/896971468194972881/pdf/102725-PUB-Replacement-PUBLIC.pdf">World Bank (2016), Digital Dividends · SB1.1.1. ábra, 45. o.</a></span><span>04 / 15</span></footer>
-</div><aside class="notes"><p>Az internet a bitek mozgatását tette olcsóbbá. Az AI az emberi szándék és a végrehajtható művelet közötti fordítást olcsósítja. Ez tranzakciós költség. A Világbank három mechanizmusa: új résztvevők belépése, meglévő tevékenységek hatékonysága, új tranzakciók és szerveződési formák.</p><p>Az eredeti, változatlan ábra fogalmi séma, nem becsült költséggörbe vagy AI-hatás. Forrás: World Bank (2016), World Development Report 2016: Digital Dividends, Box S1.1, Figure SB1.1.1, „A graphic representation of how the internet promotes development”, nyomtatott 45. oldal, PDF 71. oldal. A forrásmegjelölés WDR 2016 team. A jelentés éve 2016; nem a 2015-ös, nem idézhető előzetes prezentációt használjuk.</p></aside></section>
+<section id="tranzakcios-koltseg">
+  <div class="slide">
+    <header>
+      <p class="eyebrow">Tranzakciós költségek · World Development Report · 2016</p>
+      <h2>Olcsóbb <span class="glyph glyph-3">e</span>lmondan<span class="glyph glyph-4">i</span> a gépn<span class="glyph glyph-0">e</span>k, m<span class="glyph glyph-1">i</span>t akarunk</h2>
+    </header>
+    <div class="slide-content wdr-content">
+      <div class="key-lines">
+        <p>Hozzáférés.</p>
+        <p>Hatékonyság.</p>
+        <p>Innováció.</p>
+      </div>
+      <figure><div class="wdr-frame"><img src="figures/wdr-costs.png" alt="A WDR 2016 eredeti sematikus ábrája: az internet alacsonyabb tranzakciós költségei hozzáférést, hatékonyságot és innovációt teremthetnek."></div></figure>
+    </div>
+    <footer class="footer"><span class="brand"><a href="https://documents1.worldbank.org/curated/en/896971468194972881/pdf/102725-PUB-Replacement-PUBLIC.pdf">World Bank (2016), Digital Dividends · SB1.1.1. ábra, 45. o.</a></span><span>04 / 15</span></footer>
+  </div>
+  <aside class="notes"><p>Az internet az adatok továbbítását tette olcsóbbá. Az AI azt teszi olcsóbbá, hogy a saját szándékunkat lefordítsuk a gép nyelvére. Ez is tranzakciós költség. A Világbank 2016-os jelentése három csatornát különít el: többen tudnak belépni (hozzáférés), a meglévő feladatok gyorsabbak lesznek (hatékonyság), és egészen új dolgok válnak megvalósíthatóvá (innováció).</p><p>Az ábra fogalmi séma a jelentésből, nem becsült költséggörbe vagy AI-hatás. Forrás: World Bank (2016), World Development Report 2016: Digital Dividends, Box S1.1, Figure SB1.1.1, 45. o.</p></aside>
+</section>
 
-<section id="hagyjuk-a-hatekonysagot"><div class="slide">
-<header><div class="meta"><span>Tranzakciós költségek</span><span>Két szerkezeti változás</span></div><h2>Hozzáférés és innováció</h2></header>
-<div class="content wdr-content"><div class="stack"><p class="large accent">Hozzáférés.</p><p class="large" style="color:#a5aac0">Hatékonyság.</p><p class="large accent">Innováció.</p></div><figure><div class="wdr-frame focus"><img src="figures/wdr-costs.png" alt="Ugyanaz a WDR-ábra, a hatékonysági tartomány elhalványítva; a hozzáférés és az innováció hangsúlyos."><span class="efficiency-mask" aria-hidden="true"></span><span class="efficiency-label-mask" aria-hidden="true"></span></div></figure></div>
-<footer class="footer"><span><a href="https://documents1.worldbank.org/curated/en/896971468194972881/pdf/102725-PUB-Replacement-PUBLIC.pdf">World Bank (2016), SB1.1.1. ábra · saját kiemelés</a></span><span>05 / 15</span></footer>
-</div><aside class="notes"><p>A gyorsabb kódolás fontos, de ma nem az intenzív határ a témám. A belépés és az új kombinációk szerkezetformáló hatásáról beszélek: három jóslat a hozzáférésről, három az innovációról. Ezek előretekintő állítások, nem az eredeti WDR-ábrából becsült AI-hatások. Az eredeti ábra középső, hatékonysági tartományát ezen a dián szándékosan elhalványítottam.</p></aside></section>
+<section id="hagyjuk-a-hatekonysagot">
+  <div class="slide">
+    <header>
+      <p class="eyebrow">Tranzakciós költségek · Két szerkezeti változás</p>
+      <h2>K<span class="glyph glyph-2">i</span> tud b<span class="glyph glyph-3">e</span>lépn<span class="glyph glyph-4">i</span>? M<span class="glyph glyph-0">i</span> vál<span class="glyph glyph-1">i</span>k l<span class="glyph glyph-2">e</span>h<span class="glyph glyph-3">e</span>tővé?</h2>
+    </header>
+    <div class="slide-content wdr-content">
+      <div class="key-lines">
+        <p class="accent">Hozzáférés.</p>
+        <p class="dim">Hatékonyság.</p>
+        <p class="accent">Innováció.</p>
+      </div>
+      <figure><div class="wdr-frame focus"><img src="figures/wdr-costs.png" alt="Ugyanaz a WDR-ábra, a hatékonysági tartomány elhalványítva; a hozzáférés és az innováció hangsúlyos."><span class="efficiency-mask" aria-hidden="true"></span><span class="efficiency-label-mask" aria-hidden="true"></span></div></figure>
+    </div>
+    <footer class="footer"><span class="brand"><a href="https://documents1.worldbank.org/curated/en/896971468194972881/pdf/102725-PUB-Replacement-PUBLIC.pdf">World Bank (2016), SB1.1.1. ábra · saját kiemelés</a></span><span>05 / 15</span></footer>
+  </div>
+  <aside class="notes"><p>A gyorsabb kódolás és szövegírás fontos, de ma nem erre fókuszálok — ezért halványítottam el a középső sávot. Sokkal érdekesebb, kik tudnak most belépni oda, ahová korábban nem tudtak, és milyen új működési formák születnek. Három jóslatot hozok a hozzáférésről, hármat az innovációról. Ezek előretekintő állítások, nem a WDR-ábrából becsült számok.</p></aside>
+</section>
 
-<section id="egy-felhasznalo"><div class="slide">
-<header><div class="meta"><span>Hozzáférés · 1</span><span>Jóslat</span></div><h2>Piacméret: \(n = 1\)</h2></header>
-<div class="content"><div class="screens"><figure><a href="figures/libreoffice-calc.png" target="_blank" rel="noopener"><img src="figures/libreoffice-calc.png" alt="A pedantic-drift-review.csv a LibreOffice Calcban: harminc állítás sok oszlopos táblázatban."></a><figcaption>LibreOffice Calc</figcaption></figure><figure><a href="figures/custom-ui.png" target="_blank" rel="noopener"><img src="figures/custom-ui.png" alt="Ugyanaz az állítás a Pedantic drift review saját felületén: egy kártya, szerkeszthető értelmezés és mentés."></a><figcaption>Saját munkafelület</figcaption></figure></div><p class="source">Azonos CSV, két munkafelület.</p></div>
-<footer class="footer"><span>miklos@littdiff.eu / littledifferences.eu</span><span>06 / 15</span></footer>
-</div><aside class="notes"><p>A dobozos szoftver és a SaaS magas fix költséget terít szét sok felhasználón. Ha a létrehozás fix költsége lecsökken, egyetlen felhasználónak is megérheti saját alkalmazást készíteni. Még mindig alkalmazásról van szó, csak nem nekem kell a munkámat a LibreOffice felületéhez igazítanom.</p><p>A két képernyőképet az előadó adta. Balra a pedantic-drift-review.csv a LibreOffice Calcban; jobbra ugyanennek az állításellenőrzési feladatnak a saját, kártyás felülete. Mindkettőn látható az a20c, b267 azonosítójú állítás a német identitás indikátorváltozójáról. A saját felületen egy állításra koncentrálunk, összevetjük az eredeti és az értelmezett szöveget, majd mentünk és továbblépünk. Ugyanazok az adatok, a feladathoz illő munkafelület. A képekre kattintva az eredeti felbontású képernyőképek nyílnak meg. A háromperces fejlesztési idő nem mért adat; ez nem randomizált termelékenységi összevetés.</p></aside></section>
+<section id="egy-felhasznalo">
+  <div class="slide">
+    <header>
+      <p class="eyebrow">Hozzáférés · 1 · Jóslat</p>
+      <h2>Egy<span class="glyph glyph-4">e</span>tl<span class="glyph glyph-0">e</span>n f<span class="glyph glyph-1">e</span>lhasználónak <span class="glyph glyph-2">i</span>s m<span class="glyph glyph-3">e</span>gér<span class="glyph glyph-4">i</span>: \(n = 1\)</h2>
+    </header>
+    <div class="slide-content">
+      <div class="screens">
+        <figure>
+          <a href="figures/libreoffice-calc.png" target="_blank" rel="noopener"><img src="figures/libreoffice-calc.png" alt="A pedantic-drift-review.csv a LibreOffice Calcban: harminc állítás sok oszlopos táblázatban."></a>
+          <figcaption>LibreOffice Calc</figcaption>
+        </figure>
+        <figure>
+          <a href="figures/custom-ui.png" target="_blank" rel="noopener"><img src="figures/custom-ui.png" alt="Ugyanaz az állítás a Pedantic drift review saját felületén: egy kártya, szerkeszthető értelmezés és mentés."></a>
+          <figcaption>Saját munkafelület</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="invariant">Azonos CSV, két munkafelület.</p>
+    <footer class="footer"><span class="brand">miklos@littdiff.eu / littledifferences.eu</span><span>06 / 15</span></footer>
+  </div>
+  <aside class="notes"><p>A dobozos szoftver és a SaaS azért létezik, mert a fejlesztés magas fix költségét sok felhasználón kell szétteríteni. Ha egy program összerakása drasztikusan olcsóbb lesz, egyetlen felhasználónak is megérheti saját felületet készíteni. Nem nekem kell a munkámat a táblázatkezelőhöz igazítanom.</p><p>Balra a saját állításellenőrző táblázatom (pedantic-drift-review.csv) látszik a LibreOffice Calcban, jobbra ugyanez az adat egy kártyás munkafelületen: mindkettőn ugyanaz az a20c, b267 azonosítójú állítás szerepel a német identitás indikátorváltozójáról. A saját felületen egyszerre egy állítást nézek, összevetem az eredeti és az értelmezett szöveget, mentek és lépek tovább. A képekre kattintva nagyban is megnyílnak. Ez gyakorlati példa, nem mért termelékenységi kísérlet.</p></aside>
+</section>
 
-<section id="szaktudas"><div class="slide">
-<header><div class="meta"><span>Hozzáférés · 2</span><span>Jóslat</span></div><h2>A szaktudás korlátja</h2></header>
-<div class="content"><p class="statement">A <strong>szaktudás</strong> lesz<br>a szűk keresztmetszet.</p><p class="conclusion">Adólajstromból adatbázis.</p></div>
-<footer class="footer"><span>miklos@littdiff.eu / littledifferences.eu</span><span>07 / 15</span></footer>
-</div><aside class="notes"><p>Egy gazdaságtörténész érti a XIX. századi adólajstrom fogalmait és hibáit, de nem feltétlenül ismeri a Pythont vagy az OCR-pipeline-okat. A fordítási korlát csökkenésével maga is felépítheti a digitalizálás és tisztítás munkafolyamatát. A probléma megfogalmazása, a forrás értelmezése és az ellenőrzés válik meghatározóvá.</p><p>Az archívumos példa előretekintő lehetőség, nem dokumentált 50 000 oldalas teljesítménymérés. Az AI nem teszi szükségtelenné a mintavételes ellenőrzést, a forráskritikát vagy a hibák kezelését; a korábbi kétéves szervezési akadály sem minden kutatásban tűnik el.</p></aside></section>
+<section id="szaktudas">
+  <div class="slide">
+    <header>
+      <p class="eyebrow">Hozzáférés · 2 · Jóslat</p>
+      <h2>A f<span class="glyph glyph-0">e</span>ladathoz k<span class="glyph glyph-1">e</span>ll ért<span class="glyph glyph-2">e</span>n<span class="glyph glyph-3">i</span></h2>
+    </header>
+    <div class="slide-content">
+      <div class="key-lines">
+        <p>A programozás könnyebb.</p>
+        <p>A <strong>szaktudás</strong> továbbra is kell.</p>
+      </div>
+    </div>
+    <p class="invariant">Adólajstromból adatbázis.</p>
+    <footer class="footer"><span class="brand">miklos@littdiff.eu / littledifferences.eu</span><span>07 / 15</span></footer>
+  </div>
+  <aside class="notes"><p>Egy gazdaságtörténész pontosan érti a XIX. századi adólajstromok kategóriáit és buktatóit, még ha nem is ír Python- vagy OCR-kódot. Ha a programozás akadálya kisebb, maga is el tudja készíteni a digitalizáló és adattisztító munkafolyamatot. A szűk keresztmetszet az marad, ki tud jó kérdést feltenni, forrást kritizálni és szúrópróbaszerűen ellenőrizni. Ez előretekintő példa, nem dokumentált nagy volumenű mérés; a forráskritika és a hibák kézi ellenőrzése nem spórolható meg.</p></aside>
+</section>
 
-<section id="intezmenyek"><div class="slide">
-<header><div class="meta"><span>Hozzáférés · 3</span><span>Jóslat</span></div><h2>Belépés bonyolult intézményekbe</h2></header>
-<div class="content terms"><p>Horizon Europe-pályázatok.</p><p>Közbeszerzések.</p><p>Határon átnyúló tenderek.</p></div>
-<footer class="footer"><span>miklos@littdiff.eu / littledifferences.eu</span><span>08 / 15</span></footer>
-</div><aside class="notes"><p>A bürokratikus bonyolultság regresszív fix költség: kis cégeknek és kisebb egyetemeknek nincs húszfős pályázati irodájuk. Ha az AI a szabályokat a konkrét szereplő helyzetére és űrlapjaira fordítja, kívülállók is beléphetnek. Ez hozzáférési jóslat, nem bizonyított hatás egy konkrét uniós programban. A formai és jogi megfelelés ellenőrzése továbbra is szükséges. A több részvételnek később látható torlódási oldala is van.</p></aside></section>
+<section id="intezmenyek">
+  <div class="slide">
+    <header>
+      <p class="eyebrow">Hozzáférés · 3 · Jóslat</p>
+      <h2>K<span class="glyph glyph-4">i</span>s<span class="glyph glyph-0">e</span>bb<span class="glyph glyph-1">e</span>k <span class="glyph glyph-2">i</span>s labdába rúghatnak</h2>
+    </header>
+    <div class="slide-content">
+      <div class="grid-3">
+        <article class="card">
+          <p class="card-number">01</p>
+          <h3>Horizon Europe-pályázatok.</h3>
+        </article>
+        <article class="card">
+          <p class="card-number">02</p>
+          <h3>Közbeszerzések.</h3>
+        </article>
+        <article class="card">
+          <p class="card-number">03</p>
+          <h3>Határon átnyúló tenderek.</h3>
+        </article>
+      </div>
+    </div>
+    <footer class="footer"><span class="brand">miklos@littdiff.eu / littledifferences.eu</span><span>08 / 15</span></footer>
+  </div>
+  <aside class="notes"><p>A bonyolult bürokrácia a kisebbeket sújtja a legjobban: egy kis cégnek vagy kisebb egyetemnek nincs húszfős pályázati osztálya. Ha az AI lefordítja a kiírás szabályait a saját helyzetünkre és űrlapjainkra, olyanok is elindulhatnak, akik eddig bele sem vágtak. Ez előrejelzés, nem igazolt uniós hatásvizsgálat; a formai és jogi megfelelést továbbra is ellenőrizni kell, és hamarosan látni fogjuk a több belépő árnyoldalát is.</p></aside>
+</section>
 
-<section id="alkalmazas-nelkul"><div class="slide">
-<header><div class="meta"><span>Innováció · 1</span><span>Jóslat</span></div><h2>Tartós adat, eldobható felület</h2></header>
-<div class="content contrast"><div><p class="label">Tartós réteg</p><p class="large">Adat.<br>Állapot.<br>Jogosultság.</p></div><div><p class="label">Eldobható réteg</p><p class="large accent">Felület,<br>amikor kell.</p></div></div>
-<footer class="footer"><span>miklos@littdiff.eu / littledifferences.eu</span><span>09 / 15</span></footer>
-</div><aside class="notes"><p>Az n=1 alkalmazás még mindig alkalmazás. Az erősebb jóslat az, hogy a felület nem feltétlenül tartós tárgy. A szoftver tartós adat-, állapot- és jogosultsági rétegre, illetve szükség szerint generált felületekre bomlik szét. Példa lehet egyetlen előadásra készített, hanggal vezérelt helyi diavezérlő. Itt ezt lehetséges felhasználásként említem, nem azt állítom, hogy a mostani diákhoz ilyen vezérlő készült.</p></aside></section>
+<section id="alkalmazas-nelkul">
+  <div class="slide">
+    <header>
+      <p class="eyebrow">Innováció · 1 · Jóslat</p>
+      <h2>Az adat marad, a f<span class="glyph glyph-3">e</span>lül<span class="glyph glyph-4">e</span>t változ<span class="glyph glyph-0">i</span>k</h2>
+    </header>
+    <div class="slide-content">
+      <div class="comparison">
+        <div class="comparison-panel">
+          <p class="panel-kicker">Amit megőrzünk</p>
+          <h3>Adatok.<br>Hol tartunk.<br>Ki mihez fér hozzá.</h3>
+        </div>
+        <div class="comparison-panel dark">
+          <p class="panel-kicker">Amit újrakészíthetünk</p>
+          <h3>Az éppen szükséges munkafelület.</h3>
+        </div>
+      </div>
+    </div>
+    <footer class="footer"><span class="brand">miklos@littdiff.eu / littledifferences.eu</span><span>09 / 15</span></footer>
+  </div>
+  <aside class="notes"><p>Az egyfelhasználós alkalmazás még mindig egy kész alkalmazás. Az erősebb jóslat az, hogy maga a felület eldobhatóvá válik. Ami tartós, az az adat, az állapot és a jogosultság; föléjük mindig olyan felületet húzunk, amilyen az adott feladathoz kell. Ilyen lehet például egyetlen előadásra összerakott, hanggal vezérelt helyi diavezérlő — ezt itt csak példaként említem, ehhez az előadáshoz nem készült ilyen.</p></aside>
+</section>
 
-<section id="joghatosag"><div class="slide">
-<header><div class="meta"><span>Innováció · 2</span><span>Jóslat</span></div><h2>Joghatóság és helyszín</h2></header>
-<div class="content"><p class="small" style="margin-bottom:38px">Cégalapítás · vezetés · munka · adózás</p><p class="statement"><span class="serif">Joghatóság</span> \(\neq\) <strong>helyszín.</strong></p></div>
-<footer class="footer"><span>miklos@littdiff.eu / littledifferences.eu</span><span>10 / 15</span></footer>
-</div><aside class="notes"><p>A vállalat régi földrajzi csomagjában a jogi bejegyzés, a vezetés, a dolgozók és az adózás többnyire együtt jelent meg. Ez soha nem volt minden vállalatra szó szerint igaz: a multinacionális vállalat régi jelenség. A jóslat az, hogy a fordítási és koordinációs költségek csökkenése a nagyon kis csapatok számára is elérhetőbbé teszi e funkciók földrajzi szétválasztását.</p><p>Mikromultik és kis exportőrök kevesebb közvetítővel léphetnek külföldi piacokra. Nem állítom, hogy a fizikai jelenlét vagy a meglévő adó- és munkajogi kötelezettségek megszűnnek, illetve hogy ez már az AI azonosított oksági hatása.</p></aside></section>
+<section id="joghatosag">
+  <div class="slide">
+    <header>
+      <p class="eyebrow">Innováció · 2 · Jóslat</p>
+      <h2>Egy k<span class="glyph glyph-1">i</span>s cég <span class="glyph glyph-2">i</span>s működh<span class="glyph glyph-3">e</span>t több országban</h2>
+    </header>
+    <div class="slide-content">
+      <div class="comparison">
+        <div class="comparison-panel">
+          <p class="panel-kicker">Korábban többnyire egy helyen</p>
+          <h3>Cégalapítás.<br>Vezetés.<br>Munka és adózás.</h3>
+        </div>
+        <div class="comparison-panel dark">
+          <p class="panel-kicker">Ma könnyebben különválik</p>
+          <h3><span class="serif">Joghatóság</span> \(\neq\) helyszín.</h3>
+        </div>
+      </div>
+    </div>
+    <footer class="footer"><span class="brand">miklos@littdiff.eu / littledifferences.eu</span><span>10 / 15</span></footer>
+  </div>
+  <aside class="notes"><p>Régebben egy átlagos vállalkozásnál a cégbejegyzés, a vezetés, a munkavégzés és az adózás többnyire ugyanabban az országban volt. A multinacionális nagyvállalatok persze régóta szétválasztják ezeket; az újdonság az, hogy az olcsóbb fordítás és koordináció ezt egészen kis csapatoknak és kis exportőröknek is elérhetővé teszi, kevesebb közvetítővel. Ettől a fizikai jelenlét és az adó- vagy munkajogi kötelezettségek természetesen nem szűnnek meg, és ez itt jóslat, nem azonosított oksági mérés.</p></aside>
+</section>
 
-<section id="emberi-kontextus"><div class="slide">
-<header><div class="meta"><span>Innováció · 3</span><span>Jóslat</span></div><h2>A projekt köré rendeződik minden</h2></header>
-<div class="content"><img class="cloud" src="figures/context-cloud.svg" alt="Ugyanaz a 27 pont három panelen: alkalmazások szerinti silók, csoportosítás nélküli elemek, majd az alkalmazások határain átívelő emberi projektek."><p class="small">Az adataink szervezése lesz a mesterségünk.</p><p class="source">Szematikus ábra · ugyanaz a 27 elem, változatlan helyen.</p></div>
-<footer class="footer"><span>miklos@littdiff.eu / littledifferences.eu</span><span>11 / 15</span></footer>
-</div><aside class="notes"><p>Az alkalmazásokat technológia szerint szerveztük. Egy kurzus tematikája Wordben, honlapja LMS-ben, jegyei Excelben, diái LaTeXben, hallgatói levelei e-mailben éltek. Az intelligencia a kontextushoz kerül: a szervezési egység a kurzus, kutatás vagy pályázat.</p><p>A három panelben ugyanaz a 27 pont szerepel, ugyanazon koordinátákon. Csak a körülhatárolás változik: először eszközök szerint, aztán nincs határ, végül emberi projektek szerint. Ez fogalmi szemléltetés, nem megfigyelt hálózat. A technológiák feletti szervezéshez az alapadatainkat birtokolnunk, hozzáférhetővé tennünk és rendeznünk kell.</p></aside></section>
+<section id="emberi-kontextus">
+  <div class="slide">
+    <header>
+      <p class="eyebrow">Innováció · 3 · Jóslat</p>
+      <h2>A munkát r<span class="glyph glyph-4">e</span>nd<span class="glyph glyph-0">e</span>zzük <span class="glyph glyph-1">e</span>gyb<span class="glyph glyph-2">e</span>, n<span class="glyph glyph-3">e</span> a fájltípusokat</h2>
+    </header>
+    <div class="slide-content">
+      <img class="cloud" src="figures/context-cloud.svg" alt="Ugyanaz a 27 pont három panelen: alkalmazások szerinti silók, csoportosítás nélküli elemek, majd az alkalmazások határain átívelő emberi projektek.">
+      <p class="source">Szematikus ábra · ugyanaz a 27 elem, változatlan helyen.</p>
+    </div>
+    <p class="invariant">Egy kurzus anyagai tartozzanak össze, ne az összes táblázat.</p>
+    <footer class="footer"><span class="brand">miklos@littdiff.eu / littledifferences.eu</span><span>11 / 15</span></footer>
+  </div>
+  <aside class="notes"><p>Eddig az eszközök szabdalták fel a munkánkat: a kurzus tematikája Wordben, a jegyek Excelben, a diák LaTeXben, a hallgatói levelek az e-mailben éltek. Az AI akkor segít igazán, ha a munka — egy kurzus, kutatás vagy pályázat — köré gyűjtjük össze az összetartozó anyagokat. A három panelen ugyanaz a 27 pont áll ugyanott, csak a körülhatárolás változik: ez fogalmi szemléltetés, nem megfigyelt hálózat. Ehhez viszont a saját adatainkat birtokolnunk és rendben tartanunk kell.</p></aside>
+</section>
 
-<section id="torlodas"><div class="slide">
-<header><div class="meta"><span>Torlódás</span><span>Az emberi figyelem szűkös</span></div><h2>Jelentkezések és figyelem</h2></header>
-<div class="content"><div class="congestion"><div><p class="number">60</p><p class="unit">postai csomag</p></div><span class="arrow" aria-label="helyett">→</span><div><p class="number">600</p><p class="unit">online jelentkezés</p></div></div><p class="source" style="margin-top:36px!important">Szemléltető számok, nem mért idősor · EconJobMarket.org</p></div>
-<footer class="footer"><span>miklos@littdiff.eu / littledifferences.eu</span><span>12 / 15</span></footer>
-</div><aside class="notes"><p>A 60 és 600 szemléltető számok: a forrásellenőrzés nem talált ezeket igazoló történeti adatsort. Az EconJobMarket.org az online jelentkezés intézményi példája, nem e számpár forrása. Nem állítjuk, hogy egy jelentkezés szó szerint egyetlen kattintás vagy költségmentes.</p><p>A mechanizmus: ha a jelentkezés előállítása és elküldése sokkal olcsóbb, a bizottság emberi olvasási kapacitása ettől nem nő. Bizonyos helyeken az AI-szűrés korlátozott, de nem állítok általános tilalmat. Ugyanez a probléma megjelenhet folyóiratoknál, pályázatoknál és tendereknél is.</p></aside></section>
+<section id="torlodas">
+  <div class="slide">
+    <header>
+      <p class="eyebrow">Torlódás · Az emberi figyelem szűkös</p>
+      <h2>J<span class="glyph glyph-4">e</span>l<span class="glyph glyph-0">e</span>ntk<span class="glyph glyph-1">e</span>zn<span class="glyph glyph-2">i</span> könny<span class="glyph glyph-3">e</span>bb. Elolvasn<span class="glyph glyph-4">i</span> ugyananny<span class="glyph glyph-0">i</span> <span class="glyph glyph-1">i</span>dő.</h2>
+    </header>
+    <div class="slide-content">
+      <div class="congestion">
+        <div class="big-stat">
+          <p class="stat-val">60</p>
+          <p class="stat-lbl">postai csomag</p>
+        </div>
+        <span class="arrow" aria-label="helyett">→</span>
+        <div class="big-stat dark">
+          <p class="stat-val">600</p>
+          <p class="stat-lbl">online jelentkezés</p>
+        </div>
+      </div>
+      <p class="source">Szemléltető számok, nem mért idősor · EconJobMarket.org</p>
+    </div>
+    <footer class="footer"><span class="brand">miklos@littdiff.eu / littledifferences.eu</span><span>12 / 15</span></footer>
+  </div>
+  <aside class="notes"><p>A 60 és a 600 szemléltető arány, nem mért történeti idősor; az EconJobMarket.org az online közgazdász-álláspiac példája, nem e számpár forrása. A lényeg az aránytalanság: ha sokkal olcsóbb és gyorsabb beadni egy jelentkezést, a felvételi bizottság olvasási ideje attől egy perccel sem lesz több. Ugyanez történik a folyóiratoknál, pályázatoknál és közbeszerzéseknél is.</p></aside>
+</section>
 
-<section id="bizonyitek"><div class="slide">
-<header><div class="meta"><span>Torlódás</span><span>Mit mutatnak a kutatások?</span></div><h2>Jelentkezések és párosítások</h2></header>
-<div class="content evidence">
-<div class="evidence-row"><p class="evidence-cite"><a href="https://mitsloan.mit.edu/shared/ods/documents?PublicationDocumentID=10791">Horton–Vasserman–Watt<br>(2024)</a><span>Kísérlet · munkatanulmány</span></p><p class="evidence-result">−11% jelentkezés.<br><small>Kimutatható felvételi veszteség nélkül.</small></p></div>
-<div class="evidence-row"><p class="evidence-cite"><a href="https://www.emmawiles.com/storage/jobot.pdf">Wiles–Horton (2026)</a><span>Kísérlet · munkatanulmány</span></p><p class="evidence-result">+19% hirdetés. −44% írásidő.<br><small>Kimutatható többletfelvétel nélkül.</small></p></div>
-<div class="evidence-row"><p class="evidence-cite"><a href="https://www.aeaweb.org/articles?id=10.1257/mic.5.2.99">Coles–Kushnir–Niederle<br>(2013)</a><span>Elmélet · AEJ: Microeconomics</span></p><p class="evidence-result">A ritka jelzés segíthet<br>a párosításban.</p></div>
-</div>
-<footer class="footer"><span>miklos@littdiff.eu / littledifferences.eu</span><span>13 / 15</span></footer>
-</div><aside class="notes"><p>Horton és Vasserman 2021-es Job-Seekers Send Too Many Applications: Experimental Evidence and a Partial Solution című kéziratának ellenőrzött újabb változata: Horton, Vasserman és Watt (2024), Reducing Congestion in Labor Markets: A Case Study in Simple Market Design, november. Munkatanulmány, nem 2021-es folyóiratcikk. 45 742 álláshirdetés randomizált puha korlátja: 50 jelentkező vagy öt nap után szüneteltetés, egy kattintással újranyitható. 11%-kal kevesebb jelentkezés, mindkét csoportban körülbelül 41%-os betöltés, kimutatható minőségromlás nélkül. Ez nem bizonyít pontosan nulla hatást vagy szó szerint nulla jelentkezési költséget. Az újabb változatban a jelentkezési díjak csökkentették a felvételt: nem minden súrlódás jó.</p><p>Emma Wiles és John J. Horton (2026), More, but Worse: The Marketplace Effects of AI-Generated Job Posts, szeptember 4-i munkatanulmány. Nem „Wiles et al.”, két szerző. 180 324 új munkáltató véletlen AI-hozzáférése. A hirdetés feladásának valószínűsége relatíve 19%-kal nő, mintegy 6 százalékponttal. Az írásidő a befejezett, egy ülésben elkészült hirdetéseknél 44%-kal csökken, kb. 8,1-ről 4,5 percre. Nem mutatható ki több feltétel nélküli párosítás. A hirdetőkre feltételes 15%-os felvételi csökkenés szelekciót is tartalmaz, ezért nem tesszük ki önálló oksági hatásként. A randomizált beavatkozás a hozzáférés felajánlása, nem a tényleges AI-használat.</p><p>Coles, Kushnir és Niederle (2013), Preference Signaling in Matching Markets, AEJ: Microeconomics 5(2):99–134, doi:10.1257/mic.5.2.99. Elméleti modelljükben minden munkavállaló egy munkáltatónak küldhet jelzést. A jelzés növelheti a párosítások számát és a munkavállalói jólétet; a vállalati jóléti hatás nem egyértelmű. Nem az AEA kétjelzéses programjának kísérleti értékelése.</p></aside></section>
+<section id="bizonyitek">
+  <div class="slide">
+    <header>
+      <p class="eyebrow">Torlódás · Mit mutatnak a kutatások?</p>
+      <h2>Több j<span class="glyph glyph-2">e</span>l<span class="glyph glyph-3">e</span>ntk<span class="glyph glyph-4">e</span>zésből n<span class="glyph glyph-0">e</span>m l<span class="glyph glyph-1">e</span>sz f<span class="glyph glyph-2">e</span>ltétl<span class="glyph glyph-3">e</span>nül több állás</h2>
+    </header>
+    <div class="slide-content">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%">Tanulmány</th>
+              <th>Eredmény</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://mitsloan.mit.edu/shared/ods/documents?PublicationDocumentID=10791">Horton–Vasserman–Watt (2024)</a><span class="tbl-sub">Kísérlet · munkatanulmány</span></td>
+              <td>−11% jelentkezés.<span class="tbl-note">Nem mutattak ki kevesebb felvételt.</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.emmawiles.com/storage/jobot.pdf">Wiles–Horton (2026)</a><span class="tbl-sub">Kísérlet · munkatanulmány</span></td>
+              <td>+19% hirdetés. −44% írásidő.<span class="tbl-note">Nem mutattak ki több felvételt.</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.aeaweb.org/articles?id=10.1257/mic.5.2.99">Coles–Kushnir–Niederle (2013)</a><span class="tbl-sub">Elmélet · AEJ: Microeconomics</span></td>
+              <td>Ha kevés helyre jelezhetünk, a jelzés többet érhet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <footer class="footer"><span class="brand">miklos@littdiff.eu / littledifferences.eu</span><span>13 / 15</span></footer>
+  </div>
+  <aside class="notes"><p>Horton, Vasserman és Watt (2024, novemberi munkatanulmány, Reducing Congestion in Labor Markets: A Case Study in Simple Market Design) 45 742 álláshirdetésen tesztelt puha korlátot: 50 jelentkező vagy öt nap után szüneteltették a hirdetést, egy kattintással újranyithatóan. A jelentkezések száma 11%-kal csökkent, a betöltési arány mindkét csoportban körülbelül 41% maradt, kimutatható minőségromlás nélkül — ez persze nem bizonyít pontosan nulla hatást. Ugyanebben a tanulmányban a jelentkezési díjak viszont csökkentették a felvételt: nem minden súrlódás jó.</p><p>Emma Wiles és John J. Horton (2026, szeptember 4-i munkatanulmány, More, but Worse: The Marketplace Effects of AI-Generated Job Posts) 180 324 új munkáltatónak ajánlott fel véletlenszerűen AI-segítséget. A hirdetésfeladás valószínűsége relatíve 19%-kal nőtt (kb. 6 százalékponttal), az írásidő az egy ülésben elkészült hirdetéseknél 44%-kal csökkent (kb. 8,1-ről 4,5 percre), de nem mutattak ki több feltétel nélküli felvételt. A hirdetőkre feltételes 15%-os felvételi visszaesés szelekciót is tartalmaz, és a beavatkozás a hozzáférés felajánlása volt, nem a tényleges használat.</p><p>Coles, Kushnir és Niederle (2013, Preference Signaling in Matching Markets, AEJ: Microeconomics 5(2):99–134, doi:10.1257/mic.5.2.99) elméleti modelljében minden jelentkező egyetlen munkáltatónak küldhet jelzést: ez növelheti a párosítások számát és a munkavállalói jólétet, míg a vállalati jóléti hatás nem egyértelmű. Ez elméleti eredmény, nem az AEA kétjelzéses programjának kísérleti értékelése.</p></aside>
+</section>
 
-<section id="veletlen-szurok"><div class="slide">
-<header><div class="meta"><span>Torlódás</span><span>Véletlen súrlódások</span></div><h2>Véletlen szűrők</h2></header>
-<div class="content two-lines"><p class="statement">A rossz felület és a drága írás<br><span class="serif">véletlen szűrő</span> volt.</p><p class="statement">A szűrőket is <strong>lebontottuk.</strong></p></div>
-<footer class="footer"><span>miklos@littdiff.eu / littledifferences.eu</span><span>14 / 15</span></footer>
-</div><aside class="notes"><p>A technológiai nehézségek sokszor mellékesen védték a másik oldal figyelmét. Ez nem jelenti azt, hogy jól szűrtek: a hozzáférést is torzíthatták, értékes résztvevőket is kizárhattak. A kérdés nem az, hogyan hozzuk vissza a rossz felületeket, hanem hogyan helyettesítsük a véletlen szűrést jobb mechanizmussal.</p><p>Az emberek eltérően viselik a gyorsan alakítható, sok választást kínáló munkakörnyezetet. A rutinos felhasználók könnyen alábecsülik a rendezetlenség és a folyamatos ellenőrzés költségét. Ez az előadás értelmezése, nem itt hivatkozott empirikus becslés.</p></aside></section>
+<section id="veletlen-szurok">
+  <div class="slide">
+    <header>
+      <p class="eyebrow">Torlódás · Véletlen súrlódások</p>
+      <h2>A n<span class="glyph glyph-4">e</span>hézk<span class="glyph glyph-0">e</span>s ügy<span class="glyph glyph-1">i</span>ntézés szűrt <span class="glyph glyph-2">i</span>s</h2>
+    </header>
+    <div class="slide-content">
+      <div class="key-lines">
+        <p>A rossz felület és az időigényes írás visszatartott a jelentkezéstől.</p>
+        <p>Most <strong>több jelentkezést</strong> kell elbírálnunk.</p>
+      </div>
+    </div>
+    <footer class="footer"><span class="brand">miklos@littdiff.eu / littledifferences.eu</span><span>14 / 15</span></footer>
+  </div>
+  <aside class="notes"><p>A technikai nehézségek mellékesen védték a másik oldal figyelmét. Nem szűrtek igazságosan — értékes jelentkezőket is kizártak —, de visszafogták a tömeget. Nem a rossz felületeket kell visszahozni, hanem a véletlen szűrést jobb szabályokkal érdemes kiváltani.</p><p>Ráadásul nem mindenki viseli egyformán a gyorsan átalakuló, sok döntést igénylő munkakörnyezetet: aki otthonosan mozog benne, könnyen alábecsüli a rendezetlenség és a folyamatos ellenőrzés terhét. Ez saját értelmezés, nem itt hivatkozott becslés.</p></aside>
+</section>
 
-<section id="tudatos-surlodasok" class="closing" data-background-color="#1e3bd1"><div class="slide">
-<header><div class="meta"><span>Tudatos súrlódások</span><span>Piactervezés</span></div><h2>Tudatos súrlódások</h2></header>
-<div class="content"><p class="statement"><strong>A súrlódásmentes világ élhetetlen.</strong></p><p class="conclusion">Most mi választhatjuk meg<br>a súrlódásokat.</p><div class="mechanisms"><span><a href="https://www.aeaweb.org/joe/signal">Két érdeklődési jelzés</a></span><span>Figyelemkeret</span><span>Visszatéríthető letét</span></div></div>
-<footer class="footer"><span>Koren Miklós · littledifferences.eu</span><span>15 / 15</span></footer>
-</div><aside class="notes"><p>Nem kell visszatérni a postai csomagokhoz. A ritka emberi figyelem köré kell szándékosan mechanizmust tervezni. A súrlódásmentes világ élhetetlensége a záró tézisem, nem minden piacra bizonyított jóléti tétel.</p><p>Konkrét működő példa az AEA álláspiaci jelzőrendszere: a 2026-os hivatalos szabály szerint egy regisztrált jelölt legfeljebb két tanszéket vagy más munkáltatót jelölhet meg, különösen erős interjúérdeklődést jelezve. A jelzések nem nyilvánosak, és a rendszer nem korlátozza kettőre a jelentkezések számát. Forrás: https://www.aeaweb.org/joe/signal. A 2026-os jelzéseket december 3-án továbbították.</p><p>A figyelemkeret és a visszatéríthető letét itt piactervezési javaslat, nem bizonyított általános megoldás. A konkrét szabályt a piachoz és a hozzáférési torzulásokhoz kell igazítani; a 13. dia kísérlete is mutatja, hogy egy rosszul megválasztott díj ronthat a felvételen.</p></aside></section>
+<section id="tudatos-surlodasok" class="closing" data-background-color="#1e3bd1">
+  <div class="closing-slide">
+    <div class="closing-top">
+      <img class="closing-logo" src="assets/wordmark-white.svg" alt="Little Differences">
+      <p class="cover-kicker">Piactervezés</p>
+    </div>
+    <div class="closing-main">
+      <p class="closing-kicker">Tudatos súrlódások</p>
+      <h1>A súrlódásm<span class="glyph glyph-3">e</span>nt<span class="glyph glyph-4">e</span>s v<span class="glyph glyph-0">i</span>lág élh<span class="glyph glyph-1">e</span>t<span class="glyph glyph-2">e</span>tl<span class="glyph glyph-3">e</span>n.</h1>
+      <p class="lede">Mi dönthetjük el, hol legyen nehezebb továbblépni.</p>
+      <div class="contact-grid">
+        <div>
+          <p class="contact-label">01</p>
+          <p class="contact-value"><a href="https://www.aeaweb.org/joe/signal">Két érdeklődési jelzés</a></p>
+        </div>
+        <div>
+          <p class="contact-label">02</p>
+          <p class="contact-value">Korlátozott elbírálási keret</p>
+        </div>
+        <div>
+          <p class="contact-label">03</p>
+          <p class="contact-value">Visszajáró letét</p>
+        </div>
+      </div>
+    </div>
+    <footer class="footer footer-dark"><span class="brand">miklos@littdiff.eu / littledifferences.eu</span><span>15 / 15</span></footer>
+  </div>
+  <aside class="notes"><p>Nem kell visszatérni a postai borítékokhoz, de a szűkös emberi figyelem köré tudatosan érdemes szabályokat tervezni. A záró állítás az előadás tézise, nem minden piacra bizonyított tétel.</p><p>Működő példa az AEA közgazdász-álláspiaci jelzőrendszere (https://www.aeaweb.org/joe/signal): a 2026-os szabály szerint minden regisztrált jelölt legfeljebb két tanszéket vagy munkáltatót jelölhet meg kiemelt érdeklődéssel; a jelzések nem nyilvánosak, és a rendszer nem korlátozza kettőre a jelentkezések számát (a 2026-os jelzéseket december 3-án továbbították).</p><p>A korlátozott elbírálási keret és a visszajáró letét piactervezési javaslatok, nem általánosan igazolt megoldások: a szabályt mindig a piac adottságaihoz kell igazítani, hiszen a 13. dia kísérlete is mutatta, hogy egy rosszul megválasztott díj ronthatja a felvételt.</p></aside>
+</section>
 
 </div></div>
 <script src="vendor/reveal/dist/reveal.js"></script><script src="vendor/reveal/plugin/notes.js"></script><script src="vendor/katex/katex.min.js"></script><script src="vendor/katex/auto-render.min.js"></script>
